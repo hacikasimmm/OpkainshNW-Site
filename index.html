@@ -14,77 +14,286 @@
       --accent: #10b981;
       --accent-hover: #059669;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    a { color: inherit; text-decoration: none; }
-    
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Sabit menünün altında başlıkların kalmaması için kaydırma payı */
+    section[id],
+    div[id] {
+      scroll-margin-top: 88px;
+    }
+
     /* Üst Menü */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: rgba(11, 15, 23, 0.9); backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.92);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding: 16px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
-    .logo { font-size: 1.3rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
-    nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; color: var(--muted); }
-    nav a:hover { color: var(--text); }
+
+    .logo {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    nav a {
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
     .status-badge {
-      background: rgba(16, 185, 129, 0.15); color: var(--accent);
-      padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
     }
 
     /* Genel Konteyner */
-    section { padding: 64px 5%; max-width: 1150px; margin: 0 auto; }
-    h2 { font-size: 2rem; margin-bottom: 10px; }
-    .subtitle { color: var(--muted); margin-bottom: 32px; }
+    section {
+      padding: 64px 5%;
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: 32px;
+    }
 
     /* Hero */
-    .hero { text-align: center; padding: 90px 5% 70px; border-bottom: 1px solid var(--border); }
-    .tag { display: inline-block; background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; }
-    .hero h1 { font-size: 3.2rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 16px; }
-    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; font-size: 1.1rem; }
+    .hero {
+      text-align: center;
+      padding: 80px 5% 70px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tag {
+      display: inline-block;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      font-size: 1.1rem;
+    }
+
+    .server-banner-wrap {
+      max-width: 780px;
+      margin: 0 auto 28px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+    }
+
+    .server-banner-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
     .ip-box {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: var(--card); border: 1px solid var(--accent);
-      padding: 12px 20px; border-radius: 12px; cursor: pointer; margin-bottom: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+      border: 1px solid var(--accent);
+      padding: 12px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-bottom: 24px;
     }
-    .ip-box code { font-size: 1.1rem; color: var(--accent); font-weight: bold; }
-    .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    .ip-box code {
+      font-size: 1.1rem;
+      color: var(--accent);
+      font-weight: bold;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
     .btn {
-      padding: 12px 24px; border-radius: 10px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
     }
-    .btn-primary { background: var(--accent); color: #052e16; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { border-color: var(--muted); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--muted);
+    }
 
     /* Grid & Kartlar */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      padding: 24px; border-radius: 14px;
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
     }
-    .card h3 { margin-bottom: 8px; font-size: 1.25rem; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-radius: 14px;
+    }
+
+    .card h3 {
+      margin-bottom: 8px;
+      font-size: 1.25rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
 
     /* Tablo */
-    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
-    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: #161e2e; color: var(--muted); font-size: 0.9rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #161e2e;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
 
     /* Mağaza Kartları */
-    .rank-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; background: rgba(16,185,129,0.2); color: var(--accent); margin-bottom: 10px; }
+    .rank-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
 
     /* Form */
-    form { background: var(--card); border: 1px solid var(--border); padding: 28px; border-radius: 14px; display: grid; gap: 16px; max-width: 650px; }
+    form {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 14px;
+      display: grid;
+      gap: 16px;
+      max-width: 650px;
+    }
+
     input, select, textarea {
-      width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 0.95rem;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
     }
 
     footer {
-      border-top: 1px solid var(--border); padding: 32px 5%; text-align: center;
-      color: var(--muted); font-size: 0.9rem; margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding: 32px 5%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
     }
   </style>
 </head>
@@ -98,24 +307,33 @@
       <a href="#pvp">PvP</a>
       <a href="#siralama">Sıralama</a>
       <a href="#magaza">Mağaza</a>
-      <a href="#destek">Destek & Başvuru</a>
+      <a href="#destek">Destek &amp; Başvuru</a>
     </nav>
-    <div class="status-badge">SMP • 1. SEZON | Sunucu Aktif</div>
+    <div class="status-badge" id="online-status">SMP • 1. SEZON | Oyuncu sayısı kontrol ediliyor...</div>
   </header>
 
   <!-- Ana Giriş (Hero) -->
-  <div class="hero">
+  <div class="hero" id="top">
     <div class="tag">1. Sezon • Tek Mod • Tam Deneyim</div>
     <h1>OPKAINSHSMP</h1>
     <p>Hayatta kal, geliş, PvP arenalarında savaş. SMP 1. Sezon'da kendi hikâyeni yaz.</p>
-    
+
+    <!-- Kendi sunucu fotoğrafının URL'sini veya repo'daki görsel adını (örn: sunucu.jpg) src içine yaz -->
+    <div class="server-banner-wrap">
+      <img
+        id="server-photo"
+        src="https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=1200&q=80"
+        alt="OpkainshSMP Sunucu Görseli"
+      />
+    </div>
+
     <div class="ip-box" onclick="kopyalaIP()" title="Tıkla ve Kopyala">
       <code id="server-ip">opkainshsmp.dpdns.org</code>
       <span id="copy-msg" style="font-size:0.85rem; color:#9ca3af;">(Kopyala)</span>
     </div>
 
     <div class="btn-group">
-      <a href="https://discord.com" target="_blank" class="btn btn-primary">Discord'a Katıl</a>
+      <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Discord'a Katıl</a>
       <a href="#siralama" class="btn btn-secondary">SMP Sıralaması</a>
     </div>
   </div>
@@ -130,7 +348,7 @@
         <p>Kaynak topla, üssünü kur ve 1. Sezon'da geliş.</p>
       </div>
       <div class="card">
-        <h3>PvP & Etkinlikler</h3>
+        <h3>PvP &amp; Etkinlikler</h3>
         <p>Arenalarda rakiplerinle karşılaş ve ödülleri topla.</p>
       </div>
       <div class="card">
@@ -211,7 +429,7 @@
 
   <!-- Destek & Başvurular -->
   <section id="destek">
-    <h2>Destek & Başvurular</h2>
+    <h2>Destek &amp; Başvurular</h2>
     <p class="subtitle">Destek talebini oluştur veya OpkainshSMP ekibine başvur.</p>
     <form onsubmit="formGonder(event)">
       <select required>
@@ -229,7 +447,7 @@
   </section>
 
   <!-- Duyurular -->
-  <section>
+  <section id="duyurular">
     <h2>Duyurular</h2>
     <div class="grid-3">
       <div class="card">
@@ -258,7 +476,10 @@
       const msg = document.getElementById('copy-msg');
       msg.innerText = '✓ Kopyalandı!';
       msg.style.color = '#10b981';
-      setTimeout(() => { msg.innerText = '(Kopyala)'; msg.style.color = '#9ca3af'; }, 2000);
+      setTimeout(() => {
+        msg.innerText = '(Kopyala)';
+        msg.style.color = '#9ca3af';
+      }, 2000);
     }
 
     function formGonder(e) {
@@ -266,6 +487,32 @@
       alert('Talebin alındı! (Not: Gerçek gönderim için Discord Webhook bağlanabilir.)');
       e.target.reset();
     }
+
+    async function oyuncuSayisiniGuncelle() {
+      const badge = document.getElementById('online-status');
+      const ip = document.getElementById('server-ip').innerText.trim();
+
+      try {
+        const res = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}`);
+        if (!res.ok) throw new Error('API yanıt vermedi');
+        const data = await res.json();
+
+        if (data && data.online) {
+          const online = data.players?.online ?? 0;
+          const max = data.players?.max ?? 0;
+          badge.textContent = max > 0
+            ? `SMP • 1. SEZON | ${online}/${max} çevrimiçi`
+            : `SMP • 1. SEZON | ${online} çevrimiçi`;
+        } else {
+          badge.textContent = 'SMP • 1. SEZON | Sunucu Kapalı / Bakımda';
+        }
+      } catch (err) {
+        badge.textContent = 'SMP • 1. SEZON | Durum Alınamadı';
+      }
+    }
+
+    oyuncuSayisiniGuncelle();
+    setInterval(oyuncuSayisiniGuncelle, 60000);
   </script>
 </body>
 </html>
