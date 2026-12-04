@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpkainshSMP — SMP 1. Sezon</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #10b981;
+      --accent-hover: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    
+    /* Üst Menü */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 15, 23, 0.9); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 5%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .logo { font-size: 1.3rem; font-weight: 800; color: var(--accent); letter-spacing: 0.5px; }
+    nav { display: flex; gap: 20px; flex-wrap: wrap; font-size: 0.95rem; color: var(--muted); }
+    nav a:hover { color: var(--text); }
+    .status-badge {
+      background: rgba(16, 185, 129, 0.15); color: var(--accent);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    }
+
+    /* Genel Konteyner */
+    section { padding: 64px 5%; max-width: 1150px; margin: 0 auto; }
+    h2 { font-size: 2rem; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); margin-bottom: 32px; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 90px 5% 70px; border-bottom: 1px solid var(--border); }
+    .tag { display: inline-block; background: var(--card); border: 1px solid var(--border); padding: 6px 14px; border-radius: 999px; font-size: 0.85rem; color: var(--accent); margin-bottom: 16px; }
+    .hero h1 { font-size: 3.2rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 16px; }
+    .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 28px; font-size: 1.1rem; }
+    .ip-box {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--accent);
+      padding: 12px 20px; border-radius: 12px; cursor: pointer; margin-bottom: 24px;
+    }
+    .ip-box code { font-size: 1.1rem; color: var(--accent); font-weight: bold; }
+    .btn-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      padding: 12px 24px; border-radius: 10px; font-weight: 600; cursor: pointer; border: none; transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--muted); }
+
+    /* Grid & Kartlar */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 24px; border-radius: 14px;
+    }
+    .card h3 { margin-bottom: 8px; font-size: 1.25rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Tablo */
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #161e2e; color: var(--muted); font-size: 0.9rem; }
+
+    /* Mağaza Kartları */
+    .rank-badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: bold; background: rgba(16,185,129,0.2); color: var(--accent); margin-bottom: 10px; }
+
+    /* Form */
+    form { background: var(--card); border: 1px solid var(--border); padding: 28px; border-radius: 14px; display: grid; gap: 16px; max-width: 650px; }
+    input, select, textarea {
+      width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 5%; text-align: center;
+      color: var(--muted); font-size: 0.9rem; margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Menü -->
+  <header>
+    <div class="logo">OpkainshSMP</div>
+    <nav>
+      <a href="#smp">SMP</a>
+      <a href="#pvp">PvP</a>
+      <a href="#siralama">Sıralama</a>
+      <a href="#magaza">Mağaza</a>
+      <a href="#destek">Destek & Başvuru</a>
+    </nav>
+    <div class="status-badge">SMP • 1. SEZON | Sunucu Aktif</div>
+  </header>
+
+  <!-- Ana Giriş (Hero) -->
+  <div class="hero">
+    <div class="tag">1. Sezon • Tek Mod • Tam Deneyim</div>
+    <h1>OPKAINSHSMP</h1>
+    <p>Hayatta kal, geliş, PvP arenalarında savaş. SMP 1. Sezon'da kendi hikâyeni yaz.</p>
+    
+    <div class="ip-box" onclick="kopyalaIP()" title="Tıkla ve Kopyala">
+      <code id="server-ip">opkainshsmp.dpdns.org</code>
+      <span id="copy-msg" style="font-size:0.85rem; color:#9ca3af;">(Kopyala)</span>
+    </div>
+
+    <div class="btn-group">
+      <a href="https://discord.com" target="_blank" class="btn btn-primary">Discord'a Katıl</a>
+      <a href="#siralama" class="btn btn-secondary">SMP Sıralaması</a>
+    </div>
+  </div>
+
+  <!-- SMP Bölümü -->
+  <section id="smp">
+    <h2>SMP 1. Sezon</h2>
+    <p class="subtitle">Klasik hayatta kalma deneyimini rekabetçi etkinliklerle birleştir.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>SMP Dünyası</h3>
+        <p>Kaynak topla, üssünü kur ve 1. Sezon'da geliş.</p>
+      </div>
+      <div class="card">
+        <h3>PvP & Etkinlikler</h3>
+        <p>Arenalarda rakiplerinle karşılaş ve ödülleri topla.</p>
+      </div>
+      <div class="card">
+        <h3>Güçlü Topluluk</h3>
+        <p>Discord'a katıl, ekip başvurularını ve desteği kullan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PvP Arenaları -->
+  <section id="pvp">
+    <h2>PvP Arenaları</h2>
+    <p class="subtitle">OpkainshSMP arenalarında rakiplerinle karşılaş, yeteneklerini göster.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Zümrüt Arena</h3>
+        <p>Kılıcını kuşan, rakibini yen ve arenanın zirvesine çık.</p>
+      </div>
+      <div class="card">
+        <h3>Gökyüzü Düellosu</h3>
+        <p>Boşluğun üzerinde dengeni koru ve düelloda hayatta kal.</p>
+      </div>
+      <div class="card">
+        <h3>Kolosseum</h3>
+        <p>Kalabalığın önünde kalkanını kaldır, turnuvayı kazan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oyuncu Sıralaması -->
+  <section id="siralama">
+    <h2>Oyuncu Sıralaması</h2>
+    <p class="subtitle">Yönetici, yetkililer ve üyelik sahipleri sıralamada öne çıkar.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Sıra</th>
+          <th>Oyuncu</th>
+          <th>Mod</th>
+          <th>Yetki / Durum</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>#1</td><td>Kurucu</td><td>SMP</td><td>Yönetici</td></tr>
+        <tr><td>#2</td><td>Opkainsh</td><td>SMP</td><td>PVIP</td></tr>
+        <tr><td>#3</td><td>Oyuncu1</td><td>SMP</td><td>VIP</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Mağaza -->
+  <section id="magaza">
+    <h2>Cowoncy Mağazası</h2>
+    <p class="subtitle">SMP 1. Sezon ayrıcalıklarını Discord üzerinden satın al.</p>
+    <div class="grid-3" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+      <div class="card">
+        <span class="rank-badge">ÜYELİK</span>
+        <h3>PLUS</h3>
+        <p>Temel sezon ayrıcalıkları ve özel sohbet etiketi.</p>
+      </div>
+      <div class="card">
+        <span class="rank-badge">ÜYELİK</span>
+        <h3>VIP</h3>
+        <p>Ekstra sethome hakkı ve özel VIP kitleri.</p>
+      </div>
+      <div class="card">
+        <span class="rank-badge">ÜYELİK</span>
+        <h3>MVIP</h3>
+        <p>Gelişmiş komut erişimi ve daha fazla claim alanı.</p>
+      </div>
+      <div class="card">
+        <span class="rank-badge">EN POPÜLER</span>
+        <h3>PVIP</h3>
+        <p>Tüm sezon ayrıcalıkları, özel efektler ve öncelikli giriş.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destek & Başvurular -->
+  <section id="destek">
+    <h2>Destek & Başvurular</h2>
+    <p class="subtitle">Destek talebini oluştur veya OpkainshSMP ekibine başvur.</p>
+    <form onsubmit="formGonder(event)">
+      <select required>
+        <option value="">Konu Seçin...</option>
+        <option>Genel Destek</option>
+        <option>Hile Bildir</option>
+        <option>Yetkili Başvurusu</option>
+        <option>Medya Başvurusu</option>
+      </select>
+      <input type="text" placeholder="Minecraft İsmin" required />
+      <input type="text" placeholder="Discord Kullanıcı Adın (örn: kullanici#0000)" required />
+      <textarea rows="4" placeholder="Destek veya başvuru mesajın..." required></textarea>
+      <button type="submit" class="btn btn-primary">Talebi Gönder</button>
+    </form>
+  </section>
+
+  <!-- Duyurular -->
+  <section>
+    <h2>Duyurular</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Yeni Dönem Başlıyor</h3>
+        <p>OpkainshSMP artık yalnızca SMP moduyla, yeni IP adresi ve 1. Sezon içeriğiyle karşında.</p>
+      </div>
+      <div class="card">
+        <h3>Cowoncy Üyelikleri Hazır</h3>
+        <p>PLUS, VIP, MVIP ve PVIP üyeliklerini Discord üzerinden satın alabilirsin.</p>
+      </div>
+      <div class="card">
+        <h3>Ekip ve Medya Başvuruları Açık</h3>
+        <p>Yetkili veya medya ekibine başvurabilir, destek ve hile bildirimlerini siteden gönderebilirsin.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 OpkainshSMP. Tüm hakları saklıdır. • IP: opkainshsmp.dpdns.org
+  </footer>
+
+  <script>
+    function kopyalaIP() {
+      const ip = document.getElementById('server-ip').innerText;
+      navigator.clipboard.writeText(ip);
+      const msg = document.getElementById('copy-msg');
+      msg.innerText = '✓ Kopyalandı!';
+      msg.style.color = '#10b981';
+      setTimeout(() => { msg.innerText = '(Kopyala)'; msg.style.color = '#9ca3af'; }, 2000);
+    }
+
+    function formGonder(e) {
+      e.preventDefault();
+      alert('Talebin alındı! (Not: Gerçek gönderim için Discord Webhook bağlanabilir.)');
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
