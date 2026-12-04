@@ -6,12 +6,13 @@
   <title>OpkainshSMP — SMP 1. Sezon</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #121826;
-      --border: #1f2937;
+      --bg: #05080f;
+      --card: #0b111e;
+      --border: #172236;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #10b981;
+      --accent-bright: #16db83;
       --accent-hover: #059669;
     }
 
@@ -27,7 +28,10 @@
     }
 
     body {
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 82% 38%, rgba(16, 185, 129, 0.12), transparent 42%),
+        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.06), transparent 35%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
     }
@@ -37,7 +41,6 @@
       text-decoration: none;
     }
 
-    /* Sabit menünün altında başlıkların kalmaması için kaydırma payı */
     section[id],
     div[id] {
       scroll-margin-top: 88px;
@@ -48,8 +51,8 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 15, 23, 0.92);
-      backdrop-filter: blur(8px);
+      background: rgba(5, 8, 15, 0.88);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 16px 5%;
       display: flex;
@@ -60,9 +63,9 @@
     }
 
     .logo {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--accent-bright);
       letter-spacing: 0.5px;
     }
 
@@ -83,15 +86,228 @@
     }
 
     .status-badge {
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--accent);
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--accent-bright);
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.85rem;
       font-weight: 600;
+      border: 1px solid rgba(16, 185, 129, 0.25);
     }
 
-    /* Genel Konteyner */
+    /* Ana Giriş (Hero - İki Kolon) */
+    .hero {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 72px 5% 84px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-left {
+      text-align: left;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--accent-bright);
+    }
+
+    .live-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.9rem;
+      color: #d1d5db;
+      font-weight: 500;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-bright);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 5vw, 4.3rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 .brand-green {
+      display: block;
+      color: var(--accent-bright);
+      margin-top: 4px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 26px;
+      font-size: 1.08rem;
+      line-height: 1.65;
+    }
+
+    .ip-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: rgba(11, 18, 32, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 14px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      max-width: 430px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .ip-box:hover {
+      border-color: var(--accent-bright);
+      transform: translateY(-1px);
+    }
+
+    .ip-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .ip-box code {
+      font-size: 1.15rem;
+      color: var(--accent-bright);
+      font-weight: 700;
+    }
+
+    .ip-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #9ca3af;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent-bright);
+      color: #042012;
+    }
+
+    .btn-primary:hover {
+      background: #10b981;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(14, 21, 37, 0.95);
+      color: var(--text);
+      border: 1px solid #233049;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-bright);
+      color: #ffffff;
+    }
+
+    /* Sağ Taraf Görsel Kartı */
+    .hero-right {
+      width: 100%;
+    }
+
+    .showcase-card {
+      background: rgba(9, 14, 26, 0.92);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 0 45px rgba(16, 185, 129, 0.14);
+    }
+
+    .server-banner-wrap {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #f8fafc;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .server-banner-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .showcase-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 4px 2px;
+      font-size: 0.92rem;
+    }
+
+    .showcase-title {
+      font-weight: 700;
+      color: #f9fafb;
+    }
+
+    .showcase-season {
+      font-weight: 700;
+      color: var(--accent-bright);
+    }
+
+    /* Genel Bölümler */
     section {
       padding: 64px 5%;
       max-width: 1150px;
@@ -108,108 +324,6 @@
       margin-bottom: 32px;
     }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 80px 5% 70px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tag {
-      display: inline-block;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      color: var(--accent);
-      margin-bottom: 16px;
-    }
-
-    .hero h1 {
-      font-size: 3.2rem;
-      font-weight: 900;
-      letter-spacing: 1px;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 600px;
-      margin: 0 auto 24px;
-      font-size: 1.1rem;
-    }
-
-    .server-banner-wrap {
-      max-width: 780px;
-      margin: 0 auto 28px;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      background: var(--card);
-    }
-
-    .server-banner-wrap img {
-      display: block;
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-    }
-
-    .ip-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--accent);
-      padding: 12px 20px;
-      border-radius: 12px;
-      cursor: pointer;
-      margin-bottom: 24px;
-    }
-
-    .ip-box code {
-      font-size: 1.1rem;
-      color: var(--accent);
-      font-weight: bold;
-    }
-
-    .btn-group {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 12px 24px;
-      border-radius: 10px;
-      font-weight: 600;
-      cursor: pointer;
-      border: none;
-      transition: 0.2s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #052e16;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--muted);
-    }
-
-    /* Grid & Kartlar */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -233,7 +347,6 @@
       font-size: 0.95rem;
     }
 
-    /* Tablo */
     table {
       width: 100%;
       border-collapse: collapse;
@@ -254,7 +367,6 @@
       font-size: 0.9rem;
     }
 
-    /* Mağaza Kartları */
     .rank-badge {
       display: inline-block;
       padding: 4px 10px;
@@ -266,7 +378,6 @@
       margin-bottom: 10px;
     }
 
-    /* Form */
     form {
       background: var(--card);
       border: 1px solid var(--border);
@@ -295,6 +406,28 @@
       font-size: 0.9rem;
       margin-top: 40px;
     }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 48px;
+      }
+
+      .hero-left {
+        text-align: center;
+      }
+
+      .hero-top-meta,
+      .btn-group {
+        justify-content: center;
+      }
+
+      .hero p,
+      .ip-box {
+        margin-left: auto;
+        margin-right: auto;
+      }
+    }
   </style>
 </head>
 <body>
@@ -309,32 +442,58 @@
       <a href="#magaza">Mağaza</a>
       <a href="#destek">Destek &amp; Başvuru</a>
     </nav>
-    <div class="status-badge" id="online-status">SMP • 1. SEZON | Oyuncu sayısı kontrol ediliyor...</div>
+    <div class="status-badge" id="online-status">SMP • 1. SEZON</div>
   </header>
 
   <!-- Ana Giriş (Hero) -->
   <div class="hero" id="top">
-    <div class="tag">1. Sezon • Tek Mod • Tam Deneyim</div>
-    <h1>OPKAINSHSMP</h1>
-    <p>Hayatta kal, geliş, PvP arenalarında savaş. SMP 1. Sezon'da kendi hikâyeni yaz.</p>
+    <div class="hero-left">
+      <div class="hero-top-meta">
+        <div class="tag">✦ SMP • 1. SEZON</div>
+        <div class="live-indicator">
+          <span class="live-dot"></span>
+          <span id="live-player-text">Oyuncu sayısı kontrol ediliyor...</span>
+        </div>
+      </div>
 
-    <!-- Kendi sunucu fotoğrafının URL'sini veya repo'daki görsel adını (örn: sunucu.jpg) src içine yaz -->
-    <div class="server-banner-wrap">
-      <img
-        id="opkainshnwlogo-1.jpg"
-        src="https://images.unsplash.com/photo-1607513746994-51f730a44832?auto=format&fit=crop&w=1200&q=80"
-        alt="OpkainshSMP Sunucu Görseli"
-      />
+      <h1>
+        OPKAINSH
+        <span class="brand-green">SMP</span>
+      </h1>
+
+      <p>Hayatta kal, geliş, PvP arenalarında savaş. SMP 1. Sezon'da kendi hikâyeni yaz.</p>
+
+      <div class="ip-box" onclick="kopyalaIP()" title="Tıkla ve Kopyala">
+        <div>
+          <div class="ip-label">YENİ SUNUCU IP</div>
+          <code id="server-ip">opkainshsmp.dpdns.org</code>
+        </div>
+        <div class="ip-right">
+          <span id="copy-msg">Kopyala</span>
+          <span aria-hidden="true">❐</span>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          💬 Discord'a Katıl ↗
+        </a>
+        <a href="#siralama" class="btn btn-secondary">
+          🏆 SMP Sıralaması
+        </a>
+      </div>
     </div>
 
-    <div class="ip-box" onclick="kopyalaIP()" title="Tıkla ve Kopyala">
-      <code id="server-ip">opkainshsmp.dpdns.org</code>
-      <span id="copy-msg" style="font-size:0.85rem; color:#9ca3af;">(Kopyala)</span>
-    </div>
-
-    <div class="btn-group">
-      <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Discord'a Katıl</a>
-      <a href="#siralama" class="btn btn-secondary">SMP Sıralaması</a>
+    <div class="hero-right">
+      <div class="showcase-card">
+        <div class="server-banner-wrap">
+          <img id="server-photo" src="logo.jpg" alt="OpkainshSMP Sunucu Görseli" />
+        </div>
+        <div class="showcase-footer">
+          <span class="showcase-title">OpkainshSMP</span>
+          <span class="showcase-season">1. Sezon</span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -474,10 +633,10 @@
       const ip = document.getElementById('server-ip').innerText;
       navigator.clipboard.writeText(ip);
       const msg = document.getElementById('copy-msg');
-      msg.innerText = '✓ Kopyalandı!';
-      msg.style.color = '#10b981';
+      msg.innerText = 'Kopyalandı ✓';
+      msg.style.color = '#16db83';
       setTimeout(() => {
-        msg.innerText = '(Kopyala)';
+        msg.innerText = 'Kopyala';
         msg.style.color = '#9ca3af';
       }, 2000);
     }
@@ -490,6 +649,7 @@
 
     async function oyuncuSayisiniGuncelle() {
       const badge = document.getElementById('online-status');
+      const liveText = document.getElementById('live-player-text');
       const ip = document.getElementById('server-ip').innerText.trim();
 
       try {
@@ -499,15 +659,15 @@
 
         if (data && data.online) {
           const online = data.players?.online ?? 0;
-          const max = data.players?.max ?? 0;
-          badge.textContent = max > 0
-            ? `SMP • 1. SEZON | ${online}/${max} çevrimiçi`
-            : `SMP • 1. SEZON | ${online} çevrimiçi`;
+          liveText.textContent = `${online} çevrimiçi`;
+          badge.textContent = `SMP • 1. SEZON | ${online} çevrimiçi`;
         } else {
-          badge.textContent = 'SMP • 1. SEZON | Sunucu Kapalı / Bakımda';
+          liveText.textContent = 'Sunucu kapalı';
+          badge.textContent = 'SMP • 1. SEZON | Kapalı';
         }
       } catch (err) {
-        badge.textContent = 'SMP • 1. SEZON | Durum Alınamadı';
+        liveText.textContent = 'Durum alınamadı';
+        badge.textContent = 'SMP • 1. SEZON';
       }
     }
 
