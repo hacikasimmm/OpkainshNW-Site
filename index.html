@@ -56,15 +56,6 @@
       scroll-margin-top: 88px;
     }
 
-    /* Görseldeki geniş/kutu başlık yazı tipi */
-    .display-title {
-      font-family: 'Chakra Petch', 'Inter', sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      transform: scaleX(1.06);
-      transform-origin: left center;
-    }
-
     /* Üst Menü */
     header {
       position: sticky;
@@ -174,7 +165,7 @@
     .hero-top-meta {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
       flex-wrap: wrap;
       margin-bottom: 22px;
     }
@@ -198,6 +189,24 @@
       border-color: rgba(255, 255, 255, 0.85);
     }
 
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(11, 18, 32, 0.92);
+      border: 1px solid #24334d;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e5e7eb;
+      transition: border-color 0.18s ease;
+    }
+
+    .version-badge:hover {
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
     .live-indicator {
       display: inline-flex;
       align-items: center;
@@ -205,6 +214,7 @@
       font-size: 0.9rem;
       color: #d1d5db;
       font-weight: 500;
+      margin-left: 4px;
     }
 
     .live-dot {
@@ -653,13 +663,17 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      gap: 22px;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.22s ease, box-shadow 0.22s ease, background 0.2s ease;
     }
 
     .membership-card:hover {
-      border-color: rgba(255, 255, 255, 0.85);
-      transform: translateY(-2px);
+      transform: scale(1.03);
+      border-color: rgba(255, 255, 255, 0.9);
+      background: var(--card-hover);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      z-index: 3;
     }
 
     .tier-badge {
@@ -670,7 +684,7 @@
       font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.06em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .tier-badge.vip {
@@ -695,7 +709,70 @@
       color: var(--muted);
       font-size: 0.92rem;
       line-height: 1.6;
+      margin-bottom: 14px;
     }
+
+    /* Üzerine gelince açılan / öne çıkan VIP/MVIP/PVIP ayrıcalık kutusu */
+    .perks-box {
+      background: rgba(5, 8, 15, 0.85);
+      border: 1px solid #1e2b45;
+      border-radius: 12px;
+      padding: 12px 14px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      transition: max-height 0.28s ease, opacity 0.22s ease, margin-top 0.22s ease, border-color 0.2s ease;
+    }
+
+    .membership-card:hover .perks-box {
+      max-height: 340px;
+      opacity: 1;
+      margin-top: 12px;
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .perks-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      margin-bottom: 8px;
+    }
+
+    .perks-list {
+      list-style: none;
+      display: grid;
+      gap: 5px;
+      font-size: 0.83rem;
+      color: #d1d5db;
+    }
+
+    .perks-list li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .perks-list li .perk-bullet {
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .perks-list li.perk-discord {
+      margin-top: 4px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(156, 163, 175, 0.25);
+      color: #9ca3af;
+      font-size: 0.8rem;
+    }
+
+    .perks-list li.perk-discord .arrow-vip { color: #eab308; font-weight: 700; }
+    .perks-list li.perk-discord .arrow-mvip { color: #38bdf8; font-weight: 700; }
+    .perks-list li.perk-discord .arrow-pvip { color: #9ca3af; font-weight: 700; }
+    .perks-list li.perk-discord .cmd-pink { color: #e879f9; font-weight: 600; }
 
     .price-text {
       font-family: 'Chakra Petch', 'Inter', sans-serif;
@@ -722,9 +799,13 @@
       transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
     }
 
+    .membership-card:hover .buy-btn {
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
     .buy-btn:hover {
       background: var(--accent-hover);
-      border-color: rgba(255, 255, 255, 0.9);
+      border-color: rgba(255, 255, 255, 0.95);
       transform: translateY(-1px);
     }
 
@@ -921,6 +1002,10 @@
       .grid-3 {
         grid-template-columns: 1fr;
       }
+
+      .membership-card:hover {
+        transform: scale(1.015);
+      }
     }
   </style>
 </head>
@@ -952,6 +1037,7 @@
     <div>
       <div class="hero-top-meta">
         <div class="tag">✦ SMP • 1. SEZON</div>
+        <div class="version-badge">[1.19.4-1.21x]</div>
         <div class="live-indicator">
           <span class="live-dot"></span>
           <span id="live-player-text">0 çevrimiçi</span>
@@ -1006,7 +1092,7 @@
 
   <!-- SMP Bölümü -->
   <section id="smp" class="section-divider">
-    <div class="section-kicker">TEK MOD • TAM DENEYİM</div>
+    <div class="section-kicker">TEK MOD • TAM DENEYİM • [1.19.4-1.21x]</div>
     <div class="section-header-row">
       <h2>SMP 1. Sezon</h2>
       <span class="active-pill">Aktif</span>
@@ -1126,14 +1212,28 @@
         Discord mağazasına git ↗
       </a>
     </div>
-    <p class="subtitle">SMP 1. Sezon ayrıcalıklarını Discord üzerinden satın al.</p>
+    <p class="subtitle">SMP 1. Sezon ayrıcalıklarını Discord üzerinden satın al. Ayrıcalıkları görmek için üyelik kartının üzerine gel.</p>
 
     <div class="grid-3">
+      <!-- VIP -->
       <div class="membership-card">
         <div>
           <span class="tier-badge vip">VIP</span>
           <p class="membership-desc">SMP 1. Sezon'da sarı VIP etiketi ve temel mağaza ayrıcalıkları.</p>
+
+          <div class="perks-box">
+            <div class="perks-title">VIP Ayrıcalıkları</div>
+            <ul class="perks-list">
+              <li><span class="perk-bullet">•</span><span>/craft komutu</span></li>
+              <li><span class="perk-bullet">•</span><span>İhalede 5 eşya satışa koyma hakkı</span></li>
+              <li><span class="perk-bullet">•</span><span>Özel VIP tagı</span></li>
+              <li><span class="perk-bullet">•</span><span>3 adet ev hakkı</span></li>
+              <li><span class="perk-bullet">•</span><span>VIP kit satın alma hakkı</span></li>
+              <li class="perk-discord"><span class="arrow-vip">▸</span><span>Detay ve alım için <span class="cmd-pink">/discord</span></span></li>
+            </ul>
+          </div>
         </div>
+
         <div>
           <div class="price-text">30.000 Cowoncy</div>
           <a
@@ -1147,11 +1247,26 @@
         </div>
       </div>
 
+      <!-- MVIP -->
       <div class="membership-card">
         <div>
           <span class="tier-badge mvip">MVIP</span>
           <p class="membership-desc">Yeşil MVIP etiketi ve genişletilmiş SMP mağaza ayrıcalıkları.</p>
+
+          <div class="perks-box">
+            <div class="perks-title">MVIP Ayrıcalıkları</div>
+            <ul class="perks-list">
+              <li><span class="perk-bullet">•</span><span>/craft komutu</span></li>
+              <li><span class="perk-bullet">•</span><span>/anvil komutu</span></li>
+              <li><span class="perk-bullet">•</span><span>İhalede 10 eşya satışa koyma hakkı</span></li>
+              <li><span class="perk-bullet">•</span><span>Özel MVIP tagı</span></li>
+              <li><span class="perk-bullet">•</span><span>4 adet ev hakkı</span></li>
+              <li><span class="perk-bullet">•</span><span>MVIP kit satın alma hakkı</span></li>
+              <li class="perk-discord"><span class="arrow-mvip">▸</span><span>Detay ve alım için <span class="cmd-pink">/discord</span></span></li>
+            </ul>
+          </div>
         </div>
+
         <div>
           <div class="price-text">50.000 Cowoncy</div>
           <a
@@ -1165,11 +1280,27 @@
         </div>
       </div>
 
+      <!-- PVIP -->
       <div class="membership-card">
         <div>
           <span class="tier-badge pvip">PVIP</span>
           <p class="membership-desc">Mor PVIP etiketi ve üst seviye SMP mağaza ayrıcalıkları.</p>
+
+          <div class="perks-box">
+            <div class="perks-title">PVIP Ayrıcalıkları</div>
+            <ul class="perks-list">
+              <li><span class="perk-bullet">•</span><span>/craft komutu</span></li>
+              <li><span class="perk-bullet">•</span><span>/anvil komutu</span></li>
+              <li><span class="perk-bullet">•</span><span>/ec komutu</span></li>
+              <li><span class="perk-bullet">•</span><span>İhalede 15 eşya satışa koyma hakkı</span></li>
+              <li><span class="perk-bullet">•</span><span>Özel PVIP tagı</span></li>
+              <li><span class="perk-bullet">•</span><span>5 adet ev hakkı</span></li>
+              <li><span class="perk-bullet">•</span><span>PVIP kit satın alma hakkı</span></li>
+              <li class="perk-discord"><span class="arrow-pvip">▸</span><span>Detay ve alım için <span class="cmd-pink">/discord</span></span></li>
+            </ul>
+          </div>
         </div>
+
         <div>
           <div class="price-text">100.000 Cowoncy</div>
           <a
@@ -1284,7 +1415,7 @@
 
   <!-- Footer -->
   <footer>
-    <div>© 2026 Opkainsh Network Tüm hakları saklıdır.</div>
+    <div>© 2026 Opkainsh Network Tüm hakları saklıdır. • [1.19.4-1.21x]</div>
     <div class="footer-right">
       <a
         href="https://discord.gg/DJ2zbvnbMv"
