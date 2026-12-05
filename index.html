@@ -624,7 +624,7 @@
       font-size: 0.98rem;
     }
 
-    /* Kartlar (Ortak Kenar Işığı Efektli) */
+    /* Kartlar */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -668,162 +668,121 @@
       line-height: 1.6;
     }
 
-    /* Özel Çizim Galeri / Sunucu Kareleri */
-    .gallery-card {
+    /* Süslenmiş PvP Arena Kartları */
+    .arena-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
-      cursor: pointer;
-      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+      position: relative;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
     }
 
-    .gallery-card:hover {
+    .arena-card:hover {
       border-color: rgba(255, 255, 255, 0.9);
-      box-shadow: 0 0 32px rgba(22, 219, 131, 0.22);
+      background: var(--card-hover);
       transform: translateY(-3px);
     }
 
-    .gallery-art-box {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      border-bottom: 1px solid var(--border);
+    .arena-card.emerald-arena:hover {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(16, 185, 129, 0.24);
     }
 
-    .gallery-art-box svg {
+    .arena-card.sky-arena:hover {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(56, 189, 248, 0.24);
+    }
+
+    .arena-card.colosseum-arena:hover {
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(245, 158, 11, 0.24);
+    }
+
+    .arena-thumb {
+      height: 215px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .arena-thumb svg {
       width: 100%;
       height: 100%;
       display: block;
       transition: transform 0.35s ease;
     }
 
-    .gallery-card:hover .gallery-art-box svg {
+    .arena-card:hover .arena-thumb svg {
       transform: scale(1.04);
     }
 
-    .gallery-zoom-badge {
+    .arena-mode-chip {
       position: absolute;
-      right: 12px;
-      bottom: 12px;
-      background: rgba(5, 8, 15, 0.78);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #f3f4f6;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .gallery-caption {
-      padding: 18px 20px 20px;
-    }
-
-    .gallery-caption-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .gallery-caption h3 {
+      top: 12px;
+      left: 12px;
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #f9fafb;
-    }
-
-    .gallery-tag {
       font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 9px;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: var(--accent-bright);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      backdrop-filter: blur(6px);
+      background: rgba(5, 8, 15, 0.72);
     }
 
-    .gallery-caption p {
-      color: var(--muted);
-      font-size: 0.88rem;
-      line-height: 1.55;
+    .arena-mode-chip.emerald {
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.45);
     }
 
-    /* Lightbox Modal */
-    .lightbox-modal {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(3, 6, 12, 0.88);
-      backdrop-filter: blur(10px);
-      display: none;
+    .arena-mode-chip.sky {
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+
+    .arena-mode-chip.gold {
+      color: #fbbf24;
+      border: 1px solid rgba(251, 191, 36, 0.45);
+    }
+
+    .arena-body {
+      padding: 20px 22px 24px;
+    }
+
+    .arena-title-row {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .lightbox-modal.open {
-      display: flex;
-    }
-
-    .lightbox-box {
-      width: 100%;
-      max-width: 820px;
-      background: var(--card);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 40px rgba(22, 219, 131, 0.2);
-    }
-
-    .lightbox-art {
-      aspect-ratio: 16 / 9;
-      width: 100%;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .lightbox-art svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .lightbox-footer {
-      padding: 18px 22px;
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 16px;
+      gap: 10px;
+      margin-bottom: 8px;
     }
 
-    .lightbox-footer h3 {
+    .arena-body h3 {
       font-family: 'Chakra Petch', sans-serif;
       font-size: 1.2rem;
-      color: #f9fafb;
-      margin-bottom: 3px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
     }
 
-    .lightbox-footer p {
+    .arena-body h3.emerald-txt { color: #34d399; }
+    .arena-body h3.sky-txt { color: #38bdf8; }
+    .arena-body h3.gold-txt { color: #fbbf24; }
+
+    .arena-tag-mini {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #d1d5db;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .arena-body p {
       color: var(--muted);
       font-size: 0.9rem;
-    }
-
-    .lightbox-close {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .lightbox-close:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: #ffffff;
+      line-height: 1.55;
     }
 
     /* Komut Rehberi Kartları */
@@ -940,143 +899,7 @@
       color: var(--accent-bright);
     }
 
-    /* PvP Arena Kartları */
-    .arena-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .arena-card:hover {
-      border-color: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 0 28px rgba(22, 219, 131, 0.18);
-      transform: translateY(-2px);
-    }
-
-    .arena-thumb {
-      height: 195px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .arena-thumb.emerald {
-      background:
-        radial-gradient(circle at 50% 62%, rgba(16, 185, 129, 0.28), transparent 62%),
-        linear-gradient(180deg, #0b1817 0%, #071014 100%);
-    }
-
-    .arena-thumb.sky {
-      background:
-        radial-gradient(circle at 50% 58%, rgba(56, 189, 248, 0.22), transparent 62%),
-        linear-gradient(180deg, #0b1628 0%, #070d19 100%);
-    }
-
-    .arena-thumb.colosseum {
-      background:
-        radial-gradient(circle at 50% 60%, rgba(245, 158, 11, 0.22), transparent 62%),
-        linear-gradient(180deg, #1b140b 0%, #0c0a09 100%);
-    }
-
-    .arena-scene {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      gap: 28px;
-      padding-bottom: 8px;
-    }
-
-    .fighter {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .fighter-head {
-      width: 26px;
-      height: 26px;
-      border-radius: 5px;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .fighter-body {
-      width: 34px;
-      height: 44px;
-      border-radius: 6px;
-      border: 2px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .fighter.left .fighter-head,
-    .fighter.left .fighter-body {
-      background: #0d9488;
-    }
-
-    .fighter.right .fighter-head,
-    .fighter.right .fighter-body {
-      background: #7c3aed;
-    }
-
-    .arena-thumb.sky .fighter.left .fighter-head,
-    .arena-thumb.sky .fighter.left .fighter-body {
-      background: #2563eb;
-    }
-
-    .arena-thumb.sky .fighter.right .fighter-head,
-    .arena-thumb.sky .fighter.right .fighter-body {
-      background: #d97706;
-    }
-
-    .arena-thumb.colosseum .fighter.left .fighter-head,
-    .arena-thumb.colosseum .fighter.left .fighter-body {
-      background: #475569;
-    }
-
-    .arena-thumb.colosseum .fighter.right .fighter-head,
-    .arena-thumb.colosseum .fighter.right .fighter-body {
-      background: #b45309;
-    }
-
-    .clash-mark {
-      font-family: 'Chakra Petch', sans-serif;
-      font-weight: 700;
-      font-size: 1.35rem;
-      color: var(--accent-bright);
-      align-self: center;
-      margin-bottom: 22px;
-      text-shadow: 0 0 14px rgba(22, 219, 131, 0.6);
-    }
-
-    .arena-body {
-      padding: 20px 22px 24px;
-    }
-
-    .arena-body h3 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-    }
-
-    .arena-body h3.emerald-txt { color: #34d399; }
-    .arena-body h3.sky-txt { color: #38bdf8; }
-    .arena-body h3.gold-txt { color: #fbbf24; }
-
-    .arena-body p {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    /* Mağaza / Üyelikler (İkon ve Rozet Vurgulu) */
+    /* Mağaza / Üyelikler */
     .store-top-link {
       color: var(--accent-bright);
       font-size: 0.9rem;
@@ -1620,7 +1443,6 @@
       <nav id="main-nav">
         <a href="#smp">SMP</a>
         <a href="#pvp">PvP</a>
-        <a href="#galeri">Galeri</a>
         <a href="#komutlar">Komutlar</a>
         <a href="#kurallar">Kurallar</a>
         <a href="#magaza">Mağaza</a>
@@ -1759,235 +1581,159 @@
     </div>
   </section>
 
-  <!-- PvP Arenaları -->
+  <!-- Süslenmiş PvP Arenaları -->
   <section id="pvp" class="section-divider">
     <div class="section-header-row">
       <div class="section-title-group">
         <div class="section-icon-box">⚔</div>
         <div>
+          <div class="section-kicker" style="margin-bottom: 3px;">REKABETÇİ SAHALAR</div>
           <h2>PvP Arenaları</h2>
-          <p class="subtitle" style="margin-bottom: 0;">Opkainsh Network SMP sunucusu arenalarında rakiplerinle karşılaş, yeteneklerini göster.</p>
         </div>
       </div>
+      <span class="active-pill">3 Aktif Arena</span>
     </div>
+    <p class="subtitle">Opkainsh Network SMP arenalarında rakiplerinle karşılaş, kalkanını kaldır ve zirveye oyna.</p>
 
-    <div class="grid-3" style="margin-top: 28px;">
-      <div class="arena-card">
-        <div class="arena-thumb emerald">
-          <div class="arena-scene">
-            <div class="fighter left">
-              <div class="fighter-head"></div>
-              <div class="fighter-body"></div>
-            </div>
-            <div class="clash-mark">⚔</div>
-            <div class="fighter right">
-              <div class="fighter-head"></div>
-              <div class="fighter-body"></div>
-            </div>
-          </div>
+    <div class="grid-3" style="margin-top: 24px;">
+      <!-- Orman -->
+      <div class="arena-card emerald-arena">
+        <div class="arena-thumb">
+          <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgOrmanPvp" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#061718" />
+                <stop offset="100%" stop-color="#0b2a24" />
+              </linearGradient>
+              <radialGradient id="glowOrmanPvp" cx="50%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#16db83" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#16db83" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="480" height="280" fill="url(#bgOrmanPvp)" />
+            <rect width="480" height="280" fill="url(#glowOrmanPvp)" />
+            <!-- Zemin Izgarası -->
+            <path d="M0,224 L480,224 M0,248 L480,248 M80,206 L40,280 M180,206 L160,280 M240,206 L240,280 M300,206 L320,280 M400,206 L440,280" stroke="#10b981" stroke-opacity="0.16" stroke-width="1.2" />
+            <!-- Ağaçlar -->
+            <rect x="64" y="156" width="14" height="50" fill="#3b271a" />
+            <rect x="42" y="114" width="58" height="46" rx="6" fill="#059669" />
+            <rect x="52" y="96" width="38" height="24" rx="5" fill="#16db83" />
+
+            <rect x="402" y="152" width="14" height="54" fill="#3b271a" />
+            <rect x="380" y="110" width="58" height="46" rx="6" fill="#0d9488" />
+            <rect x="390" y="92" width="38" height="24" rx="5" fill="#34d399" />
+
+            <!-- Sol Savaşçı + Kalkan -->
+            <rect x="146" y="138" width="24" height="24" rx="4" fill="#0d9488" stroke="#6ee7b7" stroke-width="1.5" />
+            <rect x="142" y="165" width="32" height="40" rx="5" fill="#115e59" />
+            <rect x="176" y="168" width="14" height="28" rx="4" fill="#34d399" opacity="0.85" />
+
+            <!-- Sağ Savaşçı -->
+            <rect x="310" y="138" width="24" height="24" rx="4" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5" />
+            <rect x="306" y="165" width="32" height="40" rx="5" fill="#5b21b6" />
+            <rect x="292" y="154" width="8" height="36" rx="2" transform="rotate(-20 296 172)" fill="#e5e7eb" />
+
+            <!-- Merkez Vurgu -->
+            <circle cx="240" cy="166" r="24" fill="#10b981" fill-opacity="0.16" stroke="#16db83" stroke-opacity="0.5" />
+            <text x="240" y="173" text-anchor="middle" fill="#34d399" font-size="20" font-weight="bold">⚔</text>
+            <rect x="0" y="206" width="480" height="8" fill="#10b981" />
+          </svg>
+          <span class="arena-mode-chip emerald">✦ ORMAN PVE / PVP</span>
         </div>
         <div class="arena-body">
-          <h3 class="emerald-txt">Orman</h3>
+          <div class="arena-title-row">
+            <h3 class="emerald-txt">Orman</h3>
+            <span class="arena-tag-mini">Açık Alan</span>
+          </div>
           <p>Kalabalığın önünde kalkanını kaldır, Ormanın lideri ol.</p>
         </div>
       </div>
 
-      <div class="arena-card">
-        <div class="arena-thumb sky">
-          <div class="arena-scene">
-            <div class="fighter left">
-              <div class="fighter-head"></div>
-              <div class="fighter-body"></div>
-            </div>
-            <div class="clash-mark" style="color: #38bdf8;">✦</div>
-            <div class="fighter right">
-              <div class="fighter-head"></div>
-              <div class="fighter-body"></div>
-            </div>
-          </div>
+      <!-- Event Arenası -->
+      <div class="arena-card sky-arena">
+        <div class="arena-thumb">
+          <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bgEventPvp" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#071226" />
+                <stop offset="100%" stop-color="#0d2344" />
+              </linearGradient>
+              <radialGradient id="glowEventPvp" cx="50%" cy="48%" r="55%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="480" height="280" fill="url(#bgEventPvp)" />
+            <rect width="480" height="280" fill="url(#glowEventPvp)" />
+            <!-- Işık Hüzmesi -->
+            <rect x="232" y="0" width="16" height="196" fill="#38bdf8" opacity="0.25" />
+            <rect x="237" y="0" width="6" height="196" fill="#bae6fd" opacity="0.65" />
+            <!-- Yan Adalar -->
+            <rect x="54" y="138" width="68" height="12" rx="3" fill="#38bdf8" />
+            <polygon points="60,150 116,150 96,180 80,180" fill="#1e293b" />
+            <rect x="358" y="132" width="68" height="12" rx="3" fill="#38bdf8" />
+            <polygon points="364,144 420,144 400,174 384,174" fill="#1e293b" />
+            <!-- Ana Etkinlik Platformu -->
+            <rect x="140" y="196" width="200" height="12" rx="4" fill="#38bdf8" />
+            <polygon points="152,208 328,208 296,256 184,256" fill="#0f172a" />
+            <!-- Etkinlik Kristali -->
+            <polygon points="240,142 256,166 240,190 224,166" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5" />
+            <circle cx="182" cy="176" r="10" fill="#0284c7" />
+            <circle cx="298" cy="176" r="10" fill="#d97706" />
+          </svg>
+          <span class="arena-mode-chip sky">✦ ETKİNLİK MODU</span>
         </div>
         <div class="arena-body">
-          <h3 class="sky-txt">Event Arenası</h3>
+          <div class="arena-title-row">
+            <h3 class="sky-txt">Event Arenası</h3>
+            <span class="arena-tag-mini">Özel Ödül</span>
+          </div>
           <p>Etkinlikte hayatta kal zirveye çık.</p>
         </div>
       </div>
 
-      <div class="arena-card">
-        <div class="arena-thumb colosseum">
-          <div class="arena-scene">
-            <div class="fighter left">
-              <div class="fighter-head"></div>
-              <div class="fighter-body"></div>
-            </div>
-            <div class="clash-mark" style="color: #fbbf24;">🛡</div>
-            <div class="fighter right">
-              <div class="fighter-head"></div>
-              <div class="fighter-body"></div>
-            </div>
-          </div>
-        </div>
-        <div class="arena-body">
-          <h3 class="gold-txt">Kolosseum</h3>
-          <p>Kılıcını kuşan, rakibini yen ve arenanın zirvesine çık.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Galeri / Sunucu Kareleri Bölümü (Özel Vektör Sahne Çizimleri + Lightbox) -->
-  <section id="galeri" class="section-divider">
-    <div class="section-kicker">ATMOSFER • BÖLGELER</div>
-    <div class="section-title-group" style="margin-bottom: 10px;">
-      <div class="section-icon-box">🖼</div>
-      <h2>Sunucu Kareleri</h2>
-    </div>
-    <p class="subtitle">Opkainsh Network SMP atmosferinden öne çıkan bölgeler. Büyütmek için karta tıkla.</p>
-
-    <div class="grid-3">
-      <!-- Kare 1: Zümrüt Orman -->
-      <div
-        class="gallery-card"
-        onclick="galeriAc('art-orman', 'Zümrüt Orman &amp; Üs Bölgesi', 'Overworld ±2.500 sınırları içinde kaynak topla, klan üssünü inşa et ve hakimiyet kur.')"
-      >
-        <div class="gallery-art-box" id="art-orman">
-          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
+      <!-- Kolosseum -->
+      <div class="arena-card colosseum-arena">
+        <div class="arena-thumb">
+          <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="skyOrman" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#05131c" />
-                <stop offset="100%" stop-color="#0b2926" />
+              <linearGradient id="bgColPvp" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#191008" />
+                <stop offset="100%" stop-color="#2c190b" />
               </linearGradient>
-              <radialGradient id="moonGlow" cx="76%" cy="24%" r="32%">
-                <stop offset="0%" stop-color="#16db83" stop-opacity="0.45" />
-                <stop offset="100%" stop-color="#16db83" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="640" height="400" fill="url(#skyOrman)" />
-            <rect width="640" height="400" fill="url(#moonGlow)" />
-            <!-- Yıldızlar -->
-            <rect x="85" y="54" width="4" height="4" fill="#6ee7b7" opacity="0.8" />
-            <rect x="190" y="38" width="5" height="5" fill="#d1fae5" opacity="0.65" />
-            <rect x="330" y="64" width="4" height="4" fill="#34d399" opacity="0.7" />
-            <rect x="550" y="52" width="4" height="4" fill="#a7f3d0" opacity="0.75" />
-            <!-- Ay -->
-            <rect x="462" y="62" width="46" height="46" rx="4" fill="#d1fae5" />
-            <rect x="470" y="70" width="12" height="12" fill="#a7f3d0" />
-            <!-- Uzak Dağ Silüeti -->
-            <polygon points="0,280 110,165 230,260 350,145 485,250 640,170 640,400 0,400" fill="#071b1c" />
-            <!-- Blok Ağaçlar Sol -->
-            <rect x="78" y="232" width="18" height="72" fill="#3f2a1d" />
-            <rect x="44" y="176" width="86" height="62" rx="4" fill="#0d9488" />
-            <rect x="58" y="152" width="58" height="30" rx="4" fill="#16db83" />
-            <!-- Blok Ağaçlar Sağ -->
-            <rect x="512" y="220" width="20" height="84" fill="#3f2a1d" />
-            <rect x="474" y="160" width="96" height="66" rx="4" fill="#059669" />
-            <rect x="490" y="136" width="64" height="30" rx="4" fill="#10b981" />
-            <!-- Zümrüt Kristali -->
-            <polygon points="320,185 346,225 320,275 294,225" fill="#16db83" />
-            <polygon points="320,185 346,225 320,235" fill="#6ee7b7" />
-            <!-- Zemin Blokları -->
-            <rect x="0" y="295" width="640" height="18" fill="#10b981" />
-            <rect x="0" y="313" width="640" height="87" fill="#091716" />
-          </svg>
-          <span class="gallery-zoom-badge">🔍 Büyüt</span>
-        </div>
-        <div class="gallery-caption">
-          <div class="gallery-caption-top">
-            <h3>Zümrüt Orman &amp; Üs</h3>
-            <span class="gallery-tag">Overworld</span>
-          </div>
-          <p>Kaynak topla, ekibinle güvenli üssünü kur ve sezona damganı vur.</p>
-        </div>
-      </div>
-
-      <!-- Kare 2: Kolosseum Arenası -->
-      <div
-        class="gallery-card"
-        onclick="galeriAc('art-kolosseum', 'Kolosseum PvP Arenası', 'Kılıcını ve kalkanını kuşan, birebir kapışmalarda rakiplerini yenerek zirveye çık.')"
-      >
-        <div class="gallery-art-box" id="art-kolosseum">
-          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="skyCol" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#170f08" />
-                <stop offset="100%" stop-color="#2c180b" />
-              </linearGradient>
-              <radialGradient id="fireGlow" cx="50%" cy="62%" r="42%">
-                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45" />
+              <radialGradient id="glowColPvp" cx="50%" cy="56%" r="55%">
+                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34" />
                 <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
               </radialGradient>
             </defs>
-            <rect width="640" height="400" fill="url(#skyCol)" />
-            <rect width="640" height="400" fill="url(#fireGlow)" />
-            <!-- Arena Sütunları -->
-            <rect x="64" y="110" width="38" height="190" fill="#44403c" />
-            <rect x="56" y="102" width="54" height="14" fill="#78716c" />
-            <rect x="148" y="130" width="34" height="170" fill="#292524" />
-            <rect x="458" y="130" width="34" height="170" fill="#292524" />
-            <rect x="538" y="110" width="38" height="190" fill="#44403c" />
-            <rect x="530" y="102" width="54" height="14" fill="#78716c" />
-            <!-- Meşale Alevleri -->
-            <rect x="77" y="76" width="12" height="18" rx="3" fill="#fbbf24" />
-            <rect x="551" y="76" width="12" height="18" rx="3" fill="#fbbf24" />
+            <rect width="480" height="280" fill="url(#bgColPvp)" />
+            <rect width="480" height="280" fill="url(#glowColPvp)" />
+            <!-- Sütunlar -->
+            <rect x="52" y="76" width="26" height="130" fill="#44403c" />
+            <rect x="46" y="70" width="38" height="10" fill="#78716c" />
+            <rect x="116" y="96" width="22" height="110" fill="#292524" />
+            <rect x="342" y="96" width="22" height="110" fill="#292524" />
+            <rect x="402" y="76" width="26" height="130" fill="#44403c" />
+            <rect x="396" y="70" width="38" height="10" fill="#78716c" />
+            <!-- Meşaleler -->
+            <rect x="61" y="50" width="8" height="12" rx="2" fill="#fbbf24" />
+            <rect x="411" y="50" width="8" height="12" rx="2" fill="#fbbf24" />
             <!-- Çapraz Kılıç Amblemi -->
-            <rect x="315" y="135" width="10" height="110" rx="2" transform="rotate(35 320 190)" fill="#fbbf24" />
-            <rect x="315" y="135" width="10" height="110" rx="2" transform="rotate(-35 320 190)" fill="#fde68a" />
-            <circle cx="320" cy="190" r="14" fill="#f59e0b" />
+            <rect x="236" y="106" width="8" height="78" rx="2" transform="rotate(35 240 145)" fill="#fbbf24" />
+            <rect x="236" y="106" width="8" height="78" rx="2" transform="rotate(-35 240 145)" fill="#fde68a" />
+            <circle cx="240" cy="145" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5" />
             <!-- Arena Zemini -->
-            <rect x="0" y="295" width="640" height="16" fill="#d97706" />
-            <rect x="0" y="311" width="640" height="89" fill="#1c140d" />
+            <rect x="0" y="206" width="480" height="10" fill="#d97706" />
+            <rect x="0" y="216" width="480" height="64" fill="#17100a" />
           </svg>
-          <span class="gallery-zoom-badge">🔍 Büyüt</span>
+          <span class="arena-mode-chip gold">🛡 DÜELLO &amp; ARENA</span>
         </div>
-        <div class="gallery-caption">
-          <div class="gallery-caption-top">
-            <h3>Kolosseum Arenası</h3>
-            <span class="gallery-tag" style="color: #fbbf24; border-color: rgba(251,191,36,0.35); background: rgba(251,191,36,0.12);">PvP Arena</span>
+        <div class="arena-body">
+          <div class="arena-title-row">
+            <h3 class="gold-txt">Kolosseum</h3>
+            <span class="arena-tag-mini">Zirve Mücadelesi</span>
           </div>
-          <p>Kılıcını kuşan, rakiplerinle yüzleş ve arenanın şampiyonu ol.</p>
-        </div>
-      </div>
-
-      <!-- Kare 3: Gece Etkinlik & Gökyüzü Kalesi -->
-      <div
-        class="gallery-card"
-        onclick="galeriAc('art-event', 'Event Arenası &amp; Etkinlik Alanı', 'Özel etkinliklerde hayatta kal, sandıkları kap ve sezon ödüllerinin sahibi ol.')"
-      >
-        <div class="gallery-art-box" id="art-event">
-          <svg viewBox="0 0 640 400" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="skyEvent" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#060c1f" />
-                <stop offset="100%" stop-color="#0e2242" />
-              </linearGradient>
-              <radialGradient id="beaconGlow" cx="50%" cy="45%" r="45%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.42" />
-                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="640" height="400" fill="url(#skyEvent)" />
-            <rect width="640" height="400" fill="url(#beaconGlow)" />
-            <!-- Fener Işığı (Beacon Beam) -->
-            <rect x="306" y="0" width="28" height="270" fill="#38bdf8" opacity="0.28" />
-            <rect x="314" y="0" width="12" height="270" fill="#bae6fd" opacity="0.65" />
-            <!-- Yüzen Adalar -->
-            <rect x="92" y="185" width="94" height="16" rx="3" fill="#38bdf8" />
-            <polygon points="98,201 180,201 155,244 122,244" fill="#1e293b" />
-            <rect x="454" y="170" width="94" height="16" rx="3" fill="#38bdf8" />
-            <polygon points="460,186 542,186 518,230 484,230" fill="#1e293b" />
-            <!-- Merkez Platform & Sandık -->
-            <rect x="288" y="232" width="64" height="38" rx="4" fill="#0284c7" />
-            <rect x="312" y="244" width="16" height="14" rx="2" fill="#fbbf24" />
-            <rect x="210" y="270" width="220" height="18" rx="4" fill="#38bdf8" />
-            <polygon points="222,288 418,288 382,355 258,355" fill="#0f172a" />
-          </svg>
-          <span class="gallery-zoom-badge">🔍 Büyüt</span>
-        </div>
-        <div class="gallery-caption">
-          <div class="gallery-caption-top">
-            <h3>Event Arenası</h3>
-            <span class="gallery-tag" style="color: #38bdf8; border-color: rgba(56,189,248,0.35); background: rgba(56,189,248,0.12);">Etkinlik</span>
-          </div>
-          <p>Etkinlik saatlerinde fener ışığını takip et ve özel ganimetleri topla.</p>
+          <p>Kılıcını kuşan, rakibini yen ve arenanın zirvesine çık.</p>
         </div>
       </div>
     </div>
@@ -2333,20 +2079,6 @@
     </div>
   </footer>
 
-  <!-- Galeri Tam Ekran Penceresi (Lightbox) -->
-  <div class="lightbox-modal" id="gallery-lightbox" onclick="galeriKapatDis(event)">
-    <div class="lightbox-box">
-      <div class="lightbox-art" id="lightbox-art-slot"></div>
-      <div class="lightbox-footer">
-        <div>
-          <h3 id="lightbox-title">Başlık</h3>
-          <p id="lightbox-desc">Açıklama</p>
-        </div>
-        <button type="button" class="lightbox-close" onclick="galeriKapat()">Kapat ✕</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Sağ Alt Yukarı Çık Butonu -->
   <a href="#top" class="scroll-top-btn" id="scroll-top-btn" aria-label="Yukarı Çık" title="Yukarı Çık">
     ↑
@@ -2388,37 +2120,6 @@
         }
       }, 2000);
     }
-
-    // Galeri Lightbox Kontrolü
-    function galeriAc(artId, baslik, aciklama) {
-      const artEl = document.getElementById(artId);
-      const modal = document.getElementById('gallery-lightbox');
-      const slot = document.getElementById('lightbox-art-slot');
-      const titleEl = document.getElementById('lightbox-title');
-      const descEl = document.getElementById('lightbox-desc');
-
-      if (!artEl || !modal || !slot) return;
-      const svgEl = artEl.querySelector('svg');
-      slot.innerHTML = svgEl ? svgEl.outerHTML : '';
-      if (titleEl) titleEl.innerHTML = baslik;
-      if (descEl) descEl.innerHTML = aciklama;
-      modal.classList.add('open');
-    }
-
-    function galeriKapat() {
-      const modal = document.getElementById('gallery-lightbox');
-      if (modal) modal.classList.remove('open');
-    }
-
-    function galeriKapatDis(e) {
-      if (e.target && e.target.id === 'gallery-lightbox') {
-        galeriKapat();
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') galeriKapat();
-    });
 
     // Mobil Hamburger Menü Kontrolü
     const menuToggleBtn = document.getElementById('menu-toggle-btn');
