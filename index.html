@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Opkainsh Network</title>
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <link rel="apple-touch-icon" href="logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -114,11 +116,17 @@
       border-color: rgba(255, 255, 255, 0.85);
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     nav {
       display: flex;
-      gap: 14px;
+      gap: 8px;
       flex-wrap: wrap;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
     }
 
@@ -148,6 +156,27 @@
 
     .active-pill:hover {
       border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Hamburger Butonu */
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(14, 21, 37, 0.95);
+      border: 1px solid #233049;
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: rgba(255, 255, 255, 0.85);
+      color: #ffffff;
     }
 
     /* Ana Giriş (Hero) */
@@ -499,6 +528,118 @@
       color: var(--muted);
       font-size: 0.92rem;
       line-height: 1.6;
+    }
+
+    /* Komut Rehberi Kartları */
+    .cmd-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .cmd-card:hover {
+      border-color: rgba(255, 255, 255, 0.85);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .cmd-pill {
+      display: inline-block;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--accent-bright);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cmd-card h3 {
+      font-family: 'Chakra Petch', 'Inter', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #f9fafb;
+      margin-bottom: 6px;
+    }
+
+    .cmd-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    /* Sunucu Kuralları & Dünya Sınırları */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .rule-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 26px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+
+    .rule-card:hover {
+      border-color: rgba(255, 255, 255, 0.85);
+      background: var(--card-hover);
+      transform: translateY(-2px);
+    }
+
+    .rule-card h3 {
+      font-family: 'Chakra Petch', 'Inter', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #f9fafb;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .rule-list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: #d1d5db;
+      font-size: 0.92rem;
+    }
+
+    .rule-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      line-height: 1.5;
+    }
+
+    .rule-dot {
+      color: var(--accent-bright);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .border-stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(5, 8, 15, 0.82);
+      border: 1px solid #1b2840;
+    }
+
+    .border-stat-val {
+      font-family: 'Chakra Petch', monospace;
+      font-weight: 700;
+      color: var(--accent-bright);
     }
 
     /* PvP Arena Kartları */
@@ -992,13 +1133,76 @@
       color: #ffffff;
     }
 
+    /* Sağ Alt Yukarı Çık Butonu */
+    .scroll-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 60;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(11, 18, 32, 0.94);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--accent-bright);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      border-color: rgba(255, 255, 255, 0.9);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
     @media (max-width: 960px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      nav {
+        display: none;
+        width: 100%;
+        order: 3;
+        flex-direction: column;
+        background: rgba(11, 17, 30, 0.98);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px;
+        gap: 6px;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      nav a {
+        padding: 10px 12px;
+      }
+
       .hero {
         grid-template-columns: 1fr;
         padding-top: 48px;
       }
 
-      .grid-3 {
+      .grid-3,
+      .rules-grid {
         grid-template-columns: 1fr;
       }
 
@@ -1010,7 +1214,7 @@
 </head>
 <body>
 
-  <!-- Üst Menü (Sol Üstte Aktif Kullanıcı Sayısı) -->
+  <!-- Üst Menü (Sol Üstte Aktif Kullanıcı Sayısı + Mobil Hamburger Menü) -->
   <header>
     <div class="header-left">
       <a href="#top" class="logo">Opkainsh Network</a>
@@ -1020,15 +1224,28 @@
       </div>
     </div>
 
-    <nav>
+    <div class="header-right">
+      <div class="active-pill">Aktif</div>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menu-toggle-btn"
+        aria-label="Menüyü Aç/Kapat"
+        aria-expanded="false"
+      >
+        ☰
+      </button>
+    </div>
+
+    <nav id="main-nav">
       <a href="#smp">SMP</a>
       <a href="#pvp">PvP</a>
+      <a href="#komutlar">Komutlar</a>
+      <a href="#kurallar">Kurallar</a>
       <a href="#magaza">Mağaza</a>
       <a href="#duyurular">Duyurular</a>
       <a href="#destek">Destek</a>
     </nav>
-
-    <div class="active-pill">Aktif</div>
   </header>
 
   <!-- Ana Giriş (Hero) -->
@@ -1188,6 +1405,98 @@
           <h3 class="gold-txt">Kolosseum</h3>
           <p>Kılıcını kuşan, rakibini yen ve arenanın zirvesine çık.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Oyun İçi Komut Rehberi -->
+  <section id="komutlar" class="section-divider">
+    <div class="section-kicker">HIZLI REHBER</div>
+    <div class="section-title-group" style="margin-bottom: 10px;">
+      <div class="section-icon-box">⌨</div>
+      <h2>Oyun İçi Komutlar</h2>
+    </div>
+    <p class="subtitle">Sunucuda sık kullanılan temel SMP ve mağaza komutları.</p>
+
+    <div class="grid-3">
+      <div class="cmd-card">
+        <span class="cmd-pill">/warp</span>
+        <h3>Bölgelere Işınlan</h3>
+        <p>Orman, arena, takas ve diğer sunucu bölgeleri arasında hızlıca geçiş yap.</p>
+      </div>
+
+      <div class="cmd-card">
+        <span class="cmd-pill">/ah</span>
+        <h3>İhale Pazarı</h3>
+        <p>Oyuncuların satışa koyduğu eşyaları incele veya kendi eşyalarını açık artırmaya çıkar.</p>
+      </div>
+
+      <div class="cmd-card">
+        <span class="cmd-pill">/sethome &amp; /home</span>
+        <h3>Ev Noktası Kaydet</h3>
+        <p>Üssünü ev olarak kaydet ve dilediğin zaman tek komutla geri dön.</p>
+      </div>
+
+      <div class="cmd-card">
+        <span class="cmd-pill">/kit</span>
+        <h3>Başlangıç ve Üyelik Kitleri</h3>
+        <p>Mevcut rütbene tanımlı ekipman ve kaynak kitlerini talep et.</p>
+      </div>
+
+      <div class="cmd-card">
+        <span class="cmd-pill">/vipbilgi</span>
+        <h3>Üyelik Detayları</h3>
+        <p>VIP, MVIP ve PVIP rütbelerinin oyun içi ayrıcalıklarını menüden incele.</p>
+      </div>
+
+      <div class="cmd-card">
+        <span class="cmd-pill">/discord</span>
+        <h3>Discord Bağlantısı</h3>
+        <p>Topluluk sunucusuna, mağaza kanalına ve destek taleplerine hızlıca eriş.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sunucu Kuralları ve Dünya Sınırları -->
+  <section id="kurallar" class="section-divider">
+    <div class="section-kicker">ADİL OYUN • DÜNYA BİLGİSİ</div>
+    <div class="section-title-group" style="margin-bottom: 10px;">
+      <div class="section-icon-box">📜</div>
+      <h2>Sunucu Kuralları &amp; Dünya Sınırları</h2>
+    </div>
+    <p class="subtitle">Tüm oyuncuların adil ve sorunsuz bir SMP deneyimi yaşaması için temel kurallar.</p>
+
+    <div class="rules-grid">
+      <div class="rule-card">
+        <h3>⚖ Genel Oyun Kuralları</h3>
+        <ul class="rule-list">
+          <li><span class="rule-dot">•</span><span>Hile istemcisi, makro, X-Ray ve haksız avantaj sağlayan modlar yasaktır.</span></li>
+          <li><span class="rule-dot">•</span><span>Sohbette küfür, hakaret, ayrımcılık, spam ve reklam yapmak yasaktır.</span></li>
+          <li><span class="rule-dot">•</span><span>Oyun içi açıkları (bug/dupe) kullanmak yerine yetkililere bildirmek zorunludur.</span></li>
+          <li><span class="rule-dot">•</span><span>Gerçek para karşılığı eşya/hesap ticareti ve dolandırıcılık yasaktır.</span></li>
+        </ul>
+      </div>
+
+      <div class="rule-card">
+        <h3>🌍 Dünya Sınırları &amp; Sezon Bilgisi</h3>
+        <ul class="rule-list">
+          <li class="border-stat-row">
+            <span>Overworld (Ana Dünya) Sınırı</span>
+            <span class="border-stat-val">±2.500 x 2.500</span>
+          </li>
+          <li class="border-stat-row">
+            <span>Nether Dünyası Sınırı</span>
+            <span class="border-stat-val">±310 x 310</span>
+          </li>
+          <li class="border-stat-row">
+            <span>End Dünyası Sınırı</span>
+            <span class="border-stat-val">±2.500 x 2.500</span>
+          </li>
+          <li class="border-stat-row">
+            <span>Desteklenen Sürümler</span>
+            <span class="border-stat-val">1.19.4 - 1.21x</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
@@ -1426,23 +1735,87 @@
       </a>
       <span class="footer-ip" onclick="kopyalaIP()" title="IP'yi Kopyala">
         <span id="footer-ip-text">opkainshsmp.dpdns.org</span>
-        <span>❐</span>
+        <span id="footer-copy-icon">❐</span>
       </span>
     </div>
   </footer>
 
+  <!-- Sağ Alt Yukarı Çık Butonu -->
+  <a href="#top" class="scroll-top-btn" id="scroll-top-btn" aria-label="Yukarı Çık" title="Yukarı Çık">
+    ↑
+  </a>
+
   <script>
+    let kopyaZamanlayici = null;
+
     function kopyalaIP() {
       const ip = document.getElementById('server-ip').innerText.trim();
       navigator.clipboard.writeText(ip);
+
       const msg = document.getElementById('copy-msg');
-      msg.innerText = 'Kopyalandı ✓';
-      msg.style.color = '#16db83';
-      setTimeout(() => {
-        msg.innerText = 'Kopyala';
-        msg.style.color = '#9ca3af';
+      const footerIpText = document.getElementById('footer-ip-text');
+      const footerCopyIcon = document.getElementById('footer-copy-icon');
+
+      if (msg) {
+        msg.innerText = 'Kopyalandı ✓';
+        msg.style.color = '#16db83';
+      }
+      if (footerIpText) {
+        footerIpText.innerText = 'Kopyalandı ✓';
+      }
+      if (footerCopyIcon) {
+        footerCopyIcon.style.display = 'none';
+      }
+
+      if (kopyaZamanlayici) clearTimeout(kopyaZamanlayici);
+      kopyaZamanlayici = setTimeout(() => {
+        if (msg) {
+          msg.innerText = 'Kopyala';
+          msg.style.color = '#9ca3af';
+        }
+        if (footerIpText) {
+          footerIpText.innerText = ip;
+        }
+        if (footerCopyIcon) {
+          footerCopyIcon.style.display = 'inline';
+        }
       }, 2000);
     }
+
+    // Mobil Hamburger Menü Kontrolü
+    const menuToggleBtn = document.getElementById('menu-toggle-btn');
+    const mainNav = document.getElementById('main-nav');
+
+    if (menuToggleBtn && mainNav) {
+      menuToggleBtn.addEventListener('click', () => {
+        const isOpen = mainNav.classList.toggle('open');
+        menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
+        menuToggleBtn.textContent = isOpen ? '✕' : '☰';
+      });
+
+      mainNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('open');
+          menuToggleBtn.setAttribute('aria-expanded', 'false');
+          menuToggleBtn.textContent = '☰';
+        });
+      });
+    }
+
+    // Sağ Alt Yukarı Çık Butonu Görünürlüğü
+    const scrollTopBtn = document.getElementById('scroll-top-btn');
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!scrollTopBtn) return;
+        if (window.scrollY > 360) {
+          scrollTopBtn.classList.add('visible');
+        } else {
+          scrollTopBtn.classList.remove('visible');
+        }
+      },
+      { passive: true }
+    );
 
     function oyuncuMetniniYaz(sayi) {
       const kisiSayisi = Number.isFinite(Number(sayi)) ? Number(sayi) : 0;
