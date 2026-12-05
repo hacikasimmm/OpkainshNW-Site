@@ -1851,15 +1851,15 @@
         <ul class="rule-list">
           <li class="border-stat-row">
             <span>Overworld (Ana Dünya) Sınırı</span>
-            <span class="border-stat-val">±2.400 x 2.400</span>
+            <span class="border-stat-val">±2.500 x 2.500</span>
           </li>
           <li class="border-stat-row">
             <span>Nether Dünyası Sınırı</span>
-            <span class="border-stat-val">±300 x 300</span>
+            <span class="border-stat-val">±310 x 310</span>
           </li>
           <li class="border-stat-row">
             <span>End Dünyası Sınırı</span>
-            <span class="border-stat-val">±2.400 x 2.400</span>
+            <span class="border-stat-val">±2.500 x 2.500</span>
           </li>
           <li class="border-stat-row">
             <span>Desteklenen Sürümler</span>
@@ -2195,8 +2195,13 @@
       { passive: true }
     );
 
+    let sonGorunenSayi = null;
+    let sorguDevamEdiyor = false;
+
     function oyuncuMetniniYaz(sayi) {
       const kisiSayisi = Number.isFinite(Number(sayi)) ? Number(sayi) : 0;
+      if (kisiSayisi === sonGorunenSayi) return;
+      sonGorunenSayi = kisiSayisi;
       const yazi = `${kisiSayisi} çevrimiçi`;
       const topCountEl = document.getElementById('top-online-count');
       const heroCountEl = document.getElementById('live-player-text');
@@ -2204,9 +2209,9 @@
       if (heroCountEl) heroCountEl.textContent = yazi;
     }
 
-    async function apiDeneyipSayiAl(url, parser) {
+    async function tekKaynakSorgula(url, parser) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 4500);
+      const timeoutId = setTimeout(() => controller.abort(), 2200);
       try {
         const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
         clearTimeout(timeoutId);
@@ -2220,38 +2225,49 @@
     }
 
     async function oyuncuSayisiniGuncelle() {
-      const ip = document.getElementById('server-ip').innerText.trim();
-      const encodedIp = encodeURIComponent(ip);
-      const stamp = Date.now();
+      if (sorguDevamEdiyor) return;
+      sorguDevamEdiyor = true;
 
-      // 1. kaynak: mcsrvstat.us v3
-      let sayi = await apiDeneyipSayiAl(
-        `https://api.mcsrvstat.us/3/${encodedIp}?t=${stamp}`,
-        (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
-      );
+      try {
+        const ip = document.getElementById('server-ip').innerText.trim();
+        const encodedIp = encodeURIComponent(ip);
+        const cb = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
-      // 2. kaynak (yedek): mcsrvstat.us v2
-      if (sayi === null) {
-        sayi = await apiDeneyipSayiAl(
-          `https://api.mcsrvstat.us/2/${encodedIp}?t=${stamp}`,
-          (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
-        );
+        const kaynaklar = [
+          tekKaynakSorgula(
+            `https://api.mcsrvstat.us/3/${encodedIp}?_cb=${cb}`,
+            (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
+          ),
+          tekKaynakSorgula(
+            `https://api.mcsrvstat.us/2/${encodedIp}?_cb=${cb}`,
+            (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
+          ),
+          tekKaynakSorgula(
+            `https://mcapi.us/server/status?ip=${encodedIp}&_cb=${cb}`,
+            (data) => (data && data.online && typeof data.players?.now === 'number' ? data.players.now : null)
+          )
+        ];
+
+        const sonuclar = await Promise.all(kaynaklar);
+        const gecerliSayilar = sonuclar.filter((s) => typeof s === 'number' && Number.isFinite(s));
+
+        if (gecerliSayilar.length > 0) {
+          oyuncuMetniniYaz(gecerliSayilar[0]);
+        } else if (sonGorunenSayi === null) {
+          oyuncuMetniniYaz(0);
+        }
+      } finally {
+        sorguDevamEdiyor = false;
       }
-
-      // 3. kaynak (yedek): mcapi.us
-      if (sayi === null) {
-        sayi = await apiDeneyipSayiAl(
-          `https://mcapi.us/server/status?ip=${encodedIp}&t=${stamp}`,
-          (data) => (data && data.online && typeof data.players?.now === 'number' ? data.players.now : null)
-        );
-      }
-
-      oyuncuMetniniYaz(sayi ?? 0);
     }
 
     oyuncuSayisiniGuncelle();
     window.addEventListener('pageshow', oyuncuSayisiniGuncelle);
-    setInterval(oyuncuSayisiniGuncelle, 5000);
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        oyuncuSayisiniGuncelle();
+      }
+    }, 2500);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         oyuncuSayisiniGuncelle();
