@@ -712,7 +712,6 @@
       margin-bottom: 14px;
     }
 
-    /* Üzerine gelince açılan / öne çıkan VIP/MVIP/PVIP ayrıcalık kutusu */
     .perks-box {
       background: rgba(5, 8, 15, 0.85);
       border: 1px solid #1e2b45;
@@ -1445,38 +1444,63 @@
       }, 2000);
     }
 
-    async function oyuncuSayisiniGuncelle() {
+    function oyuncuMetniniYaz(sayi) {
+      const kisiSayisi = Number.isFinite(Number(sayi)) ? Number(sayi) : 0;
+      const yazi = `${kisiSayisi} çevrimiçi`;
       const topCountEl = document.getElementById('top-online-count');
       const heroCountEl = document.getElementById('live-player-text');
-      const ip = document.getElementById('server-ip').innerText.trim();
+      if (topCountEl) topCountEl.textContent = yazi;
+      if (heroCountEl) heroCountEl.textContent = yazi;
+    }
 
+    async function apiDeneyipSayiAl(url, parser) {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4500);
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-
-        const res = await fetch(
-          `https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}?t=${Date.now()}`,
-          { cache: 'no-store', signal: controller.signal }
-        );
+        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
         clearTimeout(timeoutId);
-
-        if (!res.ok) throw new Error('API yanıt vermedi');
+        if (!res.ok) return null;
         const data = await res.json();
-
-        const online = data && data.online ? (data.players?.online ?? 0) : 0;
-        const text = `${online} çevrimiçi`;
-
-        if (topCountEl) topCountEl.textContent = text;
-        if (heroCountEl) heroCountEl.textContent = text;
-      } catch (err) {
-        if (topCountEl) topCountEl.textContent = '0 çevrimiçi';
-        if (heroCountEl) heroCountEl.textContent = '0 çevrimiçi';
+        return parser(data);
+      } catch (_) {
+        clearTimeout(timeoutId);
+        return null;
       }
+    }
+
+    async function oyuncuSayisiniGuncelle() {
+      const ip = document.getElementById('server-ip').innerText.trim();
+      const encodedIp = encodeURIComponent(ip);
+      const stamp = Date.now();
+
+      // 1. kaynak: mcsrvstat.us v3
+      let sayi = await apiDeneyipSayiAl(
+        `https://api.mcsrvstat.us/3/${encodedIp}?t=${stamp}`,
+        (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
+      );
+
+      // 2. kaynak (yedek): mcsrvstat.us v2
+      if (sayi === null) {
+        sayi = await apiDeneyipSayiAl(
+          `https://api.mcsrvstat.us/2/${encodedIp}?t=${stamp}`,
+          (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
+        );
+      }
+
+      // 3. kaynak (yedek): mcapi.us
+      if (sayi === null) {
+        sayi = await apiDeneyipSayiAl(
+          `https://mcapi.us/server/status?ip=${encodedIp}&t=${stamp}`,
+          (data) => (data && data.online && typeof data.players?.now === 'number' ? data.players.now : null)
+        );
+      }
+
+      oyuncuMetniniYaz(sayi ?? 0);
     }
 
     oyuncuSayisiniGuncelle();
     window.addEventListener('pageshow', oyuncuSayisiniGuncelle);
-    setInterval(oyuncuSayisiniGuncelle, 10000);
+    setInterval(oyuncuSayisiniGuncelle, 5000);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         oyuncuSayisiniGuncelle();
