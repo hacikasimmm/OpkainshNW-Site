@@ -259,6 +259,25 @@
       box-shadow: 0 0 16px rgba(22, 219, 131, 0.22);
     }
 
+    .top-discord-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(88, 101, 242, 0.14);
+      border: 1px solid rgba(88, 101, 242, 0.36);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .top-discord-badge:hover {
+      border-color: var(--hover-outline);
+      color: var(--heading);
+    }
+
     /* Tema Seçici (Siyah / Gri / Beyaz) */
     .theme-switcher {
       display: inline-flex;
@@ -442,10 +461,23 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--text);
       font-weight: 500;
-      margin-left: 4px;
+      margin-left: 2px;
+    }
+
+    .discord-inline-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(88, 101, 242, 0.14);
+      border: 1px solid rgba(88, 101, 242, 0.36);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .live-dot {
@@ -1162,17 +1194,18 @@
     .cmd-mini-list {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 11px;
     }
 
     .cmd-mini-item {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 16px;
+      border-radius: 11px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      cursor: pointer;
       transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
     }
 
@@ -1184,12 +1217,12 @@
 
     .cmd-mini-tag {
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: var(--accent-bright);
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.28);
-      padding: 3px 9px;
+      padding: 2px 8px;
       border-radius: 7px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -1197,24 +1230,28 @@
 
     .cmd-mini-desc {
       color: var(--text);
-      font-size: 0.88rem;
-      line-height: 1.4;
+      font-size: 0.85rem;
+      line-height: 1.38;
     }
 
-    /* Sunucu Kuralları & Discord Kuralları */
+    /* Mini Genel Oyun Kuralları & Discord Sunucu Kuralları */
     .rules-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 18px;
       align-items: start;
     }
 
     .rule-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
+      border-radius: 15px;
+      padding: 24px;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rule-card.mini-rule-card {
+      padding: 18px 20px;
     }
 
     .rule-card:hover {
@@ -1226,29 +1263,34 @@
 
     .rule-card h3 {
       font-family: 'Chakra Petch', 'Inter', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.14rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--heading);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
     .rule-list {
       list-style: none;
       display: grid;
-      gap: 10px;
+      gap: 9px;
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
+    }
+
+    .mini-rule-card .rule-list {
+      gap: 7px;
+      font-size: 0.84rem;
     }
 
     .rule-list li {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      line-height: 1.5;
+      gap: 8px;
+      line-height: 1.45;
     }
 
     .rule-dot {
@@ -1524,31 +1566,42 @@
       transform: translateY(-1px);
     }
 
-    /* Media Şartları & Rol Ayrıcalıkları */
+    /* Küçültülmüş Media Şartları & Rol Ayrıcalıkları */
+    .compact-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
     .media-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
+      border-radius: 14px;
+      padding: 16px 18px;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .media-card:hover {
       border-color: var(--hover-outline);
       background: var(--card-hover);
-      box-shadow: 0 0 28px rgba(232, 121, 249, 0.18);
+      box-shadow: 0 0 24px rgba(232, 121, 249, 0.16);
       transform: translateY(-2px);
     }
 
     .media-card h3 {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--heading);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 7px;
+    }
+
+    .media-card .rule-list {
+      gap: 6px;
+      font-size: 0.83rem;
     }
 
     .media-highlight {
@@ -1558,19 +1611,24 @@
 
     .media-subnote {
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.78rem;
     }
 
     .role-perk-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
+      border-radius: 14px;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 18px;
+      gap: 12px;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .role-perk-card .rule-list {
+      gap: 6px;
+      font-size: 0.83rem;
     }
 
     .role-perk-card:hover {
@@ -1580,7 +1638,7 @@
     }
 
     .role-perk-card.media-role:hover {
-      box-shadow: 0 0 28px rgba(232, 121, 249, 0.22);
+      box-shadow: 0 0 24px rgba(232, 121, 249, 0.2);
     }
 
     /* Koyu Mavi Booster Bilgilendirme Kartı */
@@ -1591,21 +1649,21 @@
 
     .role-perk-card.booster-role:hover {
       background: linear-gradient(160deg, rgba(30, 64, 175, 0.28), var(--card-hover) 62%);
-      box-shadow: 0 0 32px rgba(29, 78, 216, 0.34);
+      box-shadow: 0 0 30px rgba(29, 78, 216, 0.34);
     }
 
     .role-badge-pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
-      border-radius: 8px;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 7px;
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       width: fit-content;
-      margin-bottom: 12px;
+      margin-bottom: 9px;
     }
 
     .role-badge-pill.media {
@@ -1623,11 +1681,11 @@
     .role-summary-banner {
       background: var(--sub-surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 0.9rem;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
       color: var(--text);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
 
     .booster-role .role-summary-banner {
@@ -1643,15 +1701,15 @@
     .tier-chips-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 6px;
+      margin-top: 6px;
     }
 
     .mini-rank-chip {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 3px 10px;
+      padding: 2px 8px;
       border-radius: 6px;
     }
 
@@ -1787,10 +1845,10 @@
 
     .support-action {
       color: var(--accent-bright);
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 6px 10px;
-      margin-left: -10px;
+      padding: 5px 9px;
+      margin-left: -9px;
       border-radius: 8px;
       border: 1px solid transparent;
       display: inline-flex;
@@ -1971,6 +2029,7 @@
 
       .grid-3,
       .grid-2,
+      .compact-grid-2,
       .rules-grid,
       .cmd-mini-list {
         grid-template-columns: 1fr;
@@ -2007,6 +2066,16 @@
         <span class="live-dot"></span>
         <span id="top-online-count">0 çevrimiçi</span>
       </div>
+      <a
+        href="https://discord.gg/DJ2zbvnbMv"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="top-discord-badge"
+        title="Discord Üye Sayısı"
+      >
+        <span>💬</span>
+        <span id="top-discord-count">Discord: —</span>
+      </a>
 
       <div class="theme-switcher" role="group" aria-label="Tema Rengi Seçici">
         <button type="button" class="theme-btn active" data-theme-target="black" onclick="temaDegistir('black')">
@@ -2054,6 +2123,10 @@
         <div class="live-indicator">
           <span class="live-dot"></span>
           <span id="live-player-text">0 çevrimiçi</span>
+        </div>
+        <div class="discord-inline-stat">
+          <span>💬</span>
+          <span id="hero-discord-count">Discord: — üye</span>
         </div>
       </div>
 
@@ -2406,7 +2479,7 @@
 
   <!-- Mini & Sade Oyun İçi Komutlar -->
   <section id="komutlar" class="section-divider reveal-on-scroll">
-    <div class="section-kicker">HIZLI REHBER</div>
+    <div class="section-kicker">HIZLI REHBER • KOPYALAMAK İÇİN TIKLA</div>
     <div class="section-title-group" style="margin-bottom: 8px;">
       <div class="section-icon-box">⌨</div>
       <h2>Oyun İçi Komutlar</h2>
@@ -2414,54 +2487,54 @@
     <p class="subtitle">Sunucuda kullanabileceğin temel komutlar.</p>
 
     <div class="cmd-mini-list">
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/sat')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/sat</span>
         <span class="cmd-mini-desc">Eşyalarını satarak gelir elde et.</span>
       </div>
 
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/nv')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/nv</span>
         <span class="cmd-mini-desc">Gece görüşü verir.</span>
       </div>
 
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/market')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/market</span>
         <span class="cmd-mini-desc">Marketi incele, yeni fırsatları kaçırma.</span>
       </div>
 
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/rtp')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/rtp</span>
         <span class="cmd-mini-desc">Rastgele bir konuma ışınlan ve macerana başla.</span>
       </div>
 
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/ah')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/ah</span>
         <span class="cmd-mini-desc">Pazarı incele, uygun fiyatlı ürünleri kaçırma.</span>
       </div>
 
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/sipariş')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/sipariş</span>
         <span class="cmd-mini-desc">Eşya siparişi verebilirsiniz.</span>
       </div>
 
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/kit')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/kit</span>
         <span class="cmd-mini-desc">Daha güçlü eşyalar alabilirsin.</span>
       </div>
 
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/discord')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/discord</span>
         <span class="cmd-mini-desc">Topluluğumuza katılabilirsin.</span>
       </div>
 
-      <div class="cmd-mini-item">
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/magaza')" title="Komutu Kopyala">
         <span class="cmd-mini-tag">/magaza</span>
         <span class="cmd-mini-desc">Sadece belirli eşyaları alabildiğiniz mağaza.</span>
       </div>
     </div>
   </section>
 
-  <!-- Sunucu Kuralları & Discord Sunucu Kuralları -->
+  <!-- Mini Genel Oyun Kuralları & Discord Sunucu Kuralları -->
   <section id="kurallar" class="section-divider reveal-on-scroll">
     <div class="section-kicker">ADİL OYUN • TOPLULUK DÜZENİ</div>
     <div class="section-title-group" style="margin-bottom: 10px;">
@@ -2471,13 +2544,16 @@
     <p class="subtitle">Oyun içi ve Discord topluluğumuzda herkesin güvenli ve adil vakit geçirmesi için kurallar.</p>
 
     <div class="rules-grid">
-      <div class="rule-card">
+      <div class="rule-card mini-rule-card">
         <h3>⚖ Genel Oyun Kuralları</h3>
         <ul class="rule-list">
           <li><span class="rule-dot">•</span><span>Hile istemcisi, makro, X-Ray ve haksız avantaj sağlayan modlar yasaktır.</span></li>
           <li><span class="rule-dot">•</span><span>Sohbette küfür, hakaret, ayrımcılık, spam ve reklam yapmak yasaktır.</span></li>
-          <li><span class="rule-dot">•</span><span>Oyun içi açıkları (bug/dupe) kullanmak yerine yetkililere bildirmek zorunludur.</span></li>
-          <li><span class="rule-dot">•</span><span>Gerçek para karşılığı eşya/hesap ticareti ve dolandırıcılık yasaktır.</span></li>
+          <li><span class="rule-dot">•</span><span>Bug/dupe kullanmak yasaktır; açıkları yetkililere bildirin.</span></li>
+          <li><span class="rule-dot">•</span><span>TPA/PvP tuzağı kurmak ve oyuncuları bilerek mağdur etmek yasaktır.</span></li>
+          <li><span class="rule-dot">•</span><span>AFK farm ve sunucu performansını düşüren otomat sistemleri yasaktır.</span></li>
+          <li><span class="rule-dot">•</span><span>Gerçek para ile eşya/hesap satışı ve dolandırıcılık yasaktır.</span></li>
+          <li><span class="rule-dot">•</span><span>Yetkili kararlarına saygılı olun ve yan hesapla ceza aşmaya çalışmayın.</span></li>
         </ul>
       </div>
 
@@ -2640,7 +2716,7 @@
     </div>
   </section>
 
-  <!-- Media Nasıl Olunur & Medya / Booster Rolü Ayrıcalıkları -->
+  <!-- Küçültülmüş Media Şartları & Rol Ayrıcalıkları -->
   <section id="medya" class="section-divider reveal-on-scroll">
     <div class="section-kicker">İÇERİK ÜRETİCİSİ &amp; DESTEKÇİ</div>
     <div class="section-header-row">
@@ -2657,10 +2733,9 @@
         Discord'dan Başvur ↗
       </a>
     </div>
-    <p class="subtitle">Sunucumuzda içerik üreterek Media rankı alabilir veya Discord sunucumuzu boostlayarak tüm VIP ayrıcalıklarına erişebilirsin.</p>
+    <p class="subtitle">İçerik üreterek Media rankı veya boostlayarak VIP ayrıcalıkları al.</p>
 
-    <!-- Media Şartları ve Kurallar -->
-    <div class="grid-2" style="margin-bottom: 26px;">
+    <div class="compact-grid-2" style="margin-bottom: 14px;">
       <div class="media-card">
         <h3><span class="media-highlight">✦</span> Media Rank Şartları <span class="media-subnote">(1 şart yeterli)</span></h3>
         <ul class="rule-list">
@@ -2673,35 +2748,26 @@
       <div class="media-card">
         <h3><span class="media-highlight">✦</span> Kurallar &amp; Süre</h3>
         <ul class="rule-list">
-          <li><span class="media-highlight">▪</span><span>İçerik <strong>OpkainshNW</strong>'de olmalı</span></li>
-          <li><span class="media-highlight">▪</span><span>Videoda <strong>IP</strong> görünmeli</span></li>
-          <li><span class="media-highlight">▪</span><span><strong>Analytics</strong> gösterilmelidir</span></li>
-          <li><span class="media-highlight">▪</span><span>Ranklar <strong>30 gün</strong> geçerlidir ve bu süre boyunca ücretsiz kit alabilirsiniz</span></li>
-          <li><span class="media-highlight">▪</span><span>En az <strong>30 dakika</strong> yayın açmak</span></li>
-          <li><span class="media-highlight">▪</span><span>Video veya yayın hangi oyun modunda yapıldıysa, Media rankı o oyun modunda alırsınız</span></li>
-          <li><span class="media-highlight">▪</span><span>Her hafta en az <strong>1 video</strong> paylaşmanız gerekmektedir <span class="media-subnote">(Video izlenmeleri önemli değildir)</span></span></li>
-          <li><span class="media-highlight">▪</span><span>Lootdrop ile Media rankı alamazsınız</span></li>
+          <li><span class="media-highlight">▪</span><span>İçerik <strong>OpkainshNW</strong>'de olmalı; videoda <strong>IP</strong> ve <strong>Analytics</strong> görünmeli</span></li>
+          <li><span class="media-highlight">▪</span><span>Ranklar <strong>30 gün</strong> geçerli; en az <strong>30 dk</strong> yayın veya haftada <strong>1 video</strong> şartı var</span></li>
+          <li><span class="media-highlight">▪</span><span>Hangi modda içerik üretildiyse rank o modda verilir; Lootdrop geçerli değildir</span></li>
         </ul>
       </div>
     </div>
 
-    <!-- Medya ve Booster Rolü Ayrıcalıkları -->
-    <div class="grid-2">
-      <!-- Medya Rolü -->
+    <div class="compact-grid-2">
       <div class="role-perk-card media-role">
         <div>
-          <span class="role-badge-pill media">🎬 MEDYA ROLÜ AYRICALIKLARI</span>
+          <span class="role-badge-pill media">🎬 MEDYA ROLÜ</span>
           <div class="role-summary-banner">
-            Medya rolü, <strong>VIP</strong> üyeliğindeki tüm oyun içi özellikleri ve ayrıcalıkları taşır:
+            <strong>VIP</strong> üyeliğindeki tüm oyun içi özellikler dahil:
             <div class="tier-chips-row">
               <span class="mini-rank-chip vip">★ VIP Özellikleri Dahil</span>
             </div>
           </div>
           <ul class="rule-list">
-            <li><span class="media-highlight">•</span><span><code>/craft</code> komutu erişimi</span></li>
-            <li><span class="media-highlight">•</span><span>İhalede (<code>/ah</code>) 5 eşya satışa koyma hakkı</span></li>
-            <li><span class="media-highlight">•</span><span>3 adet ev (<code>/sethome</code>) hakkı</span></li>
-            <li><span class="media-highlight">•</span><span>Özel Medya etiketi ve VIP kit erişimi</span></li>
+            <li><span class="media-highlight">•</span><span><code>/craft</code>, 5 ihale hakkı, 3 ev hakkı ve VIP kit erişimi</span></li>
+            <li><span class="media-highlight">•</span><span>Özel Medya etiketi</span></li>
           </ul>
         </div>
         <a
@@ -2710,16 +2776,15 @@
           rel="noopener noreferrer"
           class="support-action"
         >
-          Media Başvurusu Yap ↗
+          Media Başvurusu ↗
         </a>
       </div>
 
-      <!-- Booster Rolü (Koyu Mavi Bilgilendirme Kartı) -->
       <div class="role-perk-card booster-role">
         <div>
-          <span class="role-badge-pill booster">💎 BOOSTER ROLÜ AYRICALIKLARI</span>
+          <span class="role-badge-pill booster">💎 BOOSTER ROLÜ</span>
           <div class="role-summary-banner">
-            Booster rolü, sunucudaki <strong>tüm üyeliklerin</strong> (VIP, MVIP ve PVIP) özelliklerini eksiksiz taşır:
+            <strong>VIP, MVIP ve PVIP</strong> üyeliklerinin tamamı dahil:
             <div class="tier-chips-row">
               <span class="mini-rank-chip vip">★ VIP</span>
               <span class="mini-rank-chip mvip">✦ MVIP</span>
@@ -2727,9 +2792,7 @@
             </div>
           </div>
           <ul class="rule-list">
-            <li><span class="booster-bullet">•</span><span><code>/craft</code>, <code>/anvil</code> ve <code>/ec</code> komutlarının tamamı</span></li>
-            <li><span class="booster-bullet">•</span><span>İhalede (<code>/ah</code>) 15 eşya satışa koyma hakkı</span></li>
-            <li><span class="booster-bullet">•</span><span>5 adet ev (<code>/sethome</code>) hakkı</span></li>
+            <li><span class="booster-bullet">•</span><span><code>/craft</code>, <code>/anvil</code>, <code>/ec</code>, 15 ihale ve 5 ev hakkı</span></li>
             <li><span class="booster-bullet">•</span><span>Özel Booster etiketi ve VIP + MVIP + PVIP kit erişimleri</span></li>
           </ul>
         </div>
@@ -2978,6 +3041,20 @@
     let kopyaZamanlayici = null;
     let toastZamanlayici = null;
 
+    function toastGoster(mesaj) {
+      const toast = document.getElementById('copy-toast');
+      if (!toast) return;
+      toast.textContent = mesaj;
+      toast.classList.add('show');
+      if (toastZamanlayici) clearTimeout(toastZamanlayici);
+      toastZamanlayici = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
+
+    function kopyalaMetin(metin) {
+      navigator.clipboard.writeText(metin);
+      toastGoster(`✓ ${metin} kopyalandı`);
+    }
+
     function kopyalaIP() {
       const ip = document.getElementById('server-ip').innerText.trim();
       navigator.clipboard.writeText(ip);
@@ -2985,7 +3062,6 @@
       const msg = document.getElementById('copy-msg');
       const footerIpText = document.getElementById('footer-ip-text');
       const footerCopyIcon = document.getElementById('footer-copy-icon');
-      const toast = document.getElementById('copy-toast');
 
       if (msg) {
         msg.innerText = 'Kopyalandı ✓';
@@ -2997,12 +3073,8 @@
       if (footerCopyIcon) {
         footerCopyIcon.style.display = 'none';
       }
-      if (toast) {
-        toast.textContent = `✓ ${ip} panoya kopyalandı`;
-        toast.classList.add('show');
-        if (toastZamanlayici) clearTimeout(toastZamanlayici);
-        toastZamanlayici = setTimeout(() => toast.classList.remove('show'), 2200);
-      }
+
+      toastGoster(`✓ ${ip} panoya kopyalandı`);
 
       if (kopyaZamanlayici) clearTimeout(kopyaZamanlayici);
       kopyaZamanlayici = setTimeout(() => {
@@ -3093,6 +3165,7 @@
     }
 
     let sonGorunenSayi = null;
+    let sonDiscordSayisi = null;
     let sorguDevamEdiyor = false;
 
     function oyuncuMetniniYaz(sayi) {
@@ -3106,9 +3179,19 @@
       if (heroCountEl) heroCountEl.textContent = yazi;
     }
 
+    function discordMetniniYaz(sayi) {
+      if (typeof sayi !== 'number' || !Number.isFinite(sayi)) return;
+      if (sayi === sonDiscordSayisi) return;
+      sonDiscordSayisi = sayi;
+      const topDiscordEl = document.getElementById('top-discord-count');
+      const heroDiscordEl = document.getElementById('hero-discord-count');
+      if (topDiscordEl) topDiscordEl.textContent = `Discord: ${sayi} üye`;
+      if (heroDiscordEl) heroDiscordEl.textContent = `Discord: ${sayi} üye`;
+    }
+
     async function tekKaynakSorgula(url, parser) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2400);
+      const timeoutId = setTimeout(() => controller.abort(), 3000);
       try {
         const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
         clearTimeout(timeoutId);
@@ -3121,7 +3204,7 @@
       }
     }
 
-    async function oyuncuSayisiniGuncelle() {
+    async function sunucuVeDiscordSayilariniGuncelle() {
       if (sorguDevamEdiyor) return;
       sorguDevamEdiyor = true;
 
@@ -3130,44 +3213,57 @@
         const encodedIp = encodeURIComponent(ip);
         const cb = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
-        const kaynaklar = [
+        const [mcSonuclar, discordSayisi] = await Promise.all([
+          Promise.all([
+            tekKaynakSorgula(
+              `https://api.mcsrvstat.us/3/${encodedIp}?_cb=${cb}`,
+              (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
+            ),
+            tekKaynakSorgula(
+              `https://api.mcsrvstat.us/2/${encodedIp}?_cb=${cb}`,
+              (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
+            ),
+            tekKaynakSorgula(
+              `https://mcapi.us/server/status?ip=${encodedIp}&_cb=${cb}`,
+              (data) => (data && data.online && typeof data.players?.now === 'number' ? data.players.now : null)
+            )
+          ]),
           tekKaynakSorgula(
-            `https://api.mcsrvstat.us/3/${encodedIp}?_cb=${cb}`,
-            (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
-          ),
-          tekKaynakSorgula(
-            `https://api.mcsrvstat.us/2/${encodedIp}?_cb=${cb}`,
-            (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
-          ),
-          tekKaynakSorgula(
-            `https://mcapi.us/server/status?ip=${encodedIp}&_cb=${cb}`,
-            (data) => (data && data.online && typeof data.players?.now === 'number' ? data.players.now : null)
+            `https://discord.com/api/v10/invites/DJ2zbvnbMv?with_counts=true&_cb=${cb}`,
+            (data) =>
+              typeof data?.approximate_member_count === 'number'
+                ? data.approximate_member_count
+                : typeof data?.profile?.member_count === 'number'
+                  ? data.profile.member_count
+                  : null
           )
-        ];
+        ]);
 
-        const sonuclar = await Promise.all(kaynaklar);
-        const gecerliSayilar = sonuclar.filter((s) => typeof s === 'number' && Number.isFinite(s));
-
-        if (gecerliSayilar.length > 0) {
-          oyuncuMetniniYaz(gecerliSayilar[0]);
+        const gecerliMcSayilar = mcSonuclar.filter((s) => typeof s === 'number' && Number.isFinite(s));
+        if (gecerliMcSayilar.length > 0) {
+          oyuncuMetniniYaz(gecerliMcSayilar[0]);
         } else if (sonGorunenSayi === null) {
           oyuncuMetniniYaz(0);
+        }
+
+        if (typeof discordSayisi === 'number') {
+          discordMetniniYaz(discordSayisi);
         }
       } finally {
         sorguDevamEdiyor = false;
       }
     }
 
-    oyuncuSayisiniGuncelle();
-    window.addEventListener('pageshow', oyuncuSayisiniGuncelle);
+    sunucuVeDiscordSayilariniGuncelle();
+    window.addEventListener('pageshow', sunucuVeDiscordSayilariniGuncelle);
     setInterval(() => {
       if (document.visibilityState === 'visible') {
-        oyuncuSayisiniGuncelle();
+        sunucuVeDiscordSayilariniGuncelle();
       }
-    }, 5000);
+    }, 60000);
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
-        oyuncuSayisiniGuncelle();
+        sunucuVeDiscordSayilariniGuncelle();
       }
     });
   </script>
