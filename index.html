@@ -20,6 +20,7 @@
       --card-hover: #0e1729;
       --sub-surface: rgba(5, 8, 15, 0.84);
       --border: #172236;
+      --grid-line: rgba(255, 255, 255, 0.032);
       --hover-outline: rgba(255, 255, 255, 0.9);
       --text: #f3f4f6;
       --heading: #f9fafb;
@@ -31,7 +32,9 @@
       --mvip: #16db83;
       --pvip: #a855f7;
       --media: #e879f9;
-      --booster: #f472b6;
+      --booster: #3b82f6;
+      --booster-bright: #60a5fa;
+      --booster-dark: #1e3a8a;
     }
 
     /* Gri Mod */
@@ -42,6 +45,7 @@
       --card-hover: #292d36;
       --sub-surface: rgba(24, 26, 31, 0.88);
       --border: #343944;
+      --grid-line: rgba(255, 255, 255, 0.04);
       --hover-outline: rgba(255, 255, 255, 0.9);
       --text: #f3f4f6;
       --heading: #ffffff;
@@ -56,6 +60,7 @@
       --card-hover: #f8fafc;
       --sub-surface: #f1f5f9;
       --border: #dbe2ec;
+      --grid-line: rgba(15, 23, 42, 0.045);
       --hover-outline: #0f172a;
       --text: #111827;
       --heading: #0f172a;
@@ -63,6 +68,9 @@
       --accent: #059669;
       --accent-bright: #059669;
       --accent-hover: #047857;
+      --booster: #1d4ed8;
+      --booster-bright: #2563eb;
+      --booster-dark: #1e3a8a;
     }
 
     html {
@@ -85,7 +93,7 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Canlı Hareketli Arka Plan Parıltıları */
+    /* Hareketli Arka Plan: Kayan İnce Izgara + Parıltılar + Parçacık Canvas */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -95,15 +103,42 @@
       transition: opacity 0.25s ease;
     }
 
+    .pattern-grid {
+      position: absolute;
+      inset: -64px;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: driftGrid 28s linear infinite;
+    }
+
+    @keyframes driftGrid {
+      0% {
+        transform: translate3d(0, 0, 0);
+      }
+      100% {
+        transform: translate3d(48px, 48px, 0);
+      }
+    }
+
+    #bg-particles-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
     body[data-theme="white"] .ambient-bg {
-      opacity: 0.25;
+      opacity: 0.45;
     }
 
     .orb {
       position: absolute;
       border-radius: 50%;
       filter: blur(95px);
-      opacity: 0.42;
+      opacity: 0.38;
       animation: floatOrb 16s ease-in-out infinite alternate;
     }
 
@@ -112,7 +147,7 @@
       height: 480px;
       top: -90px;
       right: 6%;
-      background: radial-gradient(circle, rgba(22, 219, 131, 0.34), transparent 70%);
+      background: radial-gradient(circle, rgba(22, 219, 131, 0.32), transparent 70%);
     }
 
     .orb-2 {
@@ -120,7 +155,7 @@
       height: 420px;
       top: 34%;
       left: -110px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.24), transparent 70%);
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 70%);
       animation-duration: 21s;
       animation-delay: -5s;
     }
@@ -130,7 +165,7 @@
       height: 460px;
       bottom: -80px;
       right: 12%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+      background: radial-gradient(circle, rgba(168, 85, 247, 0.16), transparent 70%);
       animation-duration: 19s;
       animation-delay: -9s;
     }
@@ -150,6 +185,12 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    code {
+      font-family: 'Chakra Petch', monospace;
+      color: var(--accent-bright);
+      font-size: 0.92em;
     }
 
     section[id],
@@ -274,25 +315,35 @@
       gap: 10px;
     }
 
+    /* Üstteki nav butonlarında kenarlık yok; yalnızca yazı beyaza dönerek tıklanabilirlik hissi verir */
     nav {
       display: flex;
-      gap: 2px;
+      gap: 4px;
       flex-wrap: wrap;
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       color: var(--muted);
     }
 
     nav a {
-      padding: 5px 8px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      padding: 6px 9px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      font-weight: 500;
+      transition: color 0.16s ease, transform 0.16s ease, text-shadow 0.16s ease;
     }
 
-    nav a:hover {
-      color: var(--heading);
-      border-color: var(--hover-outline);
-      background: rgba(255, 255, 255, 0.04);
+    nav a:hover,
+    nav a.nav-active {
+      color: #ffffff;
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    body[data-theme="white"] nav a:hover,
+    body[data-theme="white"] nav a.nav-active {
+      color: #0f172a;
+      text-shadow: none;
     }
 
     .active-pill {
@@ -698,13 +749,24 @@
 
     /* Bölümler */
     section {
-      padding: 72px 5%;
+      padding: 68px 5%;
       max-width: 1220px;
       margin: 0 auto;
     }
 
     .section-divider {
       border-bottom: 1px solid var(--border);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .section-kicker {
@@ -763,27 +825,27 @@
 
     .subtitle {
       color: var(--muted);
-      margin-bottom: 32px;
-      font-size: 0.98rem;
+      margin-bottom: 28px;
+      font-size: 0.96rem;
     }
 
     /* Kartlar */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 22px;
+      gap: 20px;
     }
 
     .grid-2 {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 22px;
+      gap: 20px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 26px;
+      padding: 24px;
       border-radius: 16px;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -798,13 +860,13 @@
     .card-icon {
       color: var(--accent-bright);
       font-size: 1.25rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: inline-block;
     }
 
     .card h3 {
       font-family: 'Chakra Petch', 'Inter', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       margin-bottom: 8px;
@@ -822,7 +884,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 26px;
+      padding: 24px;
       position: relative;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -890,7 +952,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       align-items: center;
       gap: 18px;
@@ -916,8 +978,8 @@
     }
 
     .staff-avatar {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
       border-radius: 14px;
       background: var(--sub-surface);
       border: 1px solid var(--border);
@@ -967,7 +1029,7 @@
 
     .staff-name {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.24rem;
+      font-size: 1.22rem;
       font-weight: 700;
       color: var(--heading);
       line-height: 1.2;
@@ -1008,7 +1070,7 @@
     }
 
     .arena-thumb {
-      height: 215px;
+      height: 210px;
       position: relative;
       display: flex;
       align-items: center;
@@ -1058,7 +1120,7 @@
     }
 
     .arena-body {
-      padding: 20px 22px 24px;
+      padding: 20px 22px 22px;
     }
 
     .arena-title-row {
@@ -1096,47 +1158,47 @@
       line-height: 1.55;
     }
 
-    /* Komut Rehberi Kartları */
-    .cmd-card {
+    /* Mini & Sade Oyun İçi Komutlar Listesi */
+    .cmd-mini-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cmd-mini-item {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px 24px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
     }
 
-    .cmd-card:hover {
+    .cmd-mini-item:hover {
       border-color: var(--hover-outline);
       background: var(--card-hover);
-      box-shadow: 0 0 26px rgba(22, 219, 131, 0.16);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
-    .cmd-pill {
-      display: inline-block;
+    .cmd-mini-tag {
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--accent-bright);
       background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 4px 12px;
-      border-radius: 8px;
-      margin-bottom: 12px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      padding: 3px 9px;
+      border-radius: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .cmd-card h3 {
-      font-family: 'Chakra Petch', 'Inter', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--heading);
-      margin-bottom: 6px;
-    }
-
-    .cmd-card p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
+    .cmd-mini-desc {
+      color: var(--text);
+      font-size: 0.88rem;
+      line-height: 1.4;
     }
 
     /* Sunucu Kuralları & Dünya Sınırları */
@@ -1516,8 +1578,15 @@
       box-shadow: 0 0 28px rgba(232, 121, 249, 0.22);
     }
 
+    /* Koyu Mavi Booster Bilgilendirme Kartı */
+    .role-perk-card.booster-role {
+      background: linear-gradient(160deg, rgba(29, 78, 216, 0.18), var(--card) 58%);
+      border-color: rgba(59, 130, 246, 0.42);
+    }
+
     .role-perk-card.booster-role:hover {
-      box-shadow: 0 0 28px rgba(244, 114, 182, 0.24);
+      background: linear-gradient(160deg, rgba(30, 64, 175, 0.28), var(--card-hover) 62%);
+      box-shadow: 0 0 32px rgba(29, 78, 216, 0.34);
     }
 
     .role-badge-pill {
@@ -1541,9 +1610,9 @@
     }
 
     .role-badge-pill.booster {
-      background: rgba(244, 114, 182, 0.16);
-      color: #f472b6;
-      border: 1px solid rgba(244, 114, 182, 0.42);
+      background: rgba(30, 58, 138, 0.55);
+      color: #93c5fd;
+      border: 1px solid rgba(96, 165, 250, 0.5);
     }
 
     .role-summary-banner {
@@ -1554,6 +1623,16 @@
       font-size: 0.9rem;
       color: var(--text);
       margin-bottom: 14px;
+    }
+
+    .booster-role .role-summary-banner {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(59, 130, 246, 0.35);
+    }
+
+    .booster-bullet {
+      color: #60a5fa;
+      font-weight: 700;
     }
 
     .tier-chips-row {
@@ -1788,6 +1867,31 @@
       color: var(--heading);
     }
 
+    /* Kopyalama Toast Bildirimi */
+    .copy-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 76px;
+      z-index: 70;
+      background: var(--card);
+      border: 1px solid rgba(22, 219, 131, 0.5);
+      color: var(--heading);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .copy-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     /* Sağ Alt Yukarı Çık Butonu */
     .scroll-top-btn {
       position: fixed;
@@ -1826,7 +1930,7 @@
       transform: translateY(-2px);
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .menu-toggle {
         display: inline-flex;
       }
@@ -1862,7 +1966,8 @@
 
       .grid-3,
       .grid-2,
-      .rules-grid {
+      .rules-grid,
+      .cmd-mini-list {
         grid-template-columns: 1fr;
       }
 
@@ -1880,14 +1985,16 @@
 </head>
 <body data-theme="black">
 
-  <!-- Canlı Hareketli Arka Plan Parıltıları -->
+  <!-- Hareketli Arka Plan: Kayan İnce Izgara + Parıltılar + Süzülen Parçacıklar -->
   <div class="ambient-bg" aria-hidden="true">
+    <div class="pattern-grid"></div>
+    <canvas id="bg-particles-canvas"></canvas>
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- Üst Menü (Sol Üstte Aktif Kullanıcı Sayısı + Tema Seçici + Mobil Hamburger Menü) -->
+  <!-- Üst Menü -->
   <header>
     <div class="header-left">
       <a href="#top" class="logo">Opkainsh Network</a>
@@ -1912,7 +2019,7 @@
     <div class="header-right">
       <nav id="main-nav">
         <a href="#baslangic">Katıl</a>
-        <a href="#smp">SMP</a>
+        <a href="#smp">Deneyim</a>
         <a href="#pvp">PvP</a>
         <a href="#yetkililer">Yetkililer</a>
         <a href="#komutlar">Komutlar</a>
@@ -1998,7 +2105,7 @@
   </div>
 
   <!-- Mini Sunucu Özeti İstatistik Şeridi -->
-  <div class="stats-strip-wrap">
+  <div class="stats-strip-wrap reveal-on-scroll">
     <div class="stats-strip">
       <div class="stat-pill-card">
         <div class="stat-icon">✦</div>
@@ -2032,7 +2139,7 @@
   </div>
 
   <!-- Nasıl Katılırım? (3 Adımlı Hızlı Başlangıç) -->
-  <section id="baslangic" class="section-divider">
+  <section id="baslangic" class="section-divider reveal-on-scroll">
     <div class="section-kicker">HIZLI BAŞLANGIÇ</div>
     <div class="section-header-row">
       <div class="section-title-group">
@@ -2068,8 +2175,8 @@
     </div>
   </section>
 
-  <!-- SMP Bölümü -->
-  <section id="smp" class="section-divider">
+  <!-- SMP Deneyim Bölümü -->
+  <section id="smp" class="section-divider reveal-on-scroll">
     <div class="section-kicker">TEK MOD • TAM DENEYİM • [1.19.4-1.21x]</div>
     <div class="section-header-row">
       <h2>SMP 1. Sezon</h2>
@@ -2097,7 +2204,7 @@
   </section>
 
   <!-- Süslenmiş PvP Arenaları -->
-  <section id="pvp" class="section-divider">
+  <section id="pvp" class="section-divider reveal-on-scroll">
     <div class="section-header-row">
       <div class="section-title-group">
         <div class="section-icon-box">⚔</div>
@@ -2242,7 +2349,7 @@
   </section>
 
   <!-- Yetkili Kadrosu Vitrini -->
-  <section id="yetkililer" class="section-divider">
+  <section id="yetkililer" class="section-divider reveal-on-scroll">
     <div class="section-kicker">YÖNETİM EKİBİ</div>
     <div class="section-header-row">
       <div class="section-title-group">
@@ -2292,56 +2399,65 @@
     </div>
   </section>
 
-  <!-- Oyun İçi Komut Rehberi -->
-  <section id="komutlar" class="section-divider">
+  <!-- Mini & Sade Oyun İçi Komutlar -->
+  <section id="komutlar" class="section-divider reveal-on-scroll">
     <div class="section-kicker">HIZLI REHBER</div>
-    <div class="section-title-group" style="margin-bottom: 10px;">
+    <div class="section-title-group" style="margin-bottom: 8px;">
       <div class="section-icon-box">⌨</div>
       <h2>Oyun İçi Komutlar</h2>
     </div>
-    <p class="subtitle">Sunucuda sık kullanılan temel SMP ve mağaza komutları.</p>
+    <p class="subtitle">Sunucuda kullanabileceğin temel komutlar.</p>
 
-    <div class="grid-3">
-      <div class="cmd-card">
-        <span class="cmd-pill">/warp</span>
-        <h3>Bölgelere Işınlan</h3>
-        <p>Orman, arena, takas ve diğer sunucu bölgeleri arasında hızlıca geçiş yap.</p>
+    <div class="cmd-mini-list">
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/sat</span>
+        <span class="cmd-mini-desc">Eşyalarını satarak gelir elde et.</span>
       </div>
 
-      <div class="cmd-card">
-        <span class="cmd-pill">/ah</span>
-        <h3>İhale Pazarı</h3>
-        <p>Oyuncuların satışa koyduğu eşyaları incele veya kendi eşyalarını açık artırmaya çıkar.</p>
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/nv</span>
+        <span class="cmd-mini-desc">Gece görüşü verir.</span>
       </div>
 
-      <div class="cmd-card">
-        <span class="cmd-pill">/sethome &amp; /home</span>
-        <h3>Ev Noktası Kaydet</h3>
-        <p>Üssünü ev olarak kaydet ve dilediğin zaman tek komutla geri dön.</p>
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/market</span>
+        <span class="cmd-mini-desc">Marketi incele, yeni fırsatları kaçırma.</span>
       </div>
 
-      <div class="cmd-card">
-        <span class="cmd-pill">/kit</span>
-        <h3>Başlangıç ve Üyelik Kitleri</h3>
-        <p>Mevcut rütbene tanımlı ekipman ve kaynak kitlerini talep et.</p>
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/rtp</span>
+        <span class="cmd-mini-desc">Rastgele bir konuma ışınlan ve macerana başla.</span>
       </div>
 
-      <div class="cmd-card">
-        <span class="cmd-pill">/vipbilgi</span>
-        <h3>Üyelik Detayları</h3>
-        <p>VIP, MVIP ve PVIP rütbelerinin oyun içi ayrıcalıklarını menüden incele.</p>
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/ah</span>
+        <span class="cmd-mini-desc">Pazarı incele, uygun fiyatlı ürünleri kaçırma.</span>
       </div>
 
-      <div class="cmd-card">
-        <span class="cmd-pill">/discord</span>
-        <h3>Discord Bağlantısı</h3>
-        <p>Topluluk sunucusuna, mağaza kanalına ve destek taleplerine hızlıca eriş.</p>
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/sipariş</span>
+        <span class="cmd-mini-desc">Eşya siparişi verebilirsiniz.</span>
+      </div>
+
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/kit</span>
+        <span class="cmd-mini-desc">Daha güçlü eşyalar alabilirsin.</span>
+      </div>
+
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/discord</span>
+        <span class="cmd-mini-desc">Topluluğumuza katılabilirsin.</span>
+      </div>
+
+      <div class="cmd-mini-item">
+        <span class="cmd-mini-tag">/magaza</span>
+        <span class="cmd-mini-desc">Sadece belirli eşyaları alabildiğiniz mağaza.</span>
       </div>
     </div>
   </section>
 
   <!-- Sunucu Kuralları ve Dünya Sınırları -->
-  <section id="kurallar" class="section-divider">
+  <section id="kurallar" class="section-divider reveal-on-scroll">
     <div class="section-kicker">ADİL OYUN • DÜNYA BİLGİSİ</div>
     <div class="section-title-group" style="margin-bottom: 10px;">
       <div class="section-icon-box">📜</div>
@@ -2385,7 +2501,7 @@
   </section>
 
   <!-- Cowoncy Mağazası / Üyelikler -->
-  <section id="magaza" class="section-divider">
+  <section id="magaza" class="section-divider reveal-on-scroll">
     <div class="section-header-row">
       <div class="section-title-group">
         <div class="section-icon-box">🛍</div>
@@ -2517,7 +2633,7 @@
   </section>
 
   <!-- Media Nasıl Olunur & Medya / Booster Rolü Ayrıcalıkları -->
-  <section id="medya" class="section-divider">
+  <section id="medya" class="section-divider reveal-on-scroll">
     <div class="section-kicker">İÇERİK ÜRETİCİSİ &amp; DESTEKÇİ</div>
     <div class="section-header-row">
       <div class="section-title-group">
@@ -2590,7 +2706,7 @@
         </a>
       </div>
 
-      <!-- Booster Rolü -->
+      <!-- Booster Rolü (Koyu Mavi Bilgilendirme Kartı) -->
       <div class="role-perk-card booster-role">
         <div>
           <span class="role-badge-pill booster">💎 BOOSTER ROLÜ AYRICALIKLARI</span>
@@ -2603,10 +2719,10 @@
             </div>
           </div>
           <ul class="rule-list">
-            <li><span style="color:#f472b6;font-weight:700;">•</span><span><code>/craft</code>, <code>/anvil</code> ve <code>/ec</code> komutlarının tamamı</span></li>
-            <li><span style="color:#f472b6;font-weight:700;">•</span><span>İhalede (<code>/ah</code>) 15 eşya satışa koyma hakkı</span></li>
-            <li><span style="color:#f472b6;font-weight:700;">•</span><span>5 adet ev (<code>/sethome</code>) hakkı</span></li>
-            <li><span style="color:#f472b6;font-weight:700;">•</span><span>Özel Booster etiketi ve VIP + MVIP + PVIP kit erişimleri</span></li>
+            <li><span class="booster-bullet">•</span><span><code>/craft</code>, <code>/anvil</code> ve <code>/ec</code> komutlarının tamamı</span></li>
+            <li><span class="booster-bullet">•</span><span>İhalede (<code>/ah</code>) 15 eşya satışa koyma hakkı</span></li>
+            <li><span class="booster-bullet">•</span><span>5 adet ev (<code>/sethome</code>) hakkı</span></li>
+            <li><span class="booster-bullet">•</span><span>Özel Booster etiketi ve VIP + MVIP + PVIP kit erişimleri</span></li>
           </ul>
         </div>
         <a
@@ -2614,6 +2730,7 @@
           target="_blank"
           rel="noopener noreferrer"
           class="support-action"
+          style="color: #93c5fd;"
         >
           Discord'da Boostla ↗
         </a>
@@ -2622,7 +2739,7 @@
   </section>
 
   <!-- Duyurular -->
-  <section id="duyurular" class="section-divider">
+  <section id="duyurular" class="section-divider reveal-on-scroll">
     <div class="section-title-group" style="margin-bottom: 28px;">
       <div class="section-icon-box">📢</div>
       <h2>Duyurular</h2>
@@ -2659,7 +2776,7 @@
   </section>
 
   <!-- Destek Merkezi -->
-  <section id="destek">
+  <section id="destek" class="reveal-on-scroll">
     <div class="section-kicker">YARDIM &amp; İLETİŞİM</div>
     <div class="section-title-group" style="margin-bottom: 10px;">
       <div class="section-icon-box">🛡</div>
@@ -2718,9 +2835,9 @@
     </div>
   </section>
 
-  <!-- Footer (En Altta Küçük Discord İkonu Dahil) -->
+  <!-- Footer -->
   <footer>
-    <div>© 2025 Opkainsh Network. Tüm hakları saklıdır.</div>
+    <div>© 2026 Opkainsh Network. Tüm hakları saklıdır.</div>
     <div class="footer-right">
       <a
         href="https://discord.gg/DJ2zbvnbMv"
@@ -2740,6 +2857,11 @@
       </span>
     </div>
   </footer>
+
+  <!-- Kopyalama Bildirimi (Toast) -->
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
+    ✓ opkainshsmp.dpdns.org kopyalandı
+  </div>
 
   <!-- Sağ Alt Yukarı Çık Butonu -->
   <a href="#top" class="scroll-top-btn" id="scroll-top-btn" aria-label="Yukarı Çık" title="Yukarı Çık">
@@ -2768,7 +2890,85 @@
       temaDegistir(kayitliTema);
     })();
 
+    // Hafif Süzülen Kristal / Piksel Parçacıkları (Fare Takibi Yok)
+    (function parcacikDeseniBaslat() {
+      const canvas = document.getElementById('bg-particles-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener(
+        'resize',
+        () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        },
+        { passive: true }
+      );
+
+      const colors = [
+        'rgba(22, 219, 131, 0.42)',
+        'rgba(168, 85, 247, 0.36)',
+        'rgba(96, 165, 250, 0.34)'
+      ];
+
+      const count = Math.min(28, Math.max(14, Math.floor((width * height) / 68000)));
+      const particles = Array.from({ length: count }, (_, idx) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 3 + Math.random() * 4.5,
+        vy: 0.18 + Math.random() * 0.35,
+        vx: (Math.random() - 0.5) * 0.22,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.012,
+        color: colors[idx % colors.length],
+        isDiamond: idx % 2 === 0
+      }));
+
+      function ciz() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.y -= p.vy;
+          p.x += p.vx;
+          p.rot += p.vRot;
+
+          if (p.y < -20) {
+            p.y = height + 20;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -20) p.x = width + 20;
+          if (p.x > width + 20) p.x = -20;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+
+          if (p.isDiamond) {
+            ctx.beginPath();
+            ctx.moveTo(0, -p.size);
+            ctx.lineTo(p.size * 0.75, 0);
+            ctx.lineTo(0, p.size);
+            ctx.lineTo(-p.size * 0.75, 0);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
+          }
+
+          ctx.restore();
+        }
+        requestAnimationFrame(ciz);
+      }
+
+      requestAnimationFrame(ciz);
+    })();
+
     let kopyaZamanlayici = null;
+    let toastZamanlayici = null;
 
     function kopyalaIP() {
       const ip = document.getElementById('server-ip').innerText.trim();
@@ -2777,6 +2977,7 @@
       const msg = document.getElementById('copy-msg');
       const footerIpText = document.getElementById('footer-ip-text');
       const footerCopyIcon = document.getElementById('footer-copy-icon');
+      const toast = document.getElementById('copy-toast');
 
       if (msg) {
         msg.innerText = 'Kopyalandı ✓';
@@ -2787,6 +2988,12 @@
       }
       if (footerCopyIcon) {
         footerCopyIcon.style.display = 'none';
+      }
+      if (toast) {
+        toast.textContent = `✓ ${ip} panoya kopyalandı`;
+        toast.classList.add('show');
+        if (toastZamanlayici) clearTimeout(toastZamanlayici);
+        toastZamanlayici = setTimeout(() => toast.classList.remove('show'), 2200);
       }
 
       if (kopyaZamanlayici) clearTimeout(kopyaZamanlayici);
@@ -2824,20 +3031,58 @@
       });
     }
 
-    // Sağ Alt Yukarı Çık Butonu Görünürlüğü
+    // Sağ Alt Yukarı Çık Butonu & Aktif Menü Vurgusu
     const scrollTopBtn = document.getElementById('scroll-top-btn');
+    const navLinks = Array.from(document.querySelectorAll('#main-nav a'));
+    const trackedSections = navLinks
+      .map((a) => document.querySelector(a.getAttribute('href')))
+      .filter(Boolean);
+
     window.addEventListener(
       'scroll',
       () => {
-        if (!scrollTopBtn) return;
-        if (window.scrollY > 360) {
-          scrollTopBtn.classList.add('visible');
-        } else {
-          scrollTopBtn.classList.remove('visible');
+        if (scrollTopBtn) {
+          if (window.scrollY > 360) {
+            scrollTopBtn.classList.add('visible');
+          } else {
+            scrollTopBtn.classList.remove('visible');
+          }
         }
+
+        let currentId = '';
+        for (const sec of trackedSections) {
+          const rect = sec.getBoundingClientRect();
+          if (rect.top <= 150 && rect.bottom > 120) {
+            currentId = sec.id;
+          }
+        }
+
+        navLinks.forEach((link) => {
+          const targetId = (link.getAttribute('href') || '').replace('#', '');
+          link.classList.toggle('nav-active', Boolean(currentId) && targetId === currentId);
+        });
       },
       { passive: true }
     );
+
+    // Kaydırma Animasyonu
+    const revealItems = document.querySelectorAll('.reveal-on-scroll');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      revealItems.forEach((el) => observer.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add('is-visible'));
+    }
 
     let sonGorunenSayi = null;
     let sorguDevamEdiyor = false;
