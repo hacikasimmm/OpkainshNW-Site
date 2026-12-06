@@ -93,6 +93,19 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    .dc-icon {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .dc-icon-lg {
+      width: 17px;
+      height: 17px;
+    }
+
     /* Hareketli Arka Plan: Kayan İnce Izgara + Parıltılar + Parçacık Canvas */
     .ambient-bg {
       position: fixed;
@@ -262,7 +275,7 @@
     .top-discord-badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: rgba(88, 101, 242, 0.14);
       border: 1px solid rgba(88, 101, 242, 0.36);
       color: var(--text);
@@ -271,6 +284,10 @@
       font-size: 0.8rem;
       font-weight: 600;
       transition: border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .top-discord-badge .dc-icon {
+      color: #7289da;
     }
 
     .top-discord-badge:hover {
@@ -467,10 +484,10 @@
       margin-left: 2px;
     }
 
-    .discord-inline-stat {
+    .discord-stat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: rgba(88, 101, 242, 0.14);
       border: 1px solid rgba(88, 101, 242, 0.36);
       padding: 5px 12px;
@@ -478,6 +495,10 @@
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--text);
+    }
+
+    .discord-stat-pill .dc-icon {
+      color: #7289da;
     }
 
     .live-dot {
@@ -2071,10 +2092,12 @@
         target="_blank"
         rel="noopener noreferrer"
         class="top-discord-badge"
-        title="Discord Üye Sayısı"
+        title="Discord Üye ve Çevrimiçi Sayısı"
       >
-        <span>💬</span>
-        <span id="top-discord-count">Discord: —</span>
+        <svg class="dc-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+        <span id="top-discord-count">— üye • — aktif</span>
       </a>
 
       <div class="theme-switcher" role="group" aria-label="Tema Rengi Seçici">
@@ -2124,9 +2147,11 @@
           <span class="live-dot"></span>
           <span id="live-player-text">0 çevrimiçi</span>
         </div>
-        <div class="discord-inline-stat">
-          <span>💬</span>
-          <span id="hero-discord-count">Discord: — üye</span>
+        <div class="discord-stat-pill">
+          <svg class="dc-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          <span id="hero-discord-count">— üye • — aktif</span>
         </div>
       </div>
 
@@ -2161,7 +2186,10 @@
           rel="noopener noreferrer"
           class="btn btn-primary"
         >
-          💬 Discord'a Katıl ↗
+          <svg class="dc-icon dc-icon-lg" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          Discord'a Katıl ↗
         </a>
         <a href="#baslangic" class="btn btn-secondary">
           🚀 Nasıl Katılırım?
@@ -2550,7 +2578,7 @@
           <li><span class="rule-dot">•</span><span>Hile istemcisi, makro, X-Ray ve haksız avantaj sağlayan modlar yasaktır.</span></li>
           <li><span class="rule-dot">•</span><span>Sohbette küfür, hakaret, ayrımcılık, spam ve reklam yapmak yasaktır.</span></li>
           <li><span class="rule-dot">•</span><span>Bug/dupe kullanmak yasaktır; açıkları yetkililere bildirin.</span></li>
-          <li><span class="rule-dot">•</span><span>TPA/PvP tuzağı kurmak ve oyuncuları bilerek mağdur etmek yasaktır.</span></li>
+          <li><span class="rule-dot">•</span><span>Trap ve PvP taktikleri serbesttir; kendi güvenliğinden oyuncu sorumludur.</span></li>
           <li><span class="rule-dot">•</span><span>AFK farm ve sunucu performansını düşüren otomat sistemleri yasaktır.</span></li>
           <li><span class="rule-dot">•</span><span>Gerçek para ile eşya/hesap satışı ve dolandırıcılık yasaktır.</span></li>
           <li><span class="rule-dot">•</span><span>Yetkili kararlarına saygılı olun ve yan hesapla ceza aşmaya çalışmayın.</span></li>
@@ -2558,7 +2586,12 @@
       </div>
 
       <div class="rule-card">
-        <h3>💬 Discord Sunucu Kuralları</h3>
+        <h3>
+          <svg class="dc-icon dc-icon-lg" style="color: #7289da;" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          Discord Sunucu Kuralları
+        </h3>
         <ul class="rule-list">
           <li><span class="rule-num">1-)</span><span>Herhangi bir kanalı amacı dışı kullanmak yasaktır.</span></li>
           <li><span class="rule-num">2-)</span><span>Her türlü reklam yapmak yasaktır.</span></li>
@@ -3165,7 +3198,7 @@
     }
 
     let sonGorunenSayi = null;
-    let sonDiscordSayisi = null;
+    let sonDiscordMetni = null;
     let sorguDevamEdiyor = false;
 
     function oyuncuMetniniYaz(sayi) {
@@ -3179,14 +3212,19 @@
       if (heroCountEl) heroCountEl.textContent = yazi;
     }
 
-    function discordMetniniYaz(sayi) {
-      if (typeof sayi !== 'number' || !Number.isFinite(sayi)) return;
-      if (sayi === sonDiscordSayisi) return;
-      sonDiscordSayisi = sayi;
+    function discordMetniniYaz(bilgi) {
+      if (!bilgi || typeof bilgi.memberCount !== 'number') return;
+      const aktifParca =
+        typeof bilgi.onlineCount === 'number' && Number.isFinite(bilgi.onlineCount)
+          ? ` • ${bilgi.onlineCount} aktif`
+          : '';
+      const yazi = `${bilgi.memberCount} üye${aktifParca}`;
+      if (yazi === sonDiscordMetni) return;
+      sonDiscordMetni = yazi;
       const topDiscordEl = document.getElementById('top-discord-count');
       const heroDiscordEl = document.getElementById('hero-discord-count');
-      if (topDiscordEl) topDiscordEl.textContent = `Discord: ${sayi} üye`;
-      if (heroDiscordEl) heroDiscordEl.textContent = `Discord: ${sayi} üye`;
+      if (topDiscordEl) topDiscordEl.textContent = yazi;
+      if (heroDiscordEl) heroDiscordEl.textContent = yazi;
     }
 
     async function tekKaynakSorgula(url, parser) {
@@ -3213,7 +3251,7 @@
         const encodedIp = encodeURIComponent(ip);
         const cb = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
 
-        const [mcSonuclar, discordSayisi] = await Promise.all([
+        const [mcSonuclar, discordBilgi] = await Promise.all([
           Promise.all([
             tekKaynakSorgula(
               `https://api.mcsrvstat.us/3/${encodedIp}?_cb=${cb}`,
@@ -3230,12 +3268,21 @@
           ]),
           tekKaynakSorgula(
             `https://discord.com/api/v10/invites/DJ2zbvnbMv?with_counts=true&_cb=${cb}`,
-            (data) =>
-              typeof data?.approximate_member_count === 'number'
-                ? data.approximate_member_count
-                : typeof data?.profile?.member_count === 'number'
-                  ? data.profile.member_count
-                  : null
+            (data) => {
+              const memberCount =
+                typeof data?.approximate_member_count === 'number'
+                  ? data.approximate_member_count
+                  : typeof data?.profile?.member_count === 'number'
+                    ? data.profile.member_count
+                    : null;
+              const onlineCount =
+                typeof data?.approximate_presence_count === 'number'
+                  ? data.approximate_presence_count
+                  : typeof data?.profile?.online_count === 'number'
+                    ? data.profile.online_count
+                    : null;
+              return memberCount !== null ? { memberCount, onlineCount } : null;
+            }
           )
         ]);
 
@@ -3246,8 +3293,8 @@
           oyuncuMetniniYaz(0);
         }
 
-        if (typeof discordSayisi === 'number') {
-          discordMetniniYaz(discordSayisi);
+        if (discordBilgi) {
+          discordMetniniYaz(discordBilgi);
         }
       } finally {
         sorguDevamEdiyor = false;
