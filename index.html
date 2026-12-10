@@ -1490,48 +1490,100 @@
     <div class="grid-3">
       <!-- Orman -->
       <div class="arena-card">
-        <div class="arena-thumb" style="background: linear-gradient(180deg, #061b18 0%, #0a2d24 58%, #071914 100%);">
+        <div class="arena-thumb" style="background: radial-gradient(circle at 50% 35%, #0c3b2e 0%, #051c16 65%, #030e0b 100%);">
           <svg viewBox="0 0 460 240" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <radialGradient id="ormanSpot" cx="50%" cy="46%" r="52%">
-                <stop offset="0%" stop-color="#10b981" stop-opacity="0.34" />
-                <stop offset="70%" stop-color="#059669" stop-opacity="0.08" />
-                <stop offset="100%" stop-color="#061b18" stop-opacity="0" />
+              <linearGradient id="ormanSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#052e24" />
+                <stop offset="65%" stop-color="#0a4a3a" />
+                <stop offset="100%" stop-color="#041813" />
+              </linearGradient>
+              <radialGradient id="ormanAura" cx="50%" cy="46%" r="50%">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.45" />
+                <stop offset="55%" stop-color="#10b981" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#041813" stop-opacity="0" />
               </radialGradient>
+              <linearGradient id="ormanFloor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0f513e" />
+                <stop offset="50%" stop-color="#0a392b" />
+                <stop offset="100%" stop-color="#06261d" />
+              </linearGradient>
+              <linearGradient id="emeraldBlade" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ecfdf5" />
+                <stop offset="50%" stop-color="#6ee7b7" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
             </defs>
-            <rect width="460" height="240" fill="url(#ormanSpot)" />
 
-            <g fill="#064e3b" opacity="0.85">
-              <polygon points="36,162 14,162 25,126" /><polygon points="33,142 17,142 25,112" />
-              <polygon points="82,164 56,164 69,120" /><polygon points="79,140 59,140 69,102" />
-              <polygon points="396,164 370,164 383,120" /><polygon points="393,140 373,140 383,102" />
-              <polygon points="442,162 418,162 430,124" /><polygon points="439,141 421,141 430,109" />
+            <rect width="460" height="240" fill="url(#ormanSky)" />
+            <rect width="460" height="240" fill="url(#ormanAura)" />
+
+            <!-- Uzak Sisli Tepeler -->
+            <path d="M0,152 Q85,112 175,146 T355,134 T460,148 L460,240 L0,240 Z" fill="#06281f" opacity="0.85" />
+            <path d="M0,164 Q120,136 230,154 T460,144 L460,240 L0,240 Z" fill="#041d17" />
+
+            <!-- Süzülen Işık Hüzmeleri -->
+            <polygon points="155,0 198,0 140,180 95,180" fill="#6ee7b7" opacity="0.06" />
+            <polygon points="270,0 322,0 365,180 308,180" fill="#34d399" opacity="0.06" />
+
+            <!-- Arka Plan Çam Ağaçları -->
+            <g fill="#052e23">
+              <polygon points="44,158 18,158 31,116" /><polygon points="41,134 21,134 31,98" /><polygon points="38,112 24,112 31,84" />
+              <polygon points="88,162 60,162 74,112" /><polygon points="84,136 64,136 74,92" />
+              <polygon points="390,162 362,162 376,112" /><polygon points="386,136 366,136 376,92" />
+              <polygon points="434,158 408,158 421,116" /><polygon points="431,134 411,134 421,98" /><polygon points="428,112 414,112 421,84" />
             </g>
 
-            <polygon points="230,118 378,172 230,224 82,172" fill="#0d3b2e" stroke="#10b981" stroke-width="1.5" />
-            <polygon points="82,172 230,224 230,236 82,184" fill="#071f18" />
-            <polygon points="378,172 230,224 230,236 378,184" fill="#051611" />
-            <polygon points="230,142 268,158 230,182 192,158" fill="#1e293b" opacity="0.7" />
+            <!-- İzometrik Orman Savaş Platformu -->
+            <polygon points="230,118 394,174 230,228 66,174" fill="url(#ormanFloor)" stroke="#34d399" stroke-width="1.6" />
+            <!-- Platform Yan Derinlik -->
+            <polygon points="66,174 230,228 230,240 66,188" fill="#051c16" />
+            <polygon points="394,174 230,228 230,240 394,188" fill="#03120e" />
 
-            <rect x="122" y="148" width="7" height="16" fill="#3f281b" />
-            <polygon points="125.5,114 104,148 147,148" fill="#059669" />
-            <polygon points="125.5,96 109,126 142,126" fill="#10b981" />
+            <!-- Platform İç Taş & Yosun Halkası -->
+            <polygon points="230,132 356,174 230,214 104,174" fill="none" stroke="#6ee7b7" stroke-width="1" stroke-dasharray="6 4" opacity="0.45" />
+            <polygon points="230,148 308,174 230,200 152,174" fill="#08382b" stroke="#10b981" stroke-width="1.1" opacity="0.85" />
 
-            <rect x="331" y="148" width="7" height="16" fill="#3f281b" />
-            <polygon points="334.5,114 313,148 356,148" fill="#059669" />
-            <polygon points="334.5,96 318,126 351,126" fill="#10b981" />
+            <!-- Antik Runik Taş Sütunlar -->
+            <g>
+              <polygon points="116,132 132,126 132,166 116,172" fill="#0b3b2e" stroke="#34d399" stroke-width="1" />
+              <polygon points="132,126 144,132 144,172 132,166" fill="#06241c" stroke="#10b981" stroke-width="1" />
+              <circle cx="124" cy="146" r="2.2" fill="#6ee7b7" />
 
-            <g stroke="#a7f3d0" stroke-width="3" stroke-linecap="round" opacity="0.85">
-              <line x1="176" y1="156" x2="206" y2="122" />
-              <line x1="184" y1="146" x2="174" y2="138" stroke="#34d399" />
-              <line x1="284" y1="156" x2="254" y2="122" />
-              <line x1="276" y1="146" x2="286" y2="138" stroke="#34d399" />
+              <polygon points="328,126 344,132 344,172 328,166" fill="#0b3b2e" stroke="#34d399" stroke-width="1" />
+              <polygon points="316,132 328,126 328,166 316,172" fill="#06241c" stroke="#10b981" stroke-width="1" />
+              <circle cx="336" cy="146" r="2.2" fill="#6ee7b7" />
             </g>
 
-            <polygon points="230,166 254,175 230,184 206,175" fill="#065f46" stroke="#34d399" stroke-width="1.2" />
-            <polygon points="230,92 252,130 230,162 208,130" fill="#10b981" stroke="#6ee7b7" stroke-width="1.8" />
-            <polygon points="230,92 230,162 208,130" fill="#047857" opacity="0.55" />
-            <polygon points="230,104 241,130 230,150 219,130" fill="#a7f3d0" opacity="0.55" />
+            <!-- Çapraz Zümrüt Savaş Kılıçları -->
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <!-- Sol Kılıç -->
+              <polygon points="184,158 189,162 246,105 250,96 241,100" fill="url(#emeraldBlade)" stroke="#064e3b" stroke-width="1" />
+              <line x1="181" y1="149" x2="197" y2="165" stroke="#fbbf24" stroke-width="3.2" />
+              <line x1="176" y1="167" x2="187" y2="156" stroke="#78350f" stroke-width="3.5" />
+              <circle cx="175" cy="168" r="2.8" fill="#fbbf24" />
+
+              <!-- Sağ Kılıç -->
+              <polygon points="276,158 271,162 214,105 210,96 219,100" fill="url(#emeraldBlade)" stroke="#064e3b" stroke-width="1" />
+              <line x1="279" y1="149" x2="263" y2="165" stroke="#fbbf24" stroke-width="3.2" />
+              <line x1="284" y1="167" x2="273" y2="156" stroke="#78350f" stroke-width="3.5" />
+              <circle cx="285" cy="168" r="2.8" fill="#fbbf24" />
+            </g>
+
+            <!-- Merkez Zümrüt Kristali -->
+            <ellipse cx="230" cy="176" rx="28" ry="9" fill="#10b981" opacity="0.28" />
+            <polygon points="230,96 250,128 230,158 210,128" fill="#10b981" stroke="#a7f3d0" stroke-width="1.6" />
+            <polygon points="230,96 230,158 210,128" fill="#047857" opacity="0.65" />
+            <polygon points="230,108 240,128 230,146 220,128" fill="#ecfdf5" opacity="0.7" />
+
+            <!-- Ateş Böceği / Enerji Parçacıkları -->
+            <g fill="#a7f3d0">
+              <circle cx="172" cy="112" r="2" opacity="0.9" />
+              <circle cx="288" cy="108" r="2.2" opacity="0.85" />
+              <circle cx="148" cy="148" r="1.5" opacity="0.75" />
+              <circle cx="312" cy="144" r="1.6" opacity="0.8" />
+              <circle cx="230" cy="78" r="2.4" opacity="0.9" />
+            </g>
           </svg>
           <span class="arena-mode-chip emerald">
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M12 3l7 9h-4l4 8H5l4-8H5l7-9z"/></svg>
@@ -1546,35 +1598,84 @@
 
       <!-- Event Arenası -->
       <div class="arena-card">
-        <div class="arena-thumb" style="background: linear-gradient(180deg, #071529 0%, #0b264d 58%, #061224 100%);">
+        <div class="arena-thumb" style="background: radial-gradient(circle at 50% 35%, #0e386e 0%, #071936 65%, #040d1d 100%);">
           <svg viewBox="0 0 460 240" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <radialGradient id="eventSpot" cx="50%" cy="45%" r="52%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.36" />
-                <stop offset="70%" stop-color="#0284c7" stop-opacity="0.09" />
-                <stop offset="100%" stop-color="#071529" stop-opacity="0" />
+              <linearGradient id="eventSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#051329" />
+                <stop offset="60%" stop-color="#0c2d5e" />
+                <stop offset="100%" stop-color="#051124" />
+              </linearGradient>
+              <radialGradient id="eventAura" cx="50%" cy="44%" r="52%">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.48" />
+                <stop offset="55%" stop-color="#0284c7" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#051124" stop-opacity="0" />
               </radialGradient>
+              <linearGradient id="eventBeam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.02" />
+                <stop offset="65%" stop-color="#38bdf8" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.42" />
+              </linearGradient>
+              <linearGradient id="eventFloor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#133d73" />
+                <stop offset="50%" stop-color="#0c284d" />
+                <stop offset="100%" stop-color="#071933" />
+              </linearGradient>
             </defs>
-            <rect width="460" height="240" fill="url(#eventSpot)" />
 
-            <polygon points="204,166 256,166 244,0 216,0" fill="#38bdf8" opacity="0.12" />
+            <rect width="460" height="240" fill="url(#eventSky)" />
+            <rect width="460" height="240" fill="url(#eventAura)" />
 
-            <polygon points="230,118 378,172 230,224 82,172" fill="#0f294a" stroke="#38bdf8" stroke-width="1.5" />
-            <polygon points="230,132 346,172 230,212 114,172" fill="none" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="5 4" opacity="0.55" />
-            <polygon points="82,172 230,224 230,236 82,184" fill="#08172c" />
-            <polygon points="378,172 230,224 230,236 378,184" fill="#051020" />
+            <!-- Arka Plan Gökyüzü Sütunları & Ufuk -->
+            <g opacity="0.35" fill="#0a2549" stroke="#38bdf8" stroke-width="0.8">
+              <rect x="42" y="68" width="16" height="92" rx="2" />
+              <rect x="70" y="88" width="14" height="74" rx="2" />
+              <rect x="376" y="88" width="14" height="74" rx="2" />
+              <rect x="402" y="68" width="16" height="92" rx="2" />
+            </g>
 
-            <rect x="132" y="138" width="12" height="30" rx="2" fill="#163b6b" stroke="#38bdf8" stroke-width="1.2" />
-            <circle cx="138" cy="132" r="5" fill="#7dd3fc" />
+            <!-- Gökyüzü Beacon Işını -->
+            <polygon points="196,174 264,174 248,0 212,0" fill="url(#eventBeam)" />
+            <line x1="230" y1="0" x2="230" y2="174" stroke="#bae6fd" stroke-width="1.5" opacity="0.45" />
 
-            <rect x="316" y="138" width="12" height="30" rx="2" fill="#163b6b" stroke="#38bdf8" stroke-width="1.2" />
-            <circle cx="322" cy="132" r="5" fill="#7dd3fc" />
+            <!-- İzometrik Etkinlik Arenası -->
+            <polygon points="230,118 394,174 230,228 66,174" fill="url(#eventFloor)" stroke="#38bdf8" stroke-width="1.6" />
+            <polygon points="66,174 230,228 230,240 66,188" fill="#061429" />
+            <polygon points="394,174 230,228 230,240 394,188" fill="#040d1c" />
 
-            <ellipse cx="230" cy="134" rx="46" ry="12" fill="none" stroke="#bae6fd" stroke-width="1.4" opacity="0.7" />
-            <polygon points="230,168 256,177 230,186 204,177" fill="#0c4a6e" stroke="#38bdf8" stroke-width="1.2" />
-            <polygon points="230,86 254,128 230,164 206,128" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8" />
-            <polygon points="230,86 230,164 206,128" fill="#0369a1" opacity="0.55" />
-            <polygon points="230,100 242,128 230,150 218,128" fill="#e0f2fe" opacity="0.6" />
+            <!-- Arena İç Çizgileri & Enerji Halkaları -->
+            <polygon points="230,130 360,174 230,216 100,174" fill="none" stroke="#7dd3fc" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.6" />
+            <polygon points="230,145 314,174 230,203 146,174" fill="#0a2547" stroke="#38bdf8" stroke-width="1.2" />
+
+            <!-- Enerji Pilonları (Sol & Sağ) -->
+            <g>
+              <rect x="126" y="132" width="14" height="36" rx="2" fill="#0f3463" stroke="#38bdf8" stroke-width="1.3" />
+              <polygon points="133,116 141,126 133,134 125,126" fill="#bae6fd" />
+              <line x1="141" y1="126" x2="206" y2="130" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
+
+              <rect x="320" y="132" width="14" height="36" rx="2" fill="#0f3463" stroke="#38bdf8" stroke-width="1.3" />
+              <polygon points="327,116 335,126 327,134 319,126" fill="#bae6fd" />
+              <line x1="319" y1="126" x2="254" y2="130" stroke="#7dd3fc" stroke-width="1" stroke-dasharray="3 3" opacity="0.65" />
+            </g>
+
+            <!-- Dönen Enerji Halkaları -->
+            <ellipse cx="230" cy="134" rx="54" ry="13" fill="none" stroke="#7dd3fc" stroke-width="1.3" opacity="0.7" />
+            <ellipse cx="230" cy="134" rx="38" ry="9" fill="none" stroke="#e0f2fe" stroke-width="1" stroke-dasharray="5 3" opacity="0.85" />
+
+            <!-- Merkez Kaide & Elmas Çekirdek -->
+            <polygon points="230,165 262,175 230,185 198,175" fill="#0c4a6e" stroke="#7dd3fc" stroke-width="1.4" />
+            <polygon points="230,82 256,126 230,164 204,126" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.8" />
+            <polygon points="230,82 230,164 204,126" fill="#0284c7" opacity="0.7" />
+            <polygon points="230,96 243,126 230,150 217,126" fill="#f0f9ff" opacity="0.75" />
+
+            <!-- Yıldırım / Kıvılcım Noktaları -->
+            <g fill="#e0f2fe">
+              <circle cx="182" cy="102" r="2" opacity="0.9" />
+              <circle cx="278" cy="104" r="2" opacity="0.9" />
+              <circle cx="195" cy="152" r="1.6" opacity="0.8" />
+              <circle cx="265" cy="150" r="1.6" opacity="0.8" />
+              <circle cx="230" cy="64" r="2.5" opacity="0.95" />
+            </g>
           </svg>
           <span class="arena-mode-chip sky">
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><polygon points="13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
@@ -1589,41 +1690,90 @@
 
       <!-- Kolosseum -->
       <div class="arena-card">
-        <div class="arena-thumb" style="background: linear-gradient(180deg, #1d1107 0%, #361d0b 58%, #160c05 100%);">
+        <div class="arena-thumb" style="background: radial-gradient(circle at 50% 35%, #4a230a 0%, #241005 65%, #120702 100%);">
           <svg viewBox="0 0 460 240" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <radialGradient id="koloSpot" cx="50%" cy="46%" r="52%">
-                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34" />
-                <stop offset="70%" stop-color="#d97706" stop-opacity="0.09" />
-                <stop offset="100%" stop-color="#1d1107" stop-opacity="0" />
+              <linearGradient id="koloSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1a0b04" />
+                <stop offset="62%" stop-color="#3d1c08" />
+                <stop offset="100%" stop-color="#170a03" />
+              </linearGradient>
+              <radialGradient id="koloAura" cx="50%" cy="44%" r="52%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45" />
+                <stop offset="55%" stop-color="#ea580c" stop-opacity="0.16" />
+                <stop offset="100%" stop-color="#170a03" stop-opacity="0" />
               </radialGradient>
+              <linearGradient id="koloFloor" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#572a0e" />
+                <stop offset="50%" stop-color="#3b1b08" />
+                <stop offset="100%" stop-color="#241004" />
+              </linearGradient>
+              <linearGradient id="trophyGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fef3c7" />
+                <stop offset="45%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#b45309" />
+              </linearGradient>
             </defs>
-            <rect width="460" height="240" fill="url(#koloSpot)" />
 
-            <g fill="#2b1709" stroke="#92400e" stroke-width="1.3">
-              <rect x="74" y="96" width="22" height="64" rx="2" />
-              <rect x="104" y="106" width="20" height="58" rx="2" />
-              <rect x="336" y="106" width="20" height="58" rx="2" />
-              <rect x="364" y="96" width="22" height="64" rx="2" />
+            <rect width="460" height="240" fill="url(#koloSky)" />
+            <rect width="460" height="240" fill="url(#koloAura)" />
+
+            <!-- Arka Plan Antik Kolosseum Kemerleri & Sütunları -->
+            <g fill="#261105" stroke="#92400e" stroke-width="1.2">
+              <rect x="46" y="82" width="22" height="78" rx="2" />
+              <rect x="78" y="92" width="20" height="70" rx="2" />
+              <rect x="108" y="102" width="18" height="62" rx="2" />
+              <rect x="334" y="102" width="18" height="62" rx="2" />
+              <rect x="362" y="92" width="20" height="70" rx="2" />
+              <rect x="392" y="82" width="22" height="78" rx="2" />
+              <!-- Üst Kemer Hatları -->
+              <path d="M44,82 H128" stroke="#b45309" stroke-width="2.5" />
+              <path d="M332,82 H416" stroke="#b45309" stroke-width="2.5" />
             </g>
 
-            <polygon points="230,118 378,172 230,224 82,172" fill="#3b200c" stroke="#fbbf24" stroke-width="1.5" />
-            <polygon points="230,132 346,172 230,212 114,172" fill="none" stroke="#fde68a" stroke-width="1" opacity="0.45" />
-            <polygon points="82,172 230,224 230,236 82,184" fill="#1d0f05" />
-            <polygon points="378,172 230,224 230,236 378,184" fill="#140a03" />
+            <!-- İzometrik Kolosseum Savaş Zemini -->
+            <polygon points="230,118 394,174 230,228 66,174" fill="url(#koloFloor)" stroke="#fbbf24" stroke-width="1.6" />
+            <polygon points="66,174 230,228 230,240 66,188" fill="#1c0d04" />
+            <polygon points="394,174 230,228 230,240 394,188" fill="#120702" />
 
-            <rect x="148" y="136" width="6" height="24" fill="#78350f" />
-            <polygon points="151,122 157,133 151,138 145,133" fill="#fde68a" />
+            <!-- Kum & Taş Arena Çemberi -->
+            <polygon points="230,130 360,174 230,216 100,174" fill="none" stroke="#fde68a" stroke-width="1.1" stroke-dasharray="6 4" opacity="0.5" />
+            <polygon points="230,145 314,174 230,203 146,174" fill="#2e1506" stroke="#f59e0b" stroke-width="1.2" />
 
-            <rect x="306" y="136" width="6" height="24" fill="#78350f" />
-            <polygon points="309,122 315,133 309,138 303,133" fill="#fde68a" />
+            <!-- Yanan Ateş Meşaleleri (Sol & Sağ) -->
+            <g>
+              <!-- Sol Meşale -->
+              <rect x="142" y="138" width="8" height="28" rx="1" fill="#451a03" stroke="#b45309" stroke-width="1" />
+              <polygon points="138,138 154,138 151,144 141,144" fill="#d97706" />
+              <path d="M146,112 C154,122 155,132 146,137 C137,132 138,122 146,112 Z" fill="#f97316" />
+              <path d="M146,119 C150,125 151,131 146,135 C141,131 142,125 146,119 Z" fill="#fef08a" />
 
-            <polygon points="230,168 256,177 230,186 204,177" fill="#78350f" stroke="#fbbf24" stroke-width="1.2" />
-            <path d="M214,104 H246 V126 C246,138 238,144 230,144 C222,144 214,138 214,126 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.6" />
-            <path d="M214,110 H205 C205,121 209,126 214,126" fill="none" stroke="#fbbf24" stroke-width="2.2" />
-            <path d="M246,110 H255 C255,121 251,126 246,126" fill="none" stroke="#fbbf24" stroke-width="2.2" />
-            <rect x="226" y="144" width="8" height="14" fill="#d97706" />
-            <rect x="218" y="158" width="24" height="6" rx="2" fill="#fbbf24" />
+              <!-- Sağ Meşale -->
+              <rect x="310" y="138" width="8" height="28" rx="1" fill="#451a03" stroke="#b45309" stroke-width="1" />
+              <polygon points="306,138 322,138 319,144 309,144" fill="#d97706" />
+              <path d="M314,112 C322,122 323,132 314,137 C305,132 306,122 314,112 Z" fill="#f97316" />
+              <path d="M314,119 C318,125 319,131 314,135 C309,131 310,125 314,119 Z" fill="#fef08a" />
+            </g>
+
+            <!-- Kupa Arkası Kraliyet Tacı & Kılıç Silüeti -->
+            <polygon points="216,86 222,94 230,82 238,94 244,86 242,98 218,98" fill="#fbbf24" stroke="#fef3c7" stroke-width="1" />
+
+            <!-- Merkez Kaide & Şampiyonluk Kupası -->
+            <polygon points="230,166 262,176 230,186 198,176" fill="#78350f" stroke="#fbbf24" stroke-width="1.4" />
+            <path d="M212,104 H248 V127 C248,140 239,147 230,147 C221,147 212,140 212,127 Z" fill="url(#trophyGold)" stroke="#fef3c7" stroke-width="1.5" />
+            <path d="M212,111 H202 C202,123 207,129 212,129" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M248,111 H258 C258,123 253,129 248,129" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" />
+            <rect x="225" y="147" width="10" height="14" fill="#d97706" />
+            <rect x="215" y="160" width="30" height="7" rx="2" fill="#fbbf24" stroke="#fef3c7" stroke-width="1" />
+
+            <!-- Altın Kıvılcımlar -->
+            <g fill="#fde68a">
+              <circle cx="176" cy="108" r="2" opacity="0.9" />
+              <circle cx="284" cy="106" r="2.2" opacity="0.85" />
+              <circle cx="192" cy="148" r="1.6" opacity="0.8" />
+              <circle cx="268" cy="146" r="1.6" opacity="0.8" />
+              <circle cx="230" cy="68" r="2.4" opacity="0.95" />
+            </g>
           </svg>
           <span class="arena-mode-chip gold">
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
@@ -2173,7 +2323,7 @@
       if (heroEl) heroEl.textContent = metin;
     }
 
-    function zamanAsimliFetch(url, ms = 5000) {
+    function zamanAsimliFetch(url, ms = 3500) {
       const ctrl = new AbortController();
       const t = setTimeout(() => ctrl.abort(), ms);
       return fetch(url, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(t));
@@ -2222,7 +2372,7 @@
 
     cevrimiciSayisiniYaz('-');
     canliVerileriGuncelle();
-    setInterval(canliVerileriGuncelle, 20000);
+    setInterval(canliVerileriGuncelle, 5000);
   </script>
 </body>
 </html>
