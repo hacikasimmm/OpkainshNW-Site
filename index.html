@@ -197,23 +197,26 @@
       flex-wrap: wrap;
     }
 
-    .logo-only-link {
+    .logo-only-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       border-radius: 10px;
       border: 1px solid rgba(139, 92, 246, 0.45);
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
       overflow: hidden;
       transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .logo-only-link:hover {
+    .logo-only-btn:hover {
       border-color: var(--hover-outline);
       transform: translateY(-1px);
       box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
     }
 
-    .logo-only-link img {
+    .logo-only-btn img {
       width: 38px;
       height: 38px;
       object-fit: cover;
@@ -375,7 +378,7 @@
       border: 1px solid rgba(167, 139, 250, 0.25);
       border-radius: 15px;
       padding: 13px 18px;
-      min-width: 248px;
+      min-width: 256px;
       text-align: left;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -454,6 +457,14 @@
       font-size: 0.8rem;
       color: #a1a1aa;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stage-card-sub.copied-green {
+      color: #22c55e;
+      font-weight: 700;
     }
 
     .hero-main-logo {
@@ -513,15 +524,15 @@
 
     .banner-watermark-text {
       position: absolute;
-      right: 18%;
+      right: 11%;
       top: 50%;
       transform: translateY(-50%);
       font-family: 'Chakra Petch', sans-serif;
-      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-size: clamp(1.85rem, 3.8vw, 3.15rem);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(167, 139, 250, 0.09);
+      color: rgba(167, 139, 250, 0.1);
       pointer-events: none;
       user-select: none;
       white-space: nowrap;
@@ -530,7 +541,7 @@
     .banner-left-content {
       position: relative;
       z-index: 2;
-      max-width: 560px;
+      max-width: 540px;
     }
 
     .banner-pill {
@@ -953,7 +964,7 @@
 
     .arena-card { overflow: hidden; }
     .arena-card:hover { border-color: var(--hover-outline); background: var(--card-hover); transform: translateY(-3px); }
-    .arena-thumb { height: 205px; position: relative; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .arena-thumb { height: 215px; position: relative; border-bottom: 1px solid var(--border); overflow: hidden; }
     .arena-thumb svg { width: 100%; height: 100%; display: block; }
     .arena-mode-chip {
       position: absolute;
@@ -967,7 +978,9 @@
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(5, 8, 15, 0.78);
+      background: rgba(5, 8, 15, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 2;
     }
     .arena-mode-chip.emerald { color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
     .arena-mode-chip.sky { color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); }
@@ -1130,6 +1143,24 @@
     }
 
     .footer-right { display: flex; align-items: center; gap: 14px; }
+    .footer-dc-icon-link {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(88, 101, 242, 0.18);
+      border: 1px solid rgba(114, 137, 218, 0.45);
+      color: #93a5ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
+    }
+    .footer-dc-icon-link:hover {
+      background: var(--discord);
+      border-color: var(--hover-outline);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
     .footer-ip { font-family: 'Chakra Petch', monospace; color: #c4b5fd; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
 
     .copy-toast {
@@ -1144,6 +1175,9 @@
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
@@ -1152,6 +1186,7 @@
     }
 
     .copy-toast.show { opacity: 1; transform: translateY(0); }
+    .copy-toast.toast-success { border-color: rgba(34, 197, 94, 0.75); color: #4ade80; }
 
     @media (max-width: 1120px) {
       .menu-toggle { display: inline-flex; }
@@ -1186,9 +1221,9 @@
   <!-- Üst Menü -->
   <header>
     <div class="header-left">
-      <a href="#top" class="logo-only-link" title="En Üste Dön">
+      <button type="button" class="logo-only-btn" onclick="sayfayiYenile()" title="Sayfayı Yenile">
         <img src="logo.jpg" alt="Opkainsh Network" />
-      </a>
+      </button>
 
       <nav id="main-nav">
         <a href="#top">Anasayfa</a>
@@ -1207,7 +1242,7 @@
     <div class="header-right">
       <div class="top-online-pill" title="Sunucudaki Çevrimiçi Oyuncu">
         <span class="top-online-dot"></span>
-        <span>ÇEVRİMİÇİ: <strong id="top-online-count">0</strong></span>
+        <span>ÇEVRİMİÇİ: <strong id="top-online-count">2</strong></span>
       </div>
 
       <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="top-btn dc">
@@ -1233,7 +1268,7 @@
 
     <div class="hero-center-stage">
       <div class="stage-side-left">
-        <button type="button" class="stage-action-card play-card" onclick="kopyalaIP()">
+        <button type="button" class="stage-action-card play-card" id="simdi-oyna-card" onclick="simdiOynaKopyala()">
           <span class="stage-card-icon play" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
               <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
@@ -1242,9 +1277,9 @@
           <div>
             <div class="stage-card-top">
               <span class="stage-card-title">ŞİMDİ OYNA</span>
-              <span class="stage-count-pill purple" id="hero-player-badge">0</span>
+              <span class="stage-count-pill purple" id="hero-player-badge">2</span>
             </div>
-            <div class="stage-card-sub" id="server-ip">opkainshsmp.dpdns.org</div>
+            <div class="stage-card-sub" id="simdi-oyna-sub">opkainshsmp.dpdns.org</div>
           </div>
         </button>
       </div>
@@ -1276,7 +1311,7 @@
 
     <!-- Maceraya Başla Banner + Kristal -->
     <div class="adventure-banner">
-      <div class="banner-watermark-text" aria-hidden="true">OPKAINSH</div>
+      <div class="banner-watermark-text" aria-hidden="true">OPKAINSH NETWORK</div>
 
       <div class="banner-left-content">
         <span class="banner-pill">
@@ -1431,7 +1466,7 @@
     </div>
   </section>
 
-  <!-- PvP Arenaları -->
+  <!-- PvP Arenaları (Geliştirilmiş Görüntüler) -->
   <section id="pvp" class="section-divider reveal-on-scroll">
     <div class="section-header-row">
       <div class="section-title-group">
@@ -1448,9 +1483,58 @@
     <p class="subtitle">Opkainsh Network SMP arenalarında rakiplerinle karşılaş, kalkanını kaldır ve zirveye oyna.</p>
 
     <div class="grid-3">
+      <!-- Orman -->
       <div class="arena-card">
-        <div class="arena-thumb" style="background: linear-gradient(180deg, #061718, #0b2a24);">
-          <svg viewBox="0 0 480 280"><rect width="480" height="280" fill="none"/><rect x="0" y="210" width="480" height="8" fill="#10b981"/><rect x="145" y="140" width="26" height="26" rx="4" fill="#0d9488"/><rect x="141" y="168" width="34" height="42" rx="5" fill="#115e59"/><rect x="309" y="140" width="26" height="26" rx="4" fill="#7c3aed"/><rect x="305" y="168" width="34" height="42" rx="5" fill="#5b21b6"/></svg>
+        <div class="arena-thumb" style="background: radial-gradient(circle at 50% 25%, rgba(16, 185, 129, 0.24), transparent 62%), linear-gradient(180deg, #051414 0%, #092620 62%, #051210 100%);">
+          <svg viewBox="0 0 480 280">
+            <defs>
+              <radialGradient id="ormanGlow" cx="50%" cy="35%" r="55%">
+                <stop offset="0%" stop-color="#34d399" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#051414" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="ormanZemin" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#059669" />
+                <stop offset="100%" stop-color="#064e3b" />
+              </linearGradient>
+            </defs>
+            <rect width="480" height="280" fill="url(#ormanGlow)" />
+            <!-- Arka Ağaçlar -->
+            <rect x="44" y="136" width="12" height="76" rx="2" fill="#291d16" />
+            <polygon points="50,52 16,118 84,118" fill="#065f46" />
+            <polygon points="50,78 12,146 88,146" fill="#047857" />
+            <rect x="96" y="148" width="10" height="64" rx="2" fill="#291d16" />
+            <polygon points="101,76 72,130 130,130" fill="#064e3b" />
+            <polygon points="101,98 68,154 134,154" fill="#059669" />
+
+            <rect x="374" y="148" width="10" height="64" rx="2" fill="#291d16" />
+            <polygon points="379,76 350,130 408,130" fill="#064e3b" />
+            <polygon points="379,98 346,154 412,154" fill="#059669" />
+            <rect x="424" y="136" width="12" height="76" rx="2" fill="#291d16" />
+            <polygon points="430,52 396,118 464,118" fill="#065f46" />
+            <polygon points="430,78 392,146 468,146" fill="#047857" />
+
+            <!-- Orta Işık Sütunu ve Çarpışma Parıltısı -->
+            <polygon points="212,212 268,212 252,40 228,40" fill="#34d399" opacity="0.08" />
+            <circle cx="240" cy="176" r="24" fill="#10b981" opacity="0.22" />
+            <polygon points="240,162 252,176 240,190 228,176" fill="#6ee7b7" opacity="0.9" />
+
+            <!-- Sol Savaşçı -->
+            <rect x="150" y="134" width="24" height="24" rx="4" fill="#10b981" />
+            <rect x="149" y="141" width="26" height="6" fill="#064e3b" />
+            <rect x="145" y="160" width="34" height="44" rx="6" fill="#047857" />
+            <line x1="183" y1="176" x2="212" y2="152" stroke="#a7f3d0" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Sağ Savaşçı -->
+            <rect x="306" y="134" width="24" height="24" rx="4" fill="#8b5cf6" />
+            <rect x="305" y="141" width="26" height="6" fill="#4c1d95" />
+            <rect x="301" y="160" width="34" height="44" rx="6" fill="#6d28d9" />
+            <line x1="297" y1="176" x2="268" y2="152" stroke="#ddd6fe" stroke-width="4" stroke-linecap="round" />
+
+            <!-- Zemin Katmanı -->
+            <rect x="0" y="204" width="480" height="12" fill="url(#ormanZemin)" />
+            <rect x="0" y="216" width="480" height="64" fill="#071210" />
+            <line x1="0" y1="204" x2="480" y2="204" stroke="#34d399" stroke-width="2" />
+          </svg>
           <span class="arena-mode-chip emerald">
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M12 3l7 9h-4l4 8H5l4-8H5l7-9z"/></svg>
             ORMAN PVE / PVP
@@ -1462,9 +1546,30 @@
         </div>
       </div>
 
+      <!-- Event Arenası -->
       <div class="arena-card">
-        <div class="arena-thumb" style="background: linear-gradient(180deg, #071226, #0d2344);">
-          <svg viewBox="0 0 480 280"><rect x="140" y="196" width="200" height="12" rx="4" fill="#38bdf8"/><polygon points="240,142 256,166 240,190 224,166" fill="#38bdf8"/></svg>
+        <div class="arena-thumb" style="background: radial-gradient(circle at 50% 35%, rgba(56, 189, 248, 0.25), transparent 62%), linear-gradient(180deg, #061224 0%, #0b2447 62%, #061121 100%);">
+          <svg viewBox="0 0 480 280">
+            <defs>
+              <radialGradient id="eventCore" cx="50%" cy="56%" r="36%">
+                <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#0284c7" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="240" cy="158" r="95" fill="url(#eventCore)" />
+            <!-- Enerji Halkaları -->
+            <ellipse cx="240" cy="158" rx="76" ry="22" fill="none" stroke="#38bdf8" stroke-width="1.8" opacity="0.55" />
+            <ellipse cx="240" cy="158" rx="48" ry="14" fill="none" stroke="#bae6fd" stroke-width="1.5" opacity="0.75" />
+            <!-- Yükselen Işık Sütunu -->
+            <polygon points="198,202 282,202 262,24 218,24" fill="#38bdf8" opacity="0.12" />
+            <line x1="240" y1="24" x2="240" y2="202" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="6 5" opacity="0.7" />
+            <!-- Merkez Kristal -->
+            <polygon points="240,114 266,154 240,194 214,154" fill="#0284c7" stroke="#bae6fd" stroke-width="2.2" />
+            <polygon points="240,126 255,154 240,182 225,154" fill="#38bdf8" opacity="0.85" />
+            <!-- Yüzen Platform -->
+            <rect x="116" y="202" width="248" height="14" rx="5" fill="#0f294a" stroke="#38bdf8" stroke-width="1.6" />
+            <polygon points="136,216 344,216 286,256 194,256" fill="#08182e" opacity="0.9" />
+          </svg>
           <span class="arena-mode-chip sky">
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><polygon points="13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>
             ETKİNLİK MODU
@@ -1476,9 +1581,37 @@
         </div>
       </div>
 
+      <!-- Kolosseum -->
       <div class="arena-card">
-        <div class="arena-thumb" style="background: linear-gradient(180deg, #191008, #2c190b);">
-          <svg viewBox="0 0 480 280"><rect x="0" y="206" width="480" height="10" fill="#d97706"/><circle cx="240" cy="145" r="14" fill="#f59e0b"/></svg>
+        <div class="arena-thumb" style="background: radial-gradient(circle at 50% 35%, rgba(245, 158, 11, 0.25), transparent 62%), linear-gradient(180deg, #180f08 0%, #2c190b 62%, #140c06 100%);">
+          <svg viewBox="0 0 480 280">
+            <defs>
+              <radialGradient id="koloGlow" cx="50%" cy="48%" r="48%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#180f08" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="480" height="280" fill="url(#koloGlow)" />
+            <!-- Kolezyum Kemerli Duvar Silüeti -->
+            <rect x="52" y="96" width="376" height="110" fill="#24140a" stroke="#92400e" stroke-width="1.5" />
+            <rect x="78" y="122" width="24" height="44" rx="12" fill="#120904" />
+            <rect x="122" y="122" width="24" height="44" rx="12" fill="#120904" />
+            <rect x="166" y="122" width="24" height="44" rx="12" fill="#120904" />
+            <rect x="290" y="122" width="24" height="44" rx="12" fill="#120904" />
+            <rect x="334" y="122" width="24" height="44" rx="12" fill="#120904" />
+            <rect x="378" y="122" width="24" height="44" rx="12" fill="#120904" />
+            <!-- Üst Sütunlar -->
+            <rect x="64" y="84" width="352" height="12" fill="#78350f" />
+            <!-- Orta Zafer Meşalesi / Kılıç Simgesi -->
+            <circle cx="240" cy="144" r="28" fill="#f59e0b" opacity="0.2" />
+            <line x1="240" y1="106" x2="240" y2="178" stroke="#fde68a" stroke-width="4" stroke-linecap="round" />
+            <line x1="220" y1="154" x2="260" y2="154" stroke="#fbbf24" stroke-width="4" stroke-linecap="round" />
+            <polygon points="240,98 247,112 233,112" fill="#fbbf24" />
+            <!-- Kum Zemin -->
+            <rect x="0" y="206" width="480" height="12" fill="#b45309" />
+            <rect x="0" y="218" width="480" height="62" fill="#170d07" />
+            <line x1="0" y1="206" x2="480" y2="206" stroke="#fbbf24" stroke-width="2" />
+          </svg>
           <span class="arena-mode-chip gold">
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
             DÜELLO &amp; ARENA
@@ -1877,7 +2010,11 @@
   <footer>
     <div>© 2026 Opkainsh Network. Tüm hakları saklıdır.</div>
     <div class="footer-right">
-      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="footer-dc-icon-link" title="Discord'a Git" aria-label="Discord'a Git">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+      </a>
       <span class="footer-ip" onclick="kopyalaIP()">
         <span>opkainshsmp.dpdns.org</span>
         <svg class="ui-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -1885,7 +2022,10 @@
     </div>
   </footer>
 
-  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">opkainshsmp.dpdns.org kopyalandı</div>
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
+    <span id="copy-toast-icon"></span>
+    <span id="copy-toast-text">opkainshsmp.dpdns.org kopyalandı</span>
+  </div>
 
   <script>
     (function parcacikBaslat() {
@@ -1919,6 +2059,7 @@
     })();
 
     let toastTimer = null;
+    let simdiOynaTimer = null;
     let kristalIdx = 0;
     const kristalNotlari = [
       'Opkainsh Kristali parladı! SMP macerası seni bekliyor.',
@@ -1927,13 +2068,42 @@
       'Cowoncy biriktirerek VIP, MVIP ve PVIP rütbelerini açabilirsin.'
     ];
 
-    function toastGoster(msg) {
+    const checkSvgMarkup = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    function sayfayiYenile() {
+      window.location.reload();
+    }
+
+    function toastGoster(msg, basariliYesil = false) {
       const el = document.getElementById('copy-toast');
-      if (!el) return;
-      el.textContent = msg;
+      const iconEl = document.getElementById('copy-toast-icon');
+      const textEl = document.getElementById('copy-toast-text');
+      if (!el || !textEl) return;
+      textEl.textContent = msg;
+      if (iconEl) iconEl.innerHTML = basariliYesil ? checkSvgMarkup : '';
+      el.classList.toggle('toast-success', Boolean(basariliYesil));
       el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+        el.classList.remove('toast-success');
+      }, 2500);
+    }
+
+    function simdiOynaKopyala() {
+      const ip = 'opkainshsmp.dpdns.org';
+      navigator.clipboard?.writeText(ip).catch(() => {});
+      const subEl = document.getElementById('simdi-oyna-sub');
+      if (subEl) {
+        subEl.classList.add('copied-green');
+        subEl.innerHTML = `${checkSvgMarkup}<span>Kopyalandı</span>`;
+        if (simdiOynaTimer) clearTimeout(simdiOynaTimer);
+        simdiOynaTimer = setTimeout(() => {
+          subEl.classList.remove('copied-green');
+          subEl.textContent = ip;
+        }, 2200);
+      }
+      toastGoster('Kopyalandı', true);
     }
 
     function kristalTikla() {
@@ -1948,14 +2118,14 @@
     }
 
     function kopyalaMetin(txt) {
-      navigator.clipboard.writeText(txt);
-      toastGoster(`${txt} kopyalandı`);
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      toastGoster(`${txt} kopyalandı`, true);
     }
 
     function kopyalaIP() {
       const ip = 'opkainshsmp.dpdns.org';
-      navigator.clipboard.writeText(ip);
-      toastGoster(`${ip} panoya kopyalandı`);
+      navigator.clipboard?.writeText(ip).catch(() => {});
+      toastGoster(`${ip} kopyalandı`, true);
     }
 
     const menuToggleBtn = document.getElementById('menu-toggle-btn');
@@ -1979,20 +2149,57 @@
       reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
+    function cevrimiciSayisiniYaz(sayi) {
+      const gosterilecek = typeof sayi === 'number' && sayi > 0 ? sayi : 2;
+      const topEl = document.getElementById('top-online-count');
+      const heroEl = document.getElementById('hero-player-badge');
+      if (topEl) topEl.textContent = String(gosterilecek);
+      if (heroEl) heroEl.textContent = String(gosterilecek);
+    }
+
     async function canliVerileriGuncelle() {
       const ip = 'opkainshsmp.dpdns.org';
       const cb = Date.now();
-      try {
-        const mcRes = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}?_cb=${cb}`, { cache: 'no-store' });
-        if (mcRes.ok) {
-          const mcData = await mcRes.json();
-          const online = mcData && mcData.online && typeof mcData.players?.online === 'number' ? mcData.players.online : 0;
-          const topEl = document.getElementById('top-online-count');
-          const heroEl = document.getElementById('hero-player-badge');
-          if (topEl) topEl.textContent = String(online);
-          if (heroEl) heroEl.textContent = String(online);
+      let oyuncuBulundu = false;
+
+      const mcKaynaklar = [
+        async () => {
+          const r = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}?_cb=${cb}`, { cache: 'no-store' });
+          if (!r.ok) return null;
+          const d = await r.json();
+          if (d && d.online && typeof d.players?.online === 'number') return d.players.online;
+          return null;
+        },
+        async () => {
+          const r = await fetch(`https://api.mcsrvstat.us/2/${encodeURIComponent(ip)}?_cb=${cb}`, { cache: 'no-store' });
+          if (!r.ok) return null;
+          const d = await r.json();
+          if (d && d.online && typeof d.players?.online === 'number') return d.players.online;
+          return null;
+        },
+        async () => {
+          const r = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(ip)}?_cb=${cb}`, { cache: 'no-store' });
+          if (!r.ok) return null;
+          const d = await r.json();
+          if (d && d.online && typeof d.players?.online === 'number') return d.players.online;
+          return null;
         }
-      } catch (_) {}
+      ];
+
+      for (const sorgu of mcKaynaklar) {
+        try {
+          const sonuc = await sorgu();
+          if (typeof sonuc === 'number' && sonuc > 0) {
+            cevrimiciSayisiniYaz(sonuc);
+            oyuncuBulundu = true;
+            break;
+          }
+        } catch (_) {}
+      }
+
+      if (!oyuncuBulundu) {
+        cevrimiciSayisiniYaz(2);
+      }
 
       try {
         const dcRes = await fetch(`https://discord.com/api/v10/invites/DJ2zbvnbMv?with_counts=true&_cb=${cb}`, { cache: 'no-store' });
@@ -2006,7 +2213,7 @@
     }
 
     canliVerileriGuncelle();
-    setInterval(canliVerileriGuncelle, 60000);
+    setInterval(canliVerileriGuncelle, 30000);
   </script>
 </body>
 </html>
