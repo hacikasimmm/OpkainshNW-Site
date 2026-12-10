@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Opkainsh Network</title>
-  <link rel="icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="shortcut icon" type="image/jpeg" href="logo.jpg" />
-  <link rel="apple-touch-icon" href="logo.jpg" />
+  <link rel="icon" type="image/png" href="crystal.png" />
+  <link rel="shortcut icon" type="image/png" href="crystal.png" />
+  <link rel="apple-touch-icon" href="crystal.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -15,60 +15,25 @@
   />
   <style>
     :root {
-      --bg: #05080f;
-      --header-bg: rgba(5, 8, 15, 0.9);
-      --card: #0b111e;
-      --card-hover: #0e1729;
-      --sub-surface: rgba(5, 8, 15, 0.84);
-      --border: #172236;
-      --grid-line: rgba(255, 255, 255, 0.032);
+      --bg: #05040c;
+      --header-bg: rgba(7, 6, 16, 0.9);
+      --card: #0e0c1d;
+      --card-hover: #15122b;
+      --sub-surface: rgba(6, 5, 14, 0.9);
+      --border: #231e3f;
+      --grid-line: rgba(139, 92, 246, 0.06);
       --hover-outline: rgba(255, 255, 255, 0.9);
       --text: #f3f4f6;
-      --heading: #f9fafb;
-      --muted: #9ca3af;
-      --accent: #10b981;
+      --heading: #ffffff;
+      --muted: #a1a1aa;
       --accent-bright: #16db83;
-      --accent-hover: #0ea664;
+      --play-purple: #7c3aed;
+      --play-purple-hover: #6d28d9;
       --discord: #5865F2;
       --discord-hover: #4752C4;
       --vip: #eab308;
       --mvip: #16db83;
       --pvip: #a855f7;
-      --media: #e879f9;
-      --booster: #3b82f6;
-    }
-
-    /* Gri Mod */
-    body[data-theme="gray"] {
-      --bg: #181a1f;
-      --header-bg: rgba(24, 26, 31, 0.92);
-      --card: #22252c;
-      --card-hover: #292d36;
-      --sub-surface: rgba(24, 26, 31, 0.88);
-      --border: #343944;
-      --grid-line: rgba(255, 255, 255, 0.04);
-      --hover-outline: rgba(255, 255, 255, 0.9);
-      --text: #f3f4f6;
-      --heading: #ffffff;
-      --muted: #b0b6c2;
-    }
-
-    /* Beyaz Mod */
-    body[data-theme="white"] {
-      --bg: #f4f6fa;
-      --header-bg: rgba(244, 246, 250, 0.92);
-      --card: #ffffff;
-      --card-hover: #f8fafc;
-      --sub-surface: #f1f5f9;
-      --border: #dbe2ec;
-      --grid-line: rgba(15, 23, 42, 0.045);
-      --hover-outline: #0f172a;
-      --text: #111827;
-      --heading: #0f172a;
-      --muted: #4b5563;
-      --accent: #059669;
-      --accent-bright: #059669;
-      --accent-hover: #047857;
     }
 
     html {
@@ -88,25 +53,20 @@
       line-height: 1.6;
       overflow-x: hidden;
       position: relative;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .dc-icon {
-      width: 16px;
-      height: 16px;
-      fill: currentColor;
-      flex-shrink: 0;
-      display: inline-block;
-    }
-
-    /* Hareketli Arka Plan: Kayan İnce Izgara + Parıltılar + Parçacık Canvas */
+    /* Yeni Arka Plan: Aurora Işıkları + Izgara + Parçacıklar */
     .ambient-bg {
       position: fixed;
       inset: 0;
       z-index: -1;
       pointer-events: none;
       overflow: hidden;
-      transition: opacity 0.25s ease;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(124, 58, 237, 0.25), transparent 52%),
+        radial-gradient(circle at 15% 65%, rgba(16, 185, 129, 0.14), transparent 48%),
+        radial-gradient(circle at 85% 60%, rgba(88, 101, 242, 0.18), transparent 50%),
+        linear-gradient(180deg, #080614 0%, #05040c 60%, #060711 100%);
     }
 
     .pattern-grid {
@@ -116,7 +76,7 @@
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
         linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
       background-size: 48px 48px;
-      animation: driftGrid 28s linear infinite;
+      animation: driftGrid 30s linear infinite;
     }
 
     @keyframes driftGrid {
@@ -132,50 +92,46 @@
       display: block;
     }
 
-    body[data-theme="white"] .ambient-bg {
-      opacity: 0.45;
-    }
-
-    .orb {
+    .aurora-blob {
       position: absolute;
       border-radius: 50%;
-      filter: blur(95px);
+      filter: blur(110px);
       opacity: 0.36;
-      animation: floatOrb 16s ease-in-out infinite alternate;
+      animation: driftBlob 18s ease-in-out infinite alternate;
     }
 
-    .orb-1 {
+    .blob-a {
       width: 480px;
       height: 480px;
-      top: -90px;
-      right: 6%;
-      background: radial-gradient(circle, rgba(22, 219, 131, 0.3), transparent 70%);
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.38), transparent 70%);
     }
 
-    .orb-2 {
+    .blob-b {
       width: 420px;
       height: 420px;
-      top: 34%;
-      left: -110px;
-      background: radial-gradient(circle, rgba(88, 101, 242, 0.24), transparent 70%);
-      animation-duration: 21s;
+      bottom: 8%;
+      left: -100px;
+      background: radial-gradient(circle, rgba(22, 219, 131, 0.22), transparent 70%);
+      animation-duration: 22s;
       animation-delay: -5s;
     }
 
-    .orb-3 {
-      width: 460px;
-      height: 460px;
+    .blob-c {
+      width: 440px;
+      height: 440px;
       bottom: -80px;
-      right: 12%;
-      background: radial-gradient(circle, rgba(168, 85, 247, 0.16), transparent 70%);
-      animation-duration: 19s;
+      right: -90px;
+      background: radial-gradient(circle, rgba(88, 101, 242, 0.28), transparent 70%);
+      animation-duration: 20s;
       animation-delay: -9s;
     }
 
-    @keyframes floatOrb {
+    @keyframes driftBlob {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(26px, -24px, 0) scale(1.07); }
-      100% { transform: translate3d(-20px, 22px, 0) scale(0.96); }
+      100% { transform: translate3d(26px, -24px, 0) scale(1.08); }
     }
 
     a {
@@ -185,16 +141,16 @@
 
     code {
       font-family: 'Chakra Petch', monospace;
-      color: var(--accent-bright);
+      color: #c4b5fd;
       font-size: 0.92em;
     }
 
     section[id],
     div[id] {
-      scroll-margin-top: 88px;
+      scroll-margin-top: 86px;
     }
 
-    /* Üst Menü (KolicHub Tarzı Düzen) */
+    /* Üst Menü */
     header {
       position: sticky;
       top: 0;
@@ -202,51 +158,43 @@
       background: var(--header-bg);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 4.5%;
+      padding: 11px 4.5%;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 12px;
-      transition: background-color 0.25s ease, border-color 0.25s ease;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    .brand-mini-link {
+    /* Sol Üstte Sadece Logo */
+    .logo-only-link {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 4px 8px;
+      justify-content: center;
       border-radius: 10px;
-      border: 1px solid transparent;
-      transition: border-color 0.18s ease, transform 0.18s ease;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      overflow: hidden;
+      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .brand-mini-link:hover {
+    .logo-only-link:hover {
       border-color: var(--hover-outline);
       transform: translateY(-1px);
+      box-shadow: 0 0 18px rgba(139, 92, 246, 0.35);
     }
 
-    .brand-mini-link img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
+    .logo-only-link img {
+      width: 38px;
+      height: 38px;
       object-fit: cover;
-      border: 1px solid rgba(22, 219, 131, 0.4);
-    }
-
-    .brand-mini-name {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: 0.04em;
+      display: block;
     }
 
     nav {
@@ -254,15 +202,15 @@
       align-items: center;
       gap: 4px;
       flex-wrap: wrap;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
     nav a {
-      padding: 7px 10px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       transition: color 0.16s ease, transform 0.16s ease, text-shadow 0.16s ease;
     }
@@ -270,113 +218,75 @@
     nav a:hover,
     nav a.nav-active {
       color: #ffffff;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+      text-shadow: 0 0 12px rgba(255, 255, 255, 0.32);
       transform: translateY(-1px);
-    }
-
-    body[data-theme="white"] nav a:hover,
-    body[data-theme="white"] nav a.nav-active {
-      color: #0f172a;
-      text-shadow: none;
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    /* Tema Seçici (Kompakt) */
-    .theme-switcher {
+    .top-online-pill {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 3px;
-      border-radius: 9px;
-    }
-
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-family: 'Inter', sans-serif;
-      font-size: 0.72rem;
+      gap: 7px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: #e9d5ff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease;
     }
 
-    .theme-btn:hover {
-      border-color: var(--hover-outline);
-      color: var(--heading);
-    }
-
-    .theme-btn.active {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.45);
-      color: var(--accent-bright);
-    }
-
-    .theme-dot {
-      width: 8px;
-      height: 8px;
+    .top-online-dot {
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
-      display: inline-block;
-      border: 1px solid rgba(156, 163, 175, 0.55);
+      background: var(--accent-bright);
+      box-shadow: 0 0 8px var(--accent-bright);
     }
 
-    .theme-dot.black { background: #05080f; }
-    .theme-dot.gray { background: #4b5563; }
-    .theme-dot.white { background: #ffffff; }
-
-    /* Sağ Üst KolicHub Tarzı Aksiyon Butonları */
-    .top-action-btn {
+    .top-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      padding: 8px 15px;
+      padding: 8px 14px;
       border-radius: 9px;
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
-    .top-action-btn.discord-btn {
+    .top-btn.dc {
       background: var(--discord);
       color: #ffffff;
-      box-shadow: 0 4px 16px rgba(88, 101, 242, 0.32);
     }
 
-    .top-action-btn.discord-btn:hover {
+    .top-btn.dc:hover {
       background: var(--discord-hover);
       border-color: var(--hover-outline);
       transform: translateY(-1px);
     }
 
-    .top-action-btn.ip-btn {
-      background: var(--accent-bright);
-      color: #042012;
-      box-shadow: 0 4px 16px rgba(22, 219, 131, 0.28);
+    .top-btn.ip {
+      background: var(--play-purple);
+      color: #ffffff;
     }
 
-    .top-action-btn.ip-btn:hover {
-      background: var(--accent-hover);
+    .top-btn.ip:hover {
+      background: var(--play-purple-hover);
       border-color: var(--hover-outline);
-      color: #ffffff;
       transform: translateY(-1px);
     }
 
@@ -390,84 +300,39 @@
       background: var(--card);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 1.15rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    /* KolicHub Tarzı Merkez Hero Vitrini */
+    /* Hero Alanı (Üstte sürüm ve SMP 1. Sezon yazısı yok) */
     .hero-showcase {
       position: relative;
       max-width: 1220px;
-      margin: 0 auto;
-      padding: 58px 5% 52px;
+      margin: 24px auto 0;
+      padding: 44px 5% 42px;
       text-align: center;
     }
 
     .hero-glow-backdrop {
       position: absolute;
-      inset: 14px 4%;
+      inset: 8px 4%;
       border-radius: 26px;
       background:
-        radial-gradient(circle at 50% 42%, rgba(22, 219, 131, 0.16), transparent 58%),
-        radial-gradient(circle at 20% 55%, rgba(16, 185, 129, 0.1), transparent 45%),
-        radial-gradient(circle at 80% 55%, rgba(88, 101, 242, 0.14), transparent 45%),
-        linear-gradient(180deg, rgba(11, 17, 30, 0.72), rgba(5, 8, 15, 0.88));
+        radial-gradient(circle at 50% 42%, rgba(139, 92, 246, 0.2), transparent 60%),
+        linear-gradient(180deg, rgba(18, 15, 36, 0.78), rgba(8, 7, 18, 0.92));
       border: 1px solid var(--border);
       z-index: -1;
       pointer-events: none;
     }
 
-    body[data-theme="white"] .hero-glow-backdrop {
-      background:
-        radial-gradient(circle at 50% 42%, rgba(5, 150, 105, 0.12), transparent 58%),
-        radial-gradient(circle at 80% 55%, rgba(88, 101, 242, 0.1), transparent 45%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(241, 245, 249, 0.95));
-    }
-
-    .hero-top-pills {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 30px;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--accent-bright);
-    }
-
-    .version-badge {
-      display: inline-flex;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-family: 'Chakra Petch', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Fotoğraftaki gibi: Sol ŞİMDİ OYNA - Orta LOGO - Sağ DISCORD */
     .hero-center-stage {
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 28px;
-      max-width: 1040px;
-      margin: 0 auto 28px;
+      max-width: 1060px;
+      margin: 0 auto 26px;
     }
 
     .stage-side-left {
@@ -480,60 +345,56 @@
       justify-content: flex-start;
     }
 
+    /* Görsellerdeki ŞİMDİ OYNA ve DİSCORD Kartları */
     .stage-action-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      background: rgba(11, 17, 30, 0.78);
+      background: rgba(24, 20, 42, 0.88);
       backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 18px;
-      min-width: 255px;
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      border-radius: 15px;
+      padding: 13px 18px;
+      min-width: 248px;
       text-align: left;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    body[data-theme="white"] .stage-action-card {
-      background: rgba(255, 255, 255, 0.92);
-    }
-
     .stage-action-card:hover {
       border-color: var(--hover-outline);
-      background: var(--card-hover);
+      background: rgba(34, 28, 60, 0.96);
       transform: translateY(-2px);
     }
 
     .stage-action-card.play-card:hover {
-      box-shadow: 0 10px 28px rgba(22, 219, 131, 0.22);
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.3);
     }
 
     .stage-action-card.dc-card:hover {
-      box-shadow: 0 10px 28px rgba(88, 101, 242, 0.26);
+      box-shadow: 0 10px 28px rgba(88, 101, 242, 0.3);
     }
 
     .stage-card-icon {
       width: 44px;
       height: 44px;
-      border-radius: 12px;
+      border-radius: 11px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
       flex-shrink: 0;
     }
 
     .stage-card-icon.play {
-      background: rgba(22, 219, 131, 0.16);
-      border: 1px solid rgba(22, 219, 131, 0.4);
-      color: var(--accent-bright);
+      background: var(--play-purple);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.45);
     }
 
     .stage-card-icon.dc {
-      background: rgba(88, 101, 242, 0.2);
-      border: 1px solid rgba(88, 101, 242, 0.45);
-      color: #818cf8;
+      background: var(--discord);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(88, 101, 242, 0.45);
     }
 
     .stage-card-top {
@@ -545,7 +406,7 @@
 
     .stage-card-title {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 0.04em;
       color: var(--heading);
@@ -558,43 +419,30 @@
       font-weight: 700;
       padding: 2px 8px;
       border-radius: 999px;
+      color: #ffffff;
     }
 
-    .stage-count-pill.green {
-      background: rgba(22, 219, 131, 0.18);
-      color: var(--accent-bright);
-      border: 1px solid rgba(22, 219, 131, 0.4);
+    .stage-count-pill.purple {
+      background: var(--play-purple);
     }
 
     .stage-count-pill.blurple {
-      background: rgba(88, 101, 242, 0.2);
-      color: #a5b4fc;
-      border: 1px solid rgba(88, 101, 242, 0.45);
+      background: var(--discord);
     }
 
     .stage-card-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    /* Orta Büyük Logo & Kristal */
-    .hero-emblem-wrap {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      font-size: 0.8rem;
+      color: #a1a1aa;
+      font-weight: 600;
     }
 
     .hero-main-logo {
       width: 215px;
       height: 215px;
-      border-radius: 32px;
+      border-radius: 30px;
       object-fit: cover;
-      border: 2px solid rgba(22, 219, 131, 0.45);
-      box-shadow:
-        0 18px 46px rgba(0, 0, 0, 0.55),
-        0 0 42px rgba(22, 219, 131, 0.24);
+      border: 2px solid rgba(167, 139, 250, 0.45);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6), 0 0 44px rgba(139, 92, 246, 0.26);
       animation: emblemFloat 4.8s ease-in-out infinite;
     }
 
@@ -603,56 +451,9 @@
       50% { transform: translateY(-7px); }
     }
 
-    /* Tıklanabilir Animasyonlu Kristal İkonu */
-    .crystal-interactive-btn {
-      position: absolute;
-      right: -20px;
-      bottom: -14px;
-      width: 62px;
-      height: 62px;
-      border-radius: 18px;
-      background: var(--card);
-      border: 1px solid rgba(168, 85, 247, 0.55);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 22px rgba(168, 85, 247, 0.3);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .crystal-interactive-btn:hover {
-      border-color: var(--hover-outline);
-      transform: scale(1.08) rotate(-4deg);
-      box-shadow: 0 10px 28px rgba(168, 85, 247, 0.48);
-    }
-
-    .crystal-interactive-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      filter: drop-shadow(0 0 8px rgba(168, 85, 247, 0.45));
-    }
-
-    .crystal-interactive-btn.crystal-burst {
-      animation: crystalPopSpin 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes crystalPopSpin {
-      0% { transform: scale(1) rotate(0deg); }
-      35% {
-        transform: scale(1.3) rotate(18deg);
-        box-shadow: 0 0 36px rgba(22, 219, 131, 0.7), 0 0 54px rgba(168, 85, 247, 0.75);
-      }
-      70% { transform: scale(0.94) rotate(-10deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
     .hero-title-center {
       font-family: 'Chakra Petch', 'Inter', sans-serif;
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -662,69 +463,225 @@
     }
 
     .hero-title-center span {
-      color: var(--accent-bright);
-      text-shadow: 0 0 26px rgba(22, 219, 131, 0.28);
+      color: #a78bfa;
     }
 
     .hero-desc-center {
       color: var(--muted);
       max-width: 560px;
-      margin: 0 auto 22px;
-      font-size: 1rem;
+      margin: 0 auto 24px;
+      font-size: 0.98rem;
     }
 
-    .hero-bottom-actions {
+    /* Maceraya Başla Banner + Taşınan Kristal İkonu */
+    .adventure-banner {
+      max-width: 1060px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      background: linear-gradient(90deg, rgba(16, 13, 33, 0.95) 0%, rgba(28, 21, 56, 0.9) 55%, rgba(16, 13, 33, 0.96) 100%);
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .banner-watermark-text {
+      position: absolute;
+      right: 18%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(167, 139, 250, 0.09);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .banner-left-content {
+      position: relative;
+      z-index: 2;
+      max-width: 560px;
+    }
+
+    .banner-pill {
+      display: inline-block;
+      background: rgba(124, 58, 237, 0.25);
+      border: 1px solid rgba(167, 139, 250, 0.4);
+      color: #c4b5fd;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .banner-heading {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(1.25rem, 2.3vw, 1.72rem);
+      font-weight: 700;
+      color: var(--heading);
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .banner-heading span {
+      color: #a78bfa;
+    }
+
+    .banner-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+
+    .banner-social-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .social-sq-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    }
+
+    .social-sq-btn:hover {
+      border-color: var(--hover-outline);
+      background: rgba(139, 92, 246, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .banner-right-actions {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
       gap: 12px;
       flex-wrap: wrap;
     }
 
-    .btn {
+    /* Kristal İkonu */
+    .crystal-banner-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 13px;
+      background: rgba(15, 12, 30, 0.9);
+      border: 1px solid rgba(167, 139, 250, 0.55);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 11px 20px;
-      border-radius: 11px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      padding: 7px;
       cursor: pointer;
-      border: 1px solid transparent;
-      transition: 0.2s ease;
+      box-shadow: 0 0 22px rgba(139, 92, 246, 0.35);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-primary {
-      background: var(--accent-bright);
-      color: #042012;
-      box-shadow: 0 6px 20px rgba(22, 219, 131, 0.24);
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
+    .crystal-banner-btn:hover {
       border-color: var(--hover-outline);
-      color: #ffffff;
-      transform: translateY(-1px);
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.55);
     }
 
-    .btn-secondary {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .crystal-banner-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
-    .btn-secondary:hover {
+    .crystal-banner-btn.crystal-burst {
+      animation: crystalPopSpin 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes crystalPopSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      35% {
+        transform: scale(1.28) rotate(18deg);
+        box-shadow: 0 0 36px rgba(22, 219, 131, 0.7), 0 0 52px rgba(168, 85, 247, 0.75);
+      }
+      70% { transform: scale(0.94) rotate(-10deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .banner-ip-box {
+      background: rgba(10, 8, 22, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s ease;
+    }
+
+    .banner-ip-box:hover {
       border-color: var(--hover-outline);
+    }
+
+    .banner-ip-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .banner-ip-val {
+      font-family: 'Chakra Petch', monospace;
+      font-size: 0.86rem;
+      font-weight: 700;
       color: var(--heading);
+    }
+
+    .banner-dc-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--discord);
+      color: #ffffff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.16s ease;
+    }
+
+    .banner-dc-cta:hover {
+      background: var(--discord-hover);
+      border-color: var(--hover-outline);
       transform: translateY(-1px);
     }
 
-    /* Mini Sunucu Özeti İstatistik Şeridi */
+    /* İstatistik Şeridi */
     .stats-strip-wrap {
       max-width: 1220px;
-      margin: 0 auto;
-      padding: 0 5% 68px;
+      margin: 28px auto 0;
+      padding: 0 5% 64px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -748,7 +705,7 @@
     .stat-pill-card:hover {
       border-color: var(--hover-outline);
       background: var(--card-hover);
-      box-shadow: 0 0 24px rgba(22, 219, 131, 0.18);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.22);
       transform: translateY(-2px);
     }
 
@@ -756,18 +713,20 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      color: var(--accent-bright);
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: #c4b5fd;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
       flex-shrink: 0;
     }
 
     .stat-label {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -776,14 +735,13 @@
 
     .stat-value {
       font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
       color: var(--heading);
     }
 
-    /* Bölümler */
     section {
-      padding: 68px 5%;
+      padding: 66px 5%;
       max-width: 1220px;
       margin: 0 auto;
     }
@@ -804,11 +762,11 @@
     }
 
     .section-kicker {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       letter-spacing: 1.6px;
       text-transform: uppercase;
-      color: var(--accent-bright);
+      color: #a78bfa;
       margin-bottom: 8px;
     }
 
@@ -831,20 +789,16 @@
       width: 42px;
       height: 42px;
       border-radius: 11px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      color: var(--accent-bright);
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(167, 139, 250, 0.32);
+      color: #c4b5fd;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.15rem;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
       flex-shrink: 0;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .section-icon-box:hover {
-      border-color: var(--hover-outline);
-      box-shadow: 0 0 18px rgba(22, 219, 131, 0.24);
     }
 
     .active-pill {
@@ -853,7 +807,7 @@
       color: var(--accent-bright);
       padding: 5px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 700;
     }
 
@@ -870,69 +824,54 @@
     .subtitle {
       color: var(--muted);
       margin-bottom: 28px;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
     }
 
-    /* Kartlar */
     .grid-3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
-    .card {
+    .card, .step-card, .staff-card, .arena-card, .rule-card, .membership-card, .media-card, .role-perk-card, .support-card {
       background: var(--card);
       border: 1px solid var(--border);
-      padding: 24px;
       border-radius: 16px;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover {
+    .card:hover, .step-card:hover, .rule-card:hover, .support-card:hover {
       border-color: var(--hover-outline);
       background: var(--card-hover);
-      box-shadow: 0 0 28px rgba(22, 219, 131, 0.16);
+      box-shadow: 0 0 28px rgba(139, 92, 246, 0.2);
       transform: translateY(-2px);
     }
 
+    .card { padding: 24px; }
     .card-icon {
-      color: var(--accent-bright);
-      font-size: 1.25rem;
-      margin-bottom: 12px;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.28);
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 14px;
       display: inline-block;
     }
 
-    .card h3 {
+    .card h3, .step-card h3 {
       font-family: 'Chakra Petch', 'Inter', sans-serif;
       font-size: 1.15rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
       margin-bottom: 8px;
       color: var(--heading);
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
-    }
+    .card p, .step-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
 
-    /* Nasıl Katılırım (3 Adımlı Hızlı Başlangıç) */
-    .step-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .step-card:hover {
-      border-color: var(--hover-outline);
-      background: var(--card-hover);
-      box-shadow: 0 0 28px rgba(22, 219, 131, 0.16);
-      transform: translateY(-2px);
-    }
-
+    .step-card { padding: 24px; }
     .step-number {
       display: inline-flex;
       align-items: center;
@@ -940,27 +879,13 @@
       width: 34px;
       height: 34px;
       border-radius: 10px;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--accent-bright);
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      color: #c4b5fd;
       font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
       font-size: 1rem;
       margin-bottom: 14px;
-    }
-
-    .step-card h3 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.16rem;
-      font-weight: 700;
-      color: var(--heading);
-      margin-bottom: 8px;
-    }
-
-    .step-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
     }
 
     .step-ip-chip {
@@ -973,47 +898,16 @@
       background: var(--sub-surface);
       border: 1px solid var(--border);
       font-family: 'Chakra Petch', monospace;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      color: var(--accent-bright);
+      color: #c4b5fd;
       cursor: pointer;
-      transition: border-color 0.18s ease;
     }
 
-    .step-ip-chip:hover {
-      border-color: var(--hover-outline);
-    }
+    .step-ip-chip:hover { border-color: var(--hover-outline); }
 
-    /* Yetkili Kadrosu Vitrini */
-    .staff-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .staff-card:hover {
-      border-color: var(--hover-outline);
-      background: var(--card-hover);
-      transform: translateY(-2px);
-    }
-
-    .staff-card.founder:hover {
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(239, 68, 68, 0.24);
-    }
-
-    .staff-card.manager:hover {
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(245, 158, 11, 0.24);
-    }
-
-    .staff-card.admin:hover {
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 24px rgba(22, 219, 131, 0.24);
-    }
-
+    .staff-card { padding: 22px; display: flex; align-items: center; gap: 18px; }
+    .staff-card:hover { border-color: var(--hover-outline); background: var(--card-hover); transform: translateY(-2px); }
     .staff-avatar {
       width: 66px;
       height: 66px;
@@ -1022,17 +916,8 @@
       border: 1px solid var(--border);
       overflow: hidden;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-
-    .staff-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .staff-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .staff-role-badge {
       display: inline-block;
@@ -1046,87 +931,16 @@
       margin-bottom: 6px;
     }
 
-    .staff-role-badge.founder {
-      background: rgba(239, 68, 68, 0.16);
-      color: #f87171;
-      border: 1px solid rgba(239, 68, 68, 0.38);
-    }
+    .staff-role-badge.founder { background: rgba(239, 68, 68, 0.16); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.38); }
+    .staff-role-badge.manager { background: rgba(245, 158, 11, 0.16); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.38); }
+    .staff-role-badge.admin { background: rgba(22, 219, 131, 0.16); color: var(--accent-bright); border: 1px solid rgba(22, 219, 131, 0.38); }
+    .staff-name { font-family: 'Chakra Petch', sans-serif; font-size: 1.22rem; font-weight: 700; color: var(--heading); line-height: 1.2; }
+    .staff-desc { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
 
-    .staff-role-badge.manager {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.38);
-    }
-
-    .staff-role-badge.admin {
-      background: rgba(22, 219, 131, 0.16);
-      color: var(--accent-bright);
-      border: 1px solid rgba(22, 219, 131, 0.38);
-    }
-
-    .staff-name {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.22rem;
-      font-weight: 700;
-      color: var(--heading);
-      line-height: 1.2;
-    }
-
-    .staff-desc {
-      color: var(--muted);
-      font-size: 0.85rem;
-      margin-top: 4px;
-    }
-
-    /* Süslenmiş PvP Arena Kartları */
-    .arena-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      position: relative;
-      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-    }
-
-    .arena-card:hover {
-      border-color: var(--hover-outline);
-      background: var(--card-hover);
-      transform: translateY(-3px);
-    }
-
-    .arena-card.emerald-arena:hover {
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(16, 185, 129, 0.24);
-    }
-
-    .arena-card.sky-arena:hover {
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(56, 189, 248, 0.24);
-    }
-
-    .arena-card.colosseum-arena:hover {
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 30px rgba(245, 158, 11, 0.24);
-    }
-
-    .arena-thumb {
-      height: 210px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-bottom: 1px solid var(--border);
-      overflow: hidden;
-    }
-
-    .arena-thumb svg {
-      width: 100%;
-      height: 100%;
-      display: block;
-      transition: transform 0.35s ease;
-    }
-
-    .arena-card:hover .arena-thumb svg {
-      transform: scale(1.04);
-    }
-
+    .arena-card { overflow: hidden; }
+    .arena-card:hover { border-color: var(--hover-outline); background: var(--card-hover); transform: translateY(-3px); }
+    .arena-thumb { height: 205px; position: relative; border-bottom: 1px solid var(--border); overflow: hidden; }
+    .arena-thumb svg { width: 100%; height: 100%; display: block; }
     .arena-mode-chip {
       position: absolute;
       top: 12px;
@@ -1134,74 +948,23 @@
       font-family: 'Chakra Petch', sans-serif;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
       padding: 4px 10px;
       border-radius: 999px;
-      backdrop-filter: blur(6px);
-      background: rgba(5, 8, 15, 0.72);
+      background: rgba(5, 8, 15, 0.75);
     }
-
-    .arena-mode-chip.emerald {
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.45);
-    }
-
-    .arena-mode-chip.sky {
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.45);
-    }
-
-    .arena-mode-chip.gold {
-      color: #fbbf24;
-      border: 1px solid rgba(251, 191, 36, 0.45);
-    }
-
-    .arena-body {
-      padding: 20px 22px 22px;
-    }
-
-    .arena-title-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 8px;
-    }
-
-    .arena-body h3 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-    }
-
+    .arena-mode-chip.emerald { color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
+    .arena-mode-chip.sky { color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); }
+    .arena-mode-chip.gold { color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45); }
+    .arena-body { padding: 20px 22px 22px; }
+    .arena-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .arena-body h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.2rem; font-weight: 700; }
     .arena-body h3.emerald-txt { color: #34d399; }
     .arena-body h3.sky-txt { color: #38bdf8; }
     .arena-body h3.gold-txt { color: #fbbf24; }
+    .arena-tag-mini { font-size: 0.74rem; font-weight: 600; color: var(--text); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); padding: 2px 9px; border-radius: 6px; }
+    .arena-body p { color: var(--muted); font-size: 0.9rem; }
 
-    .arena-tag-mini {
-      font-size: 0.74rem;
-      font-weight: 600;
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      padding: 2px 9px;
-      border-radius: 6px;
-    }
-
-    .arena-body p {
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    /* Mini & Sade Oyun İçi Komutlar Listesi */
-    .cmd-mini-list {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 11px;
-    }
-
+    .cmd-mini-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
     .cmd-mini-item {
       background: var(--card);
       border: 1px solid var(--border);
@@ -1211,265 +974,41 @@
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
-
-    .cmd-mini-item:hover {
-      border-color: var(--hover-outline);
-      background: var(--card-hover);
-      transform: translateY(-1px);
-    }
-
+    .cmd-mini-item:hover { border-color: var(--hover-outline); background: var(--card-hover); }
     .cmd-mini-tag {
       font-family: 'Chakra Petch', monospace;
       font-size: 0.85rem;
       font-weight: 700;
-      color: var(--accent-bright);
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.15);
+      border: 1px solid rgba(167, 139, 250, 0.32);
       padding: 2px 8px;
       border-radius: 7px;
       white-space: nowrap;
-      flex-shrink: 0;
     }
+    .cmd-mini-desc { color: var(--text); font-size: 0.85rem; }
 
-    .cmd-mini-desc {
-      color: var(--text);
-      font-size: 0.85rem;
-      line-height: 1.38;
-    }
+    .rules-grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 18px; align-items: start; }
+    .rule-card { padding: 22px; }
+    .rule-card h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.12rem; font-weight: 700; color: var(--heading); margin-bottom: 12px; }
+    .rule-list { list-style: none; display: grid; gap: 8px; color: var(--text); font-size: 0.88rem; }
+    .rule-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .rule-dot, .rule-num { color: #a78bfa; font-weight: 700; flex-shrink: 0; }
+    .law-link { color: #60a5fa; text-decoration: underline; }
 
-    /* Kurallar */
-    .rules-grid {
-      display: grid;
-      grid-template-columns: 0.88fr 1.12fr;
-      gap: 18px;
-      align-items: start;
-    }
+    .store-top-link { color: #c4b5fd; font-size: 0.9rem; font-weight: 600; }
+    .store-top-link:hover { color: var(--heading); }
 
-    .rule-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 24px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .rule-card.mini-rule-card {
-      padding: 18px 20px;
-    }
-
-    .rule-card:hover {
-      border-color: var(--hover-outline);
-      background: var(--card-hover);
-      box-shadow: 0 0 28px rgba(22, 219, 131, 0.16);
-      transform: translateY(-2px);
-    }
-
-    .rule-card h3 {
-      font-family: 'Chakra Petch', 'Inter', sans-serif;
-      font-size: 1.14rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--heading);
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-    }
-
-    .rule-list {
-      list-style: none;
-      display: grid;
-      gap: 9px;
-      color: var(--text);
-      font-size: 0.9rem;
-    }
-
-    .mini-rule-card .rule-list {
-      gap: 7px;
-      font-size: 0.84rem;
-    }
-
-    .rule-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      line-height: 1.45;
-    }
-
-    .rule-dot {
-      color: var(--accent-bright);
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .rule-num {
-      color: #60a5fa;
-      font-family: 'Chakra Petch', monospace;
-      font-weight: 700;
-      flex-shrink: 0;
-      min-width: 24px;
-    }
-
-    .law-link {
-      color: #60a5fa;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-      font-weight: 600;
-      transition: color 0.16s ease;
-    }
-
-    .law-link:hover {
-      color: var(--heading);
-    }
-
-    /* Mağaza / Üyelikler */
-    .store-top-link {
-      color: var(--accent-bright);
-      font-size: 0.9rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .store-top-link:hover {
-      border-color: var(--hover-outline);
-      color: var(--heading);
-    }
-
-    .membership-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      position: relative;
-      overflow: hidden;
-      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-    }
-
-    .membership-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      opacity: 0.85;
-    }
-
-    .membership-card.vip-card::before {
-      background: linear-gradient(90deg, transparent, var(--vip), transparent);
-    }
-
-    .membership-card.mvip-card::before {
-      background: linear-gradient(90deg, transparent, var(--mvip), transparent);
-    }
-
-    .membership-card.pvip-card::before {
-      background: linear-gradient(90deg, transparent, var(--pvip), transparent);
-    }
-
-    .membership-card:hover {
-      transform: scale(1.03);
-      border-color: var(--hover-outline);
-      background: var(--card-hover);
-      z-index: 3;
-    }
-
-    .membership-card.vip-card:hover {
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35), 0 0 28px rgba(234, 179, 8, 0.24);
-    }
-
-    .membership-card.mvip-card:hover {
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35), 0 0 28px rgba(22, 219, 131, 0.26);
-    }
-
-    .membership-card.pvip-card:hover {
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35), 0 0 28px rgba(168, 85, 247, 0.28);
-    }
-
-    .tier-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .tier-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 13px;
-      border-radius: 8px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.84rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-    }
-
-    .tier-badge.vip {
-      background: rgba(234, 179, 8, 0.15);
-      color: var(--vip);
-      border: 1px solid rgba(234, 179, 8, 0.4);
-    }
-
-    .tier-badge.mvip {
-      background: rgba(22, 219, 131, 0.15);
-      color: var(--mvip);
-      border: 1px solid rgba(22, 219, 131, 0.4);
-    }
-
-    .tier-badge.pvip {
-      background: rgba(168, 85, 247, 0.15);
-      color: var(--pvip);
-      border: 1px solid rgba(168, 85, 247, 0.4);
-    }
-
-    .tier-emblem {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
-    }
-
-    .tier-emblem.vip {
-      background: rgba(234, 179, 8, 0.12);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      color: var(--vip);
-    }
-
-    .tier-emblem.mvip {
-      background: rgba(22, 219, 131, 0.12);
-      border: 1px solid rgba(22, 219, 131, 0.35);
-      color: var(--mvip);
-    }
-
-    .tier-emblem.pvip {
-      background: rgba(168, 85, 247, 0.12);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      color: var(--pvip);
-    }
-
-    .membership-desc {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
+    .membership-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .membership-card:hover { transform: scale(1.02); border-color: var(--hover-outline); background: var(--card-hover); }
+    .tier-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .tier-badge { display: inline-flex; padding: 5px 13px; border-radius: 8px; font-family: 'Chakra Petch', sans-serif; font-size: 0.84rem; font-weight: 700; }
+    .tier-badge.vip { background: rgba(234, 179, 8, 0.15); color: var(--vip); border: 1px solid rgba(234, 179, 8, 0.4); }
+    .tier-badge.mvip { background: rgba(22, 219, 131, 0.15); color: var(--mvip); border: 1px solid rgba(22, 219, 131, 0.4); }
+    .tier-badge.pvip { background: rgba(168, 85, 247, 0.15); color: var(--pvip); border: 1px solid rgba(168, 85, 247, 0.4); }
+    .membership-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
 
     .perks-box {
       background: var(--sub-surface);
@@ -1479,328 +1018,46 @@
       max-height: 0;
       opacity: 0;
       overflow: hidden;
-      margin-top: 0;
-      transition: max-height 0.28s ease, opacity 0.22s ease, margin-top 0.22s ease, border-color 0.2s ease;
+      transition: max-height 0.28s ease, opacity 0.22s ease;
     }
+    .membership-card:hover .perks-box { max-height: 320px; opacity: 1; }
+    .perks-title { font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
+    .perks-list { list-style: none; display: grid; gap: 5px; font-size: 0.83rem; }
 
-    .membership-card:hover .perks-box {
-      max-height: 360px;
-      opacity: 1;
-      margin-top: 12px;
-      border-color: var(--hover-outline);
-    }
-
-    .perks-title {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--heading);
-      margin-bottom: 8px;
-    }
-
-    .perks-list {
-      list-style: none;
-      display: grid;
-      gap: 5px;
-      font-size: 0.83rem;
-      color: var(--text);
-    }
-
-    .perks-list li {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .perks-list li .perk-bullet {
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .perks-list li.perk-discord {
-      margin-top: 4px;
-      padding-top: 6px;
-      border-top: 1px dashed rgba(156, 163, 175, 0.25);
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .perks-list li.perk-discord .arrow-vip { color: #eab308; font-weight: 700; }
-    .perks-list li.perk-discord .arrow-mvip { color: #38bdf8; font-weight: 700; }
-    .perks-list li.perk-discord .arrow-pvip { color: #9ca3af; font-weight: 700; }
-    .perks-list li.perk-discord .cmd-pink { color: #e879f9; font-weight: 600; }
-
-    .price-text {
-      font-family: 'Chakra Petch', 'Inter', sans-serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--heading);
-      margin-bottom: 16px;
-    }
-
+    .price-text { font-family: 'Chakra Petch', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--heading); margin-bottom: 14px; }
     .buy-btn {
       width: 100%;
-      background: var(--accent-bright);
-      color: #042012;
+      background: var(--play-purple);
+      color: #ffffff;
       font-weight: 700;
       font-size: 0.92rem;
       padding: 12px 18px;
       border-radius: 10px;
-      border: 1px solid transparent;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease, color 0.15s ease;
+      transition: background 0.18s ease;
     }
+    .buy-btn:hover { background: var(--play-purple-hover); }
 
-    .membership-card:hover .buy-btn {
-      border-color: var(--hover-outline);
-    }
+    .compact-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .media-card, .role-perk-card { padding: 18px; }
+    .media-card h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.02rem; font-weight: 700; color: var(--heading); margin-bottom: 10px; }
+    .media-highlight { color: #e879f9; font-weight: 700; }
+    .role-badge-pill { display: inline-flex; padding: 4px 10px; border-radius: 7px; font-family: 'Chakra Petch', sans-serif; font-size: 0.76rem; font-weight: 700; margin-bottom: 10px; }
+    .role-badge-pill.media { background: rgba(232, 121, 249, 0.16); color: #e879f9; border: 1px solid rgba(232, 121, 249, 0.4); }
+    .role-badge-pill.booster { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(96, 165, 250, 0.45); }
+    .role-summary-banner { background: var(--sub-surface); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-size: 0.82rem; margin-bottom: 10px; }
 
-    .buy-btn:hover {
-      background: var(--accent-hover);
-      border-color: var(--hover-outline);
-      color: #ffffff;
-      transform: translateY(-1px);
-    }
+    .support-card { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+    .support-badge { display: inline-block; padding: 4px 11px; border-radius: 7px; font-size: 0.76rem; font-weight: 700; background: rgba(139, 92, 246, 0.18); color: #c4b5fd; margin-bottom: 14px; }
+    .support-card h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.15rem; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
+    .support-card p { color: var(--muted); font-size: 0.92rem; }
+    .support-action { color: #c4b5fd; font-size: 0.85rem; font-weight: 700; }
 
-    /* Küçültülmüş Media Şartları & Rol Ayrıcalıkları */
-    .compact-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .media-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .media-card:hover {
-      border-color: var(--hover-outline);
-      background: var(--card-hover);
-      box-shadow: 0 0 24px rgba(232, 121, 249, 0.16);
-      transform: translateY(-2px);
-    }
-
-    .media-card h3 {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--heading);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .media-card .rule-list {
-      gap: 6px;
-      font-size: 0.83rem;
-    }
-
-    .media-highlight {
-      color: #e879f9;
-      font-weight: 700;
-    }
-
-    .media-subnote {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .role-perk-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .role-perk-card .rule-list {
-      gap: 6px;
-      font-size: 0.83rem;
-    }
-
-    .role-perk-card:hover {
-      border-color: var(--hover-outline);
-      background: var(--card-hover);
-      transform: translateY(-2px);
-    }
-
-    .role-perk-card.media-role:hover {
-      box-shadow: 0 0 24px rgba(232, 121, 249, 0.2);
-    }
-
-    .role-perk-card.booster-role {
-      background: linear-gradient(160deg, rgba(29, 78, 216, 0.18), var(--card) 58%);
-      border-color: rgba(59, 130, 246, 0.42);
-    }
-
-    .role-perk-card.booster-role:hover {
-      background: linear-gradient(160deg, rgba(30, 64, 175, 0.28), var(--card-hover) 62%);
-      box-shadow: 0 0 30px rgba(29, 78, 216, 0.34);
-    }
-
-    .role-badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 7px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      width: fit-content;
-      margin-bottom: 9px;
-    }
-
-    .role-badge-pill.media {
-      background: rgba(232, 121, 249, 0.16);
-      color: #e879f9;
-      border: 1px solid rgba(232, 121, 249, 0.4);
-    }
-
-    .role-badge-pill.booster {
-      background: rgba(30, 58, 138, 0.55);
-      color: #93c5fd;
-      border: 1px solid rgba(96, 165, 250, 0.5);
-    }
-
-    .role-summary-banner {
-      background: var(--sub-surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
-      color: var(--text);
-      margin-bottom: 10px;
-    }
-
-    .booster-role .role-summary-banner {
-      background: rgba(15, 23, 42, 0.72);
-      border-color: rgba(59, 130, 246, 0.35);
-    }
-
-    .booster-bullet {
-      color: #60a5fa;
-      font-weight: 700;
-    }
-
-    .tier-chips-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .mini-rank-chip {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    .mini-rank-chip.vip {
-      background: rgba(234, 179, 8, 0.16);
-      color: var(--vip);
-      border: 1px solid rgba(234, 179, 8, 0.35);
-    }
-
-    .mini-rank-chip.mvip {
-      background: rgba(22, 219, 131, 0.16);
-      color: var(--mvip);
-      border: 1px solid rgba(22, 219, 131, 0.35);
-    }
-
-    .mini-rank-chip.pvip {
-      background: rgba(168, 85, 247, 0.16);
-      color: var(--pvip);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-    }
-
-    /* Destek Merkezi Kartları */
-    .support-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 20px;
-      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .support-card:hover {
-      border-color: var(--hover-outline);
-      box-shadow: 0 0 26px rgba(22, 219, 131, 0.16);
-      transform: translateY(-2px);
-    }
-
-    .support-badge {
-      display: inline-block;
-      padding: 4px 11px;
-      border-radius: 7px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: rgba(22, 219, 131, 0.14);
-      color: var(--accent-bright);
-      margin-bottom: 16px;
-    }
-
-    .support-card h3 {
-      font-family: 'Chakra Petch', 'Inter', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--heading);
-      margin-bottom: 8px;
-    }
-
-    .support-card p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      line-height: 1.6;
-    }
-
-    .support-action {
-      color: var(--accent-bright);
-      font-size: 0.84rem;
-      font-weight: 700;
-      padding: 5px 9px;
-      margin-left: -9px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      width: fit-content;
-      transition: border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .support-action:hover {
-      border-color: var(--hover-outline);
-      color: var(--heading);
-    }
-
-    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 26px 5%;
+      padding: 24px 5%;
       max-width: 1220px;
       margin: 0 auto;
       display: flex;
@@ -1812,72 +1069,21 @@
       font-size: 0.88rem;
     }
 
-    .footer-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .footer-right { display: flex; align-items: center; gap: 14px; }
+    .footer-ip { font-family: 'Chakra Petch', monospace; color: #c4b5fd; cursor: pointer; }
 
-    .footer-discord-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: #5865F2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
-    }
-
-    .footer-discord-icon:hover {
-      border-color: var(--hover-outline);
-      color: #7289da;
-      box-shadow: 0 0 16px rgba(88, 101, 242, 0.35);
-      transform: translateY(-1px);
-    }
-
-    .footer-discord-icon svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-      display: block;
-    }
-
-    .footer-ip {
-      font-family: 'Chakra Petch', monospace;
-      color: var(--accent-bright);
-      cursor: pointer;
-      padding: 4px 10px;
-      border-radius: 7px;
-      border: 1px solid transparent;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: border-color 0.18s ease, color 0.18s ease;
-    }
-
-    .footer-ip:hover {
-      border-color: var(--hover-outline);
-      color: var(--heading);
-    }
-
-    /* Kopyalama & Kristal Bildirimi (Toast) */
     .copy-toast {
       position: fixed;
       right: 22px;
-      bottom: 80px;
+      bottom: 22px;
       z-index: 70;
       background: var(--card);
-      border: 1px solid rgba(22, 219, 131, 0.55);
+      border: 1px solid rgba(167, 139, 250, 0.6);
       color: var(--heading);
       padding: 11px 16px;
       border-radius: 12px;
       font-size: 0.86rem;
       font-weight: 600;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
       opacity: 0;
       transform: translateY(12px);
       pointer-events: none;
@@ -1885,55 +1091,10 @@
       max-width: 340px;
     }
 
-    .copy-toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .copy-toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Sağ Alt Yukarı Çık Butonu */
-    .scroll-top-btn {
-      position: fixed;
-      right: 22px;
-      bottom: 22px;
-      z-index: 60;
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      background: var(--accent-bright);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #042012;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px);
-      box-shadow: 0 8px 24px rgba(22, 219, 131, 0.34);
-      transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-
-    .scroll-top-btn.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
-
-    .scroll-top-btn:hover {
-      background: var(--accent-hover);
-      border-color: var(--hover-outline);
-      color: #ffffff;
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 1160px) {
-      .menu-toggle {
-        display: inline-flex;
-      }
-
+    @media (max-width: 1120px) {
+      .menu-toggle { display: inline-flex; }
       nav {
         display: none;
         width: 100%;
@@ -1944,77 +1105,29 @@
         border: 1px solid var(--border);
         border-radius: 14px;
         padding: 12px;
-        gap: 6px;
       }
-
-      nav.open {
-        display: flex;
-      }
-
-      nav a {
-        width: 100%;
-        padding: 10px 12px;
-      }
-
-      .hero-center-stage {
-        grid-template-columns: 1fr;
-        gap: 22px;
-      }
-
-      .stage-side-left,
-      .stage-side-right {
-        justify-content: center;
-      }
-
-      .stats-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .grid-3,
-      .compact-grid-2,
-      .rules-grid,
-      .cmd-mini-list {
-        grid-template-columns: 1fr;
-      }
-
-      .membership-card:hover {
-        transform: scale(1.015);
-      }
-    }
-
-    @media (max-width: 560px) {
-      .top-action-btn.ip-btn {
-        display: none;
-      }
-
-      .stats-strip {
-        grid-template-columns: 1fr;
-      }
-
-      .hero-main-logo {
-        width: 175px;
-        height: 175px;
-      }
+      nav.open { display: flex; }
+      .hero-center-stage { grid-template-columns: 1fr; gap: 20px; }
+      .stage-side-left, .stage-side-right { justify-content: center; }
+      .stats-strip, .grid-3, .compact-grid-2, .rules-grid, .cmd-mini-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body data-theme="black">
+<body>
 
-  <!-- Hareketli Arka Plan: Kayan İnce Izgara + Parıltılar + Süzülen Parçacıklar -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="pattern-grid"></div>
     <canvas id="bg-particles-canvas"></canvas>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+    <div class="aurora-blob blob-a"></div>
+    <div class="aurora-blob blob-b"></div>
+    <div class="aurora-blob blob-c"></div>
   </div>
 
-  <!-- KolicHub Tarzı Üst Menü -->
+  <!-- Üst Menü: Sol Üstte Sadece Logo, Üstte Çevrimiçi Sayısı -->
   <header>
     <div class="header-left">
-      <a href="#top" class="brand-mini-link" title="En Üste Dön">
-        <img src="logo.jpg" alt="Opkainsh Network Logo" />
-        <span class="brand-mini-name">OPKAINSH</span>
+      <a href="#top" class="logo-only-link" title="En Üste Dön">
+        <img src="logo.jpg" alt="Opkainsh Network" />
       </a>
 
       <nav id="main-nav">
@@ -2032,103 +1145,63 @@
     </div>
 
     <div class="header-right">
-      <div class="theme-switcher" role="group" aria-label="Tema Rengi Seçici">
-        <button type="button" class="theme-btn active" data-theme-target="black" onclick="temaDegistir('black')">
-          <span class="theme-dot black"></span> Siyah
-        </button>
-        <button type="button" class="theme-btn" data-theme-target="gray" onclick="temaDegistir('gray')">
-          <span class="theme-dot gray"></span> Gri
-        </button>
-        <button type="button" class="theme-btn" data-theme-target="white" onclick="temaDegistir('white')">
-          <span class="theme-dot white"></span> Beyaz
-        </button>
+      <div class="top-online-pill" title="Sunucudaki Çevrimiçi Oyuncu">
+        <span class="top-online-dot"></span>
+        <span>ÇEVRİMİÇİ: <strong id="top-online-count">0</strong></span>
       </div>
 
-      <a
-        href="https://discord.gg/DJ2zbvnbMv"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="top-action-btn discord-btn"
-      >
-        <svg class="dc-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="top-btn dc">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
         </svg>
         Discord
       </a>
 
-      <button type="button" class="top-action-btn ip-btn" onclick="kopyalaIP()" title="IP Adresini Kopyala">
+      <button type="button" class="top-btn ip" onclick="kopyalaIP()">
         <span id="top-ip-btn-text">OPKAINSHSMP.DPDNS.ORG</span>
       </button>
 
-      <button
-        type="button"
-        class="menu-toggle"
-        id="menu-toggle-btn"
-        aria-label="Menüyü Aç/Kapat"
-        aria-expanded="false"
-      >
-        ☰
-      </button>
+      <button type="button" class="menu-toggle" id="menu-toggle-btn" aria-label="Menü">MENU</button>
     </div>
   </header>
 
-  <!-- KolicHub Tarzı Merkez Hero -->
+  <!-- Hero -->
   <div class="hero-showcase" id="top">
     <div class="hero-glow-backdrop" aria-hidden="true"></div>
 
-    <div class="hero-top-pills">
-      <div class="tag">✦ SMP • 1. SEZON</div>
-      <div class="version-badge">1.19.4 - 1.21x</div>
-    </div>
-
     <div class="hero-center-stage">
-      <!-- Sol: ŞİMDİ OYNA (Tıklayınca IP Kopyalar) -->
       <div class="stage-side-left">
-        <button type="button" class="stage-action-card play-card" onclick="kopyalaIP()" title="Tıkla ve Sunucu IP'sini Kopyala">
-          <span class="stage-card-icon play">⚡</span>
+        <button type="button" class="stage-action-card play-card" onclick="kopyalaIP()">
+          <span class="stage-card-icon play" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />
+            </svg>
+          </span>
           <div>
             <div class="stage-card-top">
               <span class="stage-card-title">ŞİMDİ OYNA</span>
-              <span class="stage-count-pill green" id="live-player-badge">0</span>
+              <span class="stage-count-pill purple" id="hero-player-badge">0</span>
             </div>
             <div class="stage-card-sub" id="server-ip">opkainshsmp.dpdns.org</div>
           </div>
         </button>
       </div>
 
-      <!-- Orta: Sunucu Logosu + Etkileşimli Kristal -->
-      <div class="hero-emblem-wrap">
-        <img class="hero-main-logo" src="logo.jpg" alt="Opkainsh Network Logo" />
-        <button
-          type="button"
-          class="crystal-interactive-btn"
-          id="crystal-btn"
-          onclick="kristalTikla()"
-          title="Kristale Tıkla!"
-          aria-label="Opkainsh Kristal"
-        >
-          <img src="crystal.png" alt="Opkainsh Kristal" />
-        </button>
+      <div>
+        <img class="hero-main-logo" src="logo.jpg" alt="Opkainsh Network" />
       </div>
 
-      <!-- Sağ: DISCORD (Topluluğa Katıl + Üye/Aktif Sayacı) -->
       <div class="stage-side-right">
-        <a
-          href="https://discord.gg/DJ2zbvnbMv"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="stage-action-card dc-card"
-          title="Discord Topluluğuna Katıl"
-        >
-          <span class="stage-card-icon dc">
-            <svg class="dc-icon" style="width: 22px; height: 22px;" viewBox="0 0 24 24" aria-hidden="true">
+        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="stage-action-card dc-card">
+          <span class="stage-card-icon dc" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
             </svg>
           </span>
           <div>
             <div class="stage-card-top">
-              <span class="stage-card-title">DISCORD</span>
-              <span class="stage-count-pill blurple" id="hero-discord-count">— üye • — aktif</span>
+              <span class="stage-card-title">DİSCORD</span>
+              <span class="stage-count-pill blurple" id="hero-discord-count">-</span>
             </div>
             <div class="stage-card-sub">Topluluğa Katıl</div>
           </div>
@@ -2136,70 +1209,85 @@
       </div>
     </div>
 
-    <h1 class="hero-title-center">
-      OPKAINSH <span>NETWORK</span>
-    </h1>
+    <h1 class="hero-title-center">OPKAINSH <span>NETWORK</span></h1>
+    <p class="hero-desc-center">Hayatta kal, geliş, PvP arenalarında savaş. Kendi hikâyeni yaz.</p>
 
-    <p class="hero-desc-center">
-      Hayatta kal, geliş, PvP arenalarında savaş. SMP 1. Sezon'da kendi hikâyeni yaz.
-    </p>
+    <!-- Maceraya Başla Banner + Kristal -->
+    <div class="adventure-banner">
+      <div class="banner-watermark-text" aria-hidden="true">OPKAINSH</div>
 
-    <div class="hero-bottom-actions">
-      <button type="button" class="btn btn-primary" onclick="kopyalaIP()">
-        ❐ <span id="copy-msg">IP Kopyala</span>
-      </button>
-      <a href="#baslangic" class="btn btn-secondary">
-        🚀 Nasıl Katılırım?
-      </a>
-      <a href="#magaza" class="btn btn-secondary">
-        🛍 Mağazayı İncele
-      </a>
+      <div class="banner-left-content">
+        <span class="banner-pill">MACERAYA BAŞLA</span>
+        <div class="banner-heading">Bugün aramıza katılın ve <span>efsanenizi</span> yazmaya başlayın</div>
+        <div class="banner-sub">Sunucumuz 7/24 açık. Hemen bağlanın ve ilk adımınızı atın.</div>
+        <div class="banner-social-row">
+          <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="social-sq-btn" title="Discord">DC</a>
+          <a href="#magaza" class="social-sq-btn" title="Mağaza">MG</a>
+          <a href="#pvp" class="social-sq-btn" title="PvP">PV</a>
+          <a href="#destek" class="social-sq-btn" title="Destek">SP</a>
+        </div>
+      </div>
+
+      <div class="banner-right-actions">
+        <button type="button" class="crystal-banner-btn" id="crystal-btn" onclick="kristalTikla()" title="Kristale Tıkla">
+          <img src="crystal.png" alt="Kristal" />
+        </button>
+
+        <div class="banner-ip-box" onclick="kopyalaIP()">
+          <div class="banner-ip-label">SUNUCU ADRESİ</div>
+          <div class="banner-ip-val">opkainshsmp.dpdns.org</div>
+        </div>
+
+        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="banner-dc-cta">
+          Discord'a Katıl
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- Mini Sunucu Özeti İstatistik Şeridi -->
+  <!-- İstatistik Şeridi -->
   <div class="stats-strip-wrap reveal-on-scroll">
     <div class="stats-strip">
       <div class="stat-pill-card">
-        <div class="stat-icon">✦</div>
+        <div class="stat-icon">OP</div>
         <div>
-          <div class="stat-label">Aktif Dönem</div>
-          <div class="stat-value">SMP 1. Sezon</div>
+          <div class="stat-label">SUNUCU MODU</div>
+          <div class="stat-value">SMP Hayatta Kalma</div>
         </div>
       </div>
       <div class="stat-pill-card">
-        <div class="stat-icon">⚙</div>
+        <div class="stat-icon">MC</div>
         <div>
-          <div class="stat-label">Oyun Sürümü</div>
+          <div class="stat-label">İSTEMCİ UYUMU</div>
           <div class="stat-value">1.19.4 - 1.21x</div>
         </div>
       </div>
       <div class="stat-pill-card">
-        <div class="stat-icon">⚔</div>
+        <div class="stat-icon">PV</div>
         <div>
-          <div class="stat-label">Savaş Alanları</div>
+          <div class="stat-label">SAVAŞ ALANLARI</div>
           <div class="stat-value">3 PvP Arenası</div>
         </div>
       </div>
       <div class="stat-pill-card">
-        <div class="stat-icon">👑</div>
+        <div class="stat-icon">CW</div>
         <div>
-          <div class="stat-label">Cowoncy Mağaza</div>
+          <div class="stat-label">COWONCY MAĞAZA</div>
           <div class="stat-value">3 Üyelik Rütbesi</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Nasıl Katılırım? (3 Adımlı Hızlı Başlangıç) -->
+  <!-- Nasıl Katılırım -->
   <section id="baslangic" class="section-divider reveal-on-scroll">
     <div class="section-kicker">HIZLI BAŞLANGIÇ</div>
     <div class="section-header-row">
       <div class="section-title-group">
-        <div class="section-icon-box">🚀</div>
+        <div class="section-icon-box">01</div>
         <h2>Nasıl Katılırım?</h2>
       </div>
-      <span class="active-pill">3 Basit Adım</span>
+      <span class="active-pill">3 Adım</span>
     </div>
     <p class="subtitle">Saniyeler içinde Opkainsh Network SMP dünyasına bağlan.</p>
 
@@ -2209,58 +1297,56 @@
         <h3>Sürümünü Seç</h3>
         <p>Minecraft Java Edition başlatıcından <strong>1.19.4 ile 1.21x</strong> arasındaki herhangi bir sürümü seçip oyuna gir.</p>
       </div>
-
       <div class="step-card">
         <div class="step-number">2</div>
         <h3>Sunucu IP'sini Ekle</h3>
         <p><strong>Çok Oyunculu &gt; Sunucu Ekle</strong> menüsünü aç ve aşağıdaki sunucu adresini yapıştır.</p>
-        <div class="step-ip-chip" onclick="kopyalaIP()" title="IP Adresini Kopyala">
+        <div class="step-ip-chip" onclick="kopyalaIP()">
           <span>opkainshsmp.dpdns.org</span>
-          <span>❐</span>
+          <span>[KOPYALA]</span>
         </div>
       </div>
-
       <div class="step-card">
         <div class="step-number">3</div>
         <h3>Maceraya Başla</h3>
-        <p>Sunucuya giriş yap, <code>/register</code> ile kaydını tamamla ve SMP 1. Sezon'da gelişmeye başla.</p>
+        <p>Sunucuya giriş yap, <code>/register</code> ile kaydını tamamla ve SMP dünyasında gelişmeye başla.</p>
       </div>
     </div>
   </section>
 
-  <!-- SMP Deneyim Bölümü -->
+  <!-- SMP Deneyim -->
   <section id="smp" class="section-divider reveal-on-scroll">
     <div class="section-kicker">TEK MOD • TAM DENEYİM • [1.19.4-1.21x]</div>
     <div class="section-header-row">
-      <h2>SMP 1. Sezon</h2>
+      <h2>SMP Deneyimi</h2>
       <span class="active-pill">Aktif</span>
     </div>
     <p class="subtitle">Klasik hayatta kalma deneyimini rekabetçi etkinliklerle birleştir.</p>
 
     <div class="grid-3">
       <div class="card">
-        <span class="card-icon">🎮</span>
+        <span class="card-icon">SMP</span>
         <h3>SMP Dünyası</h3>
-        <p>Kaynak topla, üssünü kur ve 1. Sezon'da geliş.</p>
+        <p>Kaynak topla, üssünü kur ve dünyada geliş.</p>
       </div>
       <div class="card">
-        <span class="card-icon">⚔</span>
+        <span class="card-icon">PVP</span>
         <h3>PvP &amp; Etkinlikler</h3>
         <p>Arenalarda rakiplerinle karşılaş ve ödülleri topla.</p>
       </div>
       <div class="card">
-        <span class="card-icon">👥</span>
+        <span class="card-icon">DC</span>
         <h3>Güçlü Topluluk</h3>
         <p>Discord'a katıl, ekip başvurularını ve desteği kullan.</p>
       </div>
     </div>
   </section>
 
-  <!-- Süslenmiş PvP Arenaları -->
+  <!-- PvP Arenaları -->
   <section id="pvp" class="section-divider reveal-on-scroll">
     <div class="section-header-row">
       <div class="section-title-group">
-        <div class="section-icon-box">⚔</div>
+        <div class="section-icon-box">PV</div>
         <div>
           <div class="section-kicker" style="margin-bottom: 3px;">REKABETÇİ SAHALAR</div>
           <h2>PvP Arenaları</h2>
@@ -2270,143 +1356,48 @@
     </div>
     <p class="subtitle">Opkainsh Network SMP arenalarında rakiplerinle karşılaş, kalkanını kaldır ve zirveye oyna.</p>
 
-    <div class="grid-3" style="margin-top: 24px;">
-      <!-- Orman -->
-      <div class="arena-card emerald-arena">
-        <div class="arena-thumb">
-          <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgOrmanPvp" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#061718" />
-                <stop offset="100%" stop-color="#0b2a24" />
-              </linearGradient>
-              <radialGradient id="glowOrmanPvp" cx="50%" cy="55%" r="55%">
-                <stop offset="0%" stop-color="#16db83" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="#16db83" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="480" height="280" fill="url(#bgOrmanPvp)" />
-            <rect width="480" height="280" fill="url(#glowOrmanPvp)" />
-            <path d="M0,224 L480,224 M0,248 L480,248 M80,206 L40,280 M180,206 L160,280 M240,206 L240,280 M300,206 L320,280 M400,206 L440,280" stroke="#10b981" stroke-opacity="0.16" stroke-width="1.2" />
-            <rect x="64" y="156" width="14" height="50" fill="#3b271a" />
-            <rect x="42" y="114" width="58" height="46" rx="6" fill="#059669" />
-            <rect x="52" y="96" width="38" height="24" rx="5" fill="#16db83" />
-
-            <rect x="402" y="152" width="14" height="54" fill="#3b271a" />
-            <rect x="380" y="110" width="58" height="46" rx="6" fill="#0d9488" />
-            <rect x="390" y="92" width="38" height="24" rx="5" fill="#34d399" />
-
-            <rect x="146" y="138" width="24" height="24" rx="4" fill="#0d9488" stroke="#6ee7b7" stroke-width="1.5" />
-            <rect x="142" y="165" width="32" height="40" rx="5" fill="#115e59" />
-            <rect x="176" y="168" width="14" height="28" rx="4" fill="#34d399" opacity="0.85" />
-
-            <rect x="310" y="138" width="24" height="24" rx="4" fill="#7c3aed" stroke="#c4b5fd" stroke-width="1.5" />
-            <rect x="306" y="165" width="32" height="40" rx="5" fill="#5b21b6" />
-            <rect x="292" y="154" width="8" height="36" rx="2" transform="rotate(-20 296 172)" fill="#e5e7eb" />
-
-            <circle cx="240" cy="166" r="24" fill="#10b981" fill-opacity="0.16" stroke="#16db83" stroke-opacity="0.5" />
-            <text x="240" y="173" text-anchor="middle" fill="#34d399" font-size="20" font-weight="bold">⚔</text>
-            <rect x="0" y="206" width="480" height="8" fill="#10b981" />
-          </svg>
-          <span class="arena-mode-chip emerald">✦ ORMAN PVE / PVP</span>
+    <div class="grid-3">
+      <div class="arena-card">
+        <div class="arena-thumb" style="background: linear-gradient(180deg, #061718, #0b2a24);">
+          <svg viewBox="0 0 480 280"><rect width="480" height="280" fill="none"/><rect x="0" y="210" width="480" height="8" fill="#10b981"/><rect x="145" y="140" width="26" height="26" rx="4" fill="#0d9488"/><rect x="141" y="168" width="34" height="42" rx="5" fill="#115e59"/><rect x="309" y="140" width="26" height="26" rx="4" fill="#7c3aed"/><rect x="305" y="168" width="34" height="42" rx="5" fill="#5b21b6"/></svg>
+          <span class="arena-mode-chip emerald">ORMAN PVE / PVP</span>
         </div>
         <div class="arena-body">
-          <div class="arena-title-row">
-            <h3 class="emerald-txt">Orman</h3>
-            <span class="arena-tag-mini">Açık Alan</span>
-          </div>
+          <div class="arena-title-row"><h3 class="emerald-txt">Orman</h3><span class="arena-tag-mini">Açık Alan</span></div>
           <p>Kalabalığın önünde kalkanını kaldır, Ormanın lideri ol.</p>
         </div>
       </div>
 
-      <!-- Event Arenası -->
-      <div class="arena-card sky-arena">
-        <div class="arena-thumb">
-          <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgEventPvp" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#071226" />
-                <stop offset="100%" stop-color="#0d2344" />
-              </linearGradient>
-              <radialGradient id="glowEventPvp" cx="50%" cy="48%" r="55%">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="480" height="280" fill="url(#bgEventPvp)" />
-            <rect width="480" height="280" fill="url(#glowEventPvp)" />
-            <rect x="232" y="0" width="16" height="196" fill="#38bdf8" opacity="0.25" />
-            <rect x="237" y="0" width="6" height="196" fill="#bae6fd" opacity="0.65" />
-            <rect x="54" y="138" width="68" height="12" rx="3" fill="#38bdf8" />
-            <polygon points="60,150 116,150 96,180 80,180" fill="#1e293b" />
-            <rect x="358" y="132" width="68" height="12" rx="3" fill="#38bdf8" />
-            <polygon points="364,144 420,144 400,174 384,174" fill="#1e293b" />
-            <rect x="140" y="196" width="200" height="12" rx="4" fill="#38bdf8" />
-            <polygon points="152,208 328,208 296,256 184,256" fill="#0f172a" />
-            <polygon points="240,142 256,166 240,190 224,166" fill="#38bdf8" stroke="#e0f2fe" stroke-width="1.5" />
-            <circle cx="182" cy="176" r="10" fill="#0284c7" />
-            <circle cx="298" cy="176" r="10" fill="#d97706" />
-          </svg>
-          <span class="arena-mode-chip sky">✦ ETKİNLİK MODU</span>
+      <div class="arena-card">
+        <div class="arena-thumb" style="background: linear-gradient(180deg, #071226, #0d2344);">
+          <svg viewBox="0 0 480 280"><rect x="140" y="196" width="200" height="12" rx="4" fill="#38bdf8"/><polygon points="240,142 256,166 240,190 224,166" fill="#38bdf8"/></svg>
+          <span class="arena-mode-chip sky">ETKİNLİK MODU</span>
         </div>
         <div class="arena-body">
-          <div class="arena-title-row">
-            <h3 class="sky-txt">Event Arenası</h3>
-            <span class="arena-tag-mini">Özel Ödül</span>
-          </div>
+          <div class="arena-title-row"><h3 class="sky-txt">Event Arenası</h3><span class="arena-tag-mini">Özel Ödül</span></div>
           <p>Etkinlikte hayatta kal zirveye çık.</p>
         </div>
       </div>
 
-      <!-- Kolosseum -->
-      <div class="arena-card colosseum-arena">
-        <div class="arena-thumb">
-          <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="bgColPvp" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#191008" />
-                <stop offset="100%" stop-color="#2c190b" />
-              </linearGradient>
-              <radialGradient id="glowColPvp" cx="50%" cy="56%" r="55%">
-                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34" />
-                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <rect width="480" height="280" fill="url(#bgColPvp)" />
-            <rect width="480" height="280" fill="url(#glowColPvp)" />
-            <rect x="52" y="76" width="26" height="130" fill="#44403c" />
-            <rect x="46" y="70" width="38" height="10" fill="#78716c" />
-            <rect x="116" y="96" width="22" height="110" fill="#292524" />
-            <rect x="342" y="96" width="22" height="110" fill="#292524" />
-            <rect x="402" y="76" width="26" height="130" fill="#44403c" />
-            <rect x="396" y="70" width="38" height="10" fill="#78716c" />
-            <rect x="61" y="50" width="8" height="12" rx="2" fill="#fbbf24" />
-            <rect x="411" y="50" width="8" height="12" rx="2" fill="#fbbf24" />
-            <rect x="236" y="106" width="8" height="78" rx="2" transform="rotate(35 240 145)" fill="#fbbf24" />
-            <rect x="236" y="106" width="8" height="78" rx="2" transform="rotate(-35 240 145)" fill="#fde68a" />
-            <circle cx="240" cy="145" r="11" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.5" />
-            <rect x="0" y="206" width="480" height="10" fill="#d97706" />
-            <rect x="0" y="216" width="480" height="64" fill="#17100a" />
-          </svg>
-          <span class="arena-mode-chip gold">🛡 DÜELLO &amp; ARENA</span>
+      <div class="arena-card">
+        <div class="arena-thumb" style="background: linear-gradient(180deg, #191008, #2c190b);">
+          <svg viewBox="0 0 480 280"><rect x="0" y="206" width="480" height="10" fill="#d97706"/><circle cx="240" cy="145" r="14" fill="#f59e0b"/></svg>
+          <span class="arena-mode-chip gold">DÜELLO &amp; ARENA</span>
         </div>
         <div class="arena-body">
-          <div class="arena-title-row">
-            <h3 class="gold-txt">Kolosseum</h3>
-            <span class="arena-tag-mini">Zirve Mücadelesi</span>
-          </div>
+          <div class="arena-title-row"><h3 class="gold-txt">Kolosseum</h3><span class="arena-tag-mini">Zirve Mücadelesi</span></div>
           <p>Kılıcını kuşan, rakibini yen ve arenanın zirvesine çık.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Yetkili Kadrosu Vitrini -->
+  <!-- Yetkililer -->
   <section id="yetkililer" class="section-divider reveal-on-scroll">
     <div class="section-kicker">YÖNETİM EKİBİ</div>
     <div class="section-header-row">
       <div class="section-title-group">
-        <div class="section-icon-box">👑</div>
+        <div class="section-icon-box">YK</div>
         <h2>Yetkili Kadrosu</h2>
       </div>
       <span class="active-pill">Opkainsh Ekibi</span>
@@ -2414,35 +1405,24 @@
     <p class="subtitle">Sunucunun düzeni, gelişimi ve oyuncu deneyimi için görev yapan yönetim kadromuz.</p>
 
     <div class="grid-3">
-      <!-- Kurucu -->
-      <div class="staff-card founder">
-        <div class="staff-avatar">
-          <img src="https://mc-heads.net/avatar/1plushbe/100" alt="1plushbe Skin Kafası" />
-        </div>
+      <div class="staff-card">
+        <div class="staff-avatar"><img src="https://mc-heads.net/avatar/1plushbe/100" alt="1plushbe" /></div>
         <div>
           <span class="staff-role-badge founder">Kurucu</span>
           <div class="staff-name">1plushbe</div>
           <div class="staff-desc">Sunucu Sahibi &amp; Genel Geliştirme</div>
         </div>
       </div>
-
-      <!-- Yönetici -->
-      <div class="staff-card manager">
-        <div class="staff-avatar">
-          <img src="https://mc-heads.net/avatar/BloxFruitMoster/100" alt="BloxFruitMoster Skin Kafası" />
-        </div>
+      <div class="staff-card">
+        <div class="staff-avatar"><img src="https://mc-heads.net/avatar/BloxFruitMoster/100" alt="BloxFruitMoster" /></div>
         <div>
           <span class="staff-role-badge manager">Yönetici</span>
           <div class="staff-name">BloxFruitMoster</div>
           <div class="staff-desc">Sunucu Yönetimi &amp; Topluluk Koordinasyonu</div>
         </div>
       </div>
-
-      <!-- Admin -->
-      <div class="staff-card admin">
-        <div class="staff-avatar">
-          <img src="https://mc-heads.net/avatar/thawen/100" alt="thawen Skin Kafası" />
-        </div>
+      <div class="staff-card">
+        <div class="staff-avatar"><img src="https://mc-heads.net/avatar/thawen/100" alt="thawen" /></div>
         <div>
           <span class="staff-role-badge admin">Admin</span>
           <div class="staff-name">thawen</div>
@@ -2452,93 +1432,53 @@
     </div>
   </section>
 
-  <!-- Mini & Sade Oyun İçi Komutlar -->
+  <!-- Komutlar -->
   <section id="komutlar" class="section-divider reveal-on-scroll">
     <div class="section-kicker">HIZLI REHBER • KOPYALAMAK İÇİN TIKLA</div>
     <div class="section-title-group" style="margin-bottom: 8px;">
-      <div class="section-icon-box">⌨</div>
+      <div class="section-icon-box">CMD</div>
       <h2>Oyun İçi Komutlar</h2>
     </div>
     <p class="subtitle">Sunucuda kullanabileceğin temel komutlar.</p>
 
     <div class="cmd-mini-list">
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/sat')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/sat</span>
-        <span class="cmd-mini-desc">Eşyalarını satarak gelir elde et.</span>
-      </div>
-
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/nv')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/nv</span>
-        <span class="cmd-mini-desc">Gece görüşü verir.</span>
-      </div>
-
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/market')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/market</span>
-        <span class="cmd-mini-desc">Marketi incele, yeni fırsatları kaçırma.</span>
-      </div>
-
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/rtp')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/rtp</span>
-        <span class="cmd-mini-desc">Rastgele bir konuma ışınlan ve macerana başla.</span>
-      </div>
-
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/ah')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/ah</span>
-        <span class="cmd-mini-desc">Pazarı incele, uygun fiyatlı ürünleri kaçırma.</span>
-      </div>
-
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/sipariş')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/sipariş</span>
-        <span class="cmd-mini-desc">Eşya siparişi verebilirsiniz.</span>
-      </div>
-
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/kit')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/kit</span>
-        <span class="cmd-mini-desc">Daha güçlü eşyalar alabilirsin.</span>
-      </div>
-
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/discord')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/discord</span>
-        <span class="cmd-mini-desc">Topluluğumuza katılabilirsin.</span>
-      </div>
-
-      <div class="cmd-mini-item" onclick="kopyalaMetin('/magaza')" title="Komutu Kopyala">
-        <span class="cmd-mini-tag">/magaza</span>
-        <span class="cmd-mini-desc">Sadece belirli eşyaları alabildiğiniz mağaza.</span>
-      </div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/sat')"><span class="cmd-mini-tag">/sat</span><span class="cmd-mini-desc">Eşyalarını satarak gelir elde et.</span></div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/nv')"><span class="cmd-mini-tag">/nv</span><span class="cmd-mini-desc">Gece görüşü verir.</span></div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/market')"><span class="cmd-mini-tag">/market</span><span class="cmd-mini-desc">Marketi incele, yeni fırsatları kaçırma.</span></div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/rtp')"><span class="cmd-mini-tag">/rtp</span><span class="cmd-mini-desc">Rastgele bir konuma ışınlan ve macerana başla.</span></div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/ah')"><span class="cmd-mini-tag">/ah</span><span class="cmd-mini-desc">Pazarı incele, uygun fiyatlı ürünleri kaçırma.</span></div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/sipariş')"><span class="cmd-mini-tag">/sipariş</span><span class="cmd-mini-desc">Eşya siparişi verebilirsiniz.</span></div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/kit')"><span class="cmd-mini-tag">/kit</span><span class="cmd-mini-desc">Daha güçlü eşyalar alabilirsin.</span></div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/discord')"><span class="cmd-mini-tag">/discord</span><span class="cmd-mini-desc">Topluluğumuza katılabilirsin.</span></div>
+      <div class="cmd-mini-item" onclick="kopyalaMetin('/magaza')"><span class="cmd-mini-tag">/magaza</span><span class="cmd-mini-desc">Sadece belirli eşyaları alabildiğiniz mağaza.</span></div>
     </div>
   </section>
 
-  <!-- Genel Oyun Kuralları & Discord Sunucu Kuralları -->
+  <!-- Kurallar -->
   <section id="kurallar" class="section-divider reveal-on-scroll">
     <div class="section-kicker">ADİL OYUN • TOPLULUK DÜZENİ</div>
     <div class="section-title-group" style="margin-bottom: 10px;">
-      <div class="section-icon-box">📜</div>
+      <div class="section-icon-box">KRL</div>
       <h2>Kurallar</h2>
     </div>
     <p class="subtitle">Oyun içi ve Discord topluluğumuzda herkesin güvenli ve adil vakit geçirmesi için kurallar.</p>
 
     <div class="rules-grid">
-      <div class="rule-card mini-rule-card">
-        <h3>⚖ Genel Oyun Kuralları</h3>
+      <div class="rule-card">
+        <h3>Genel Oyun Kuralları</h3>
         <ul class="rule-list">
-          <li><span class="rule-dot">•</span><span>Hile istemcisi, makro, X-Ray ve haksız avantaj sağlayan modlar yasaktır.</span></li>
-          <li><span class="rule-dot">•</span><span>Sohbette küfür, hakaret, ayrımcılık, spam ve reklam yapmak yasaktır.</span></li>
-          <li><span class="rule-dot">•</span><span>Bug/dupe kullanmak yasaktır; açıkları yetkililere bildirin.</span></li>
-          <li><span class="rule-dot">•</span><span>Trap ve PvP taktikleri serbesttir; kendi güvenliğinden oyuncu sorumludur.</span></li>
-          <li><span class="rule-dot">•</span><span>AFK farm ve sunucu performansını düşüren otomat sistemleri yasaktır.</span></li>
-          <li><span class="rule-dot">•</span><span>Gerçek para ile eşya/hesap satışı ve dolandırıcılık yasaktır.</span></li>
-          <li><span class="rule-dot">•</span><span>Yetkili kararlarına saygılı olun ve yan hesapla ceza aşmaya çalışmayın.</span></li>
+          <li><span class="rule-dot">-</span><span>Hile istemcisi, makro, X-Ray ve haksız avantaj sağlayan modlar yasaktır.</span></li>
+          <li><span class="rule-dot">-</span><span>Sohbette küfür, hakaret, ayrımcılık, spam ve reklam yapmak yasaktır.</span></li>
+          <li><span class="rule-dot">-</span><span>Bug/dupe kullanmak yasaktır; açıkları yetkililere bildirin.</span></li>
+          <li><span class="rule-dot">-</span><span>Trap ve PvP taktikleri serbesttir; kendi güvenliğinden oyuncu sorumludur.</span></li>
+          <li><span class="rule-dot">-</span><span>AFK farm ve sunucu performansını düşüren otomat sistemleri yasaktır.</span></li>
+          <li><span class="rule-dot">-</span><span>Gerçek para ile eşya/hesap satışı ve dolandırıcılık yasaktır.</span></li>
+          <li><span class="rule-dot">-</span><span>Yetkili kararlarına saygılı olun ve yan hesapla ceza aşmaya çalışmayın.</span></li>
         </ul>
       </div>
 
       <div class="rule-card">
-        <h3>
-          <svg class="dc-icon" style="width: 18px; height: 18px; color: #7289da;" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-          </svg>
-          Discord Sunucu Kuralları
-        </h3>
+        <h3>Discord Sunucu Kuralları</h3>
         <ul class="rule-list">
           <li><span class="rule-num">1-)</span><span>Herhangi bir kanalı amacı dışı kullanmak yasaktır.</span></li>
           <li><span class="rule-num">2-)</span><span>Her türlü reklam yapmak yasaktır.</span></li>
@@ -2552,11 +1492,10 @@
           <li>
             <span class="rule-num">10-)</span>
             <span>
-              Türkiye'deki bilişim hukuku ve ilgili yasalar geçerlidir. Kanun dışı paylaşımlar ve aktivitelerden sorumlusunuz. İllegal içerikler hakkında daha fazla bilgi edinmek için
+              Türkiye'deki bilişim hukuku ve ilgili yasalar geçerlidir.
               <a href="https://mevzuat.gov.tr/mevzuat?MevzuatNo=5651&MevzuatTur=1&MevzuatTertip=5" target="_blank" rel="noopener noreferrer" class="law-link">Bilişim Hukuku</a>
               ve
               <a href="https://www.egm.gov.tr/siber" target="_blank" rel="noopener noreferrer" class="law-link">Siber Suç Nedir?</a>
-              linklerine göz atabilirsiniz.
             </span>
           </li>
         </ul>
@@ -2564,236 +1503,149 @@
     </div>
   </section>
 
-  <!-- Cowoncy Mağazası / Üyelikler -->
+  <!-- Mağaza -->
   <section id="magaza" class="section-divider reveal-on-scroll">
     <div class="section-header-row">
       <div class="section-title-group">
-        <div class="section-icon-box">🛍</div>
+        <div class="section-icon-box">MĞ</div>
         <div>
           <div class="section-kicker" style="margin-bottom: 4px;">COWONCY MAĞAZASI</div>
           <h2>Üyelikler</h2>
         </div>
       </div>
-      <a
-        href="https://discord.gg/DJ2zbvnbMv"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="store-top-link"
-      >
-        Discord mağazasına git ↗
-      </a>
+      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="store-top-link">Discord mağazasına git &rarr;</a>
     </div>
-    <p class="subtitle">SMP 1. Sezon ayrıcalıklarını Discord üzerinden satın al. Ayrıcalıkları görmek için üyelik kartının üzerine gel.</p>
+    <p class="subtitle">SMP ayrıcalıklarını Discord üzerinden satın al. Ayrıcalıkları görmek için kartın üzerine gel.</p>
 
     <div class="grid-3">
-      <!-- VIP -->
-      <div class="membership-card vip-card">
+      <div class="membership-card">
         <div>
-          <div class="tier-header-row">
-            <span class="tier-badge vip">★ VIP</span>
-            <span class="tier-emblem vip" title="VIP Rütbe">⚡</span>
-          </div>
-          <p class="membership-desc">SMP 1. Sezon'da sarı VIP etiketi ve temel mağaza ayrıcalıkları.</p>
-
+          <div class="tier-header-row"><span class="tier-badge vip">VIP</span></div>
+          <p class="membership-desc">SMP'de sarı VIP etiketi ve temel mağaza ayrıcalıkları.</p>
           <div class="perks-box">
             <div class="perks-title">VIP Ayrıcalıkları</div>
             <ul class="perks-list">
-              <li><span class="perk-bullet">•</span><span>/craft komutu</span></li>
-              <li><span class="perk-bullet">•</span><span>İhalede 5 eşya satışa koyma hakkı</span></li>
-              <li><span class="perk-bullet">•</span><span>Özel VIP tagı</span></li>
-              <li><span class="perk-bullet">•</span><span>3 adet ev hakkı</span></li>
-              <li><span class="perk-bullet">•</span><span>VIP kit satın alma hakkı</span></li>
-              <li class="perk-discord"><span class="arrow-vip">▸</span><span>Detay ve alım için <span class="cmd-pink">discord</span></span></li>
+              <li>- /craft komutu</li>
+              <li>- İhalede 5 eşya satışa koyma hakkı</li>
+              <li>- Özel VIP tagı</li>
+              <li>- 3 adet ev hakkı</li>
+              <li>- VIP kit satın alma hakkı</li>
             </ul>
           </div>
         </div>
-
         <div>
           <div class="price-text">30.000 Cowoncy</div>
-          <a
-            href="https://discord.gg/DJ2zbvnbMv"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="buy-btn"
-          >
-            Satın Al ↗
-          </a>
+          <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">Satın Al &rarr;</a>
         </div>
       </div>
 
-      <!-- MVIP -->
-      <div class="membership-card mvip-card">
+      <div class="membership-card">
         <div>
-          <div class="tier-header-row">
-            <span class="tier-badge mvip">✦ MVIP</span>
-            <span class="tier-emblem mvip" title="MVIP Rütbe">💠</span>
-          </div>
+          <div class="tier-header-row"><span class="tier-badge mvip">MVIP</span></div>
           <p class="membership-desc">Yeşil MVIP etiketi ve genişletilmiş SMP mağaza ayrıcalıkları.</p>
-
           <div class="perks-box">
             <div class="perks-title">MVIP Ayrıcalıkları</div>
             <ul class="perks-list">
-              <li><span class="perk-bullet">•</span><span>/craft komutu</span></li>
-              <li><span class="perk-bullet">•</span><span>/anvil komutu</span></li>
-              <li><span class="perk-bullet">•</span><span>İhalede 10 eşya satışa koyma hakkı</span></li>
-              <li><span class="perk-bullet">•</span><span>Özel MVIP tagı</span></li>
-              <li><span class="perk-bullet">•</span><span>4 adet ev hakkı</span></li>
-              <li><span class="perk-bullet">•</span><span>MVIP kit satın alma hakkı</span></li>
-              <li class="perk-discord"><span class="arrow-mvip">▸</span><span>Detay ve alım için <span class="cmd-pink">discord</span></span></li>
+              <li>- /craft ve /anvil komutları</li>
+              <li>- İhalede 10 eşya satışa koyma hakkı</li>
+              <li>- Özel MVIP tagı</li>
+              <li>- 4 adet ev hakkı</li>
+              <li>- MVIP kit satın alma hakkı</li>
             </ul>
           </div>
         </div>
-
         <div>
           <div class="price-text">50.000 Cowoncy</div>
-          <a
-            href="https://discord.gg/DJ2zbvnbMv"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="buy-btn"
-          >
-            Satın Al ↗
-          </a>
+          <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">Satın Al &rarr;</a>
         </div>
       </div>
 
-      <!-- PVIP -->
-      <div class="membership-card pvip-card">
+      <div class="membership-card">
         <div>
-          <div class="tier-header-row">
-            <span class="tier-badge pvip">♛ PVIP</span>
-            <span class="tier-emblem pvip" title="PVIP Rütbe">👑</span>
-          </div>
+          <div class="tier-header-row"><span class="tier-badge pvip">PVIP</span></div>
           <p class="membership-desc">Mor PVIP etiketi ve üst seviye SMP mağaza ayrıcalıkları.</p>
-
           <div class="perks-box">
             <div class="perks-title">PVIP Ayrıcalıkları</div>
             <ul class="perks-list">
-              <li><span class="perk-bullet">•</span><span>/craft komutu</span></li>
-              <li><span class="perk-bullet">•</span><span>/anvil komutu</span></li>
-              <li><span class="perk-bullet">•</span><span>/ec komutu</span></li>
-              <li><span class="perk-bullet">•</span><span>İhalede 15 eşya satışa koyma hakkı</span></li>
-              <li><span class="perk-bullet">•</span><span>Özel PVIP tagı</span></li>
-              <li><span class="perk-bullet">•</span><span>5 adet ev hakkı</span></li>
-              <li><span class="perk-bullet">•</span><span>PVIP kit satın alma hakkı</span></li>
-              <li class="perk-discord"><span class="arrow-pvip">▸</span><span>Detay ve alım için <span class="cmd-pink">discord</span></span></li>
+              <li>- /craft, /anvil ve /ec komutları</li>
+              <li>- İhalede 15 eşya satışa koyma hakkı</li>
+              <li>- Özel PVIP tagı</li>
+              <li>- 5 adet ev hakkı</li>
+              <li>- PVIP kit satın alma hakkı</li>
             </ul>
           </div>
         </div>
-
         <div>
           <div class="price-text">100.000 Cowoncy</div>
-          <a
-            href="https://discord.gg/DJ2zbvnbMv"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="buy-btn"
-          >
-            Satın Al ↗
-          </a>
+          <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">Satın Al &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Küçültülmüş Media Şartları & Rol Ayrıcalıkları -->
+  <!-- Media & Booster -->
   <section id="medya" class="section-divider reveal-on-scroll">
     <div class="section-kicker">İÇERİK ÜRETİCİSİ &amp; DESTEKÇİ</div>
     <div class="section-header-row">
       <div class="section-title-group">
-        <div class="section-icon-box">🎥</div>
+        <div class="section-icon-box">MD</div>
         <h2>Media Şartları &amp; Rol Ayrıcalıkları</h2>
       </div>
-      <a
-        href="https://discord.gg/DJ2zbvnbMv"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="store-top-link"
-      >
-        Discord'dan Başvur ↗
-      </a>
+      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="store-top-link">Discord'dan Başvur &rarr;</a>
     </div>
     <p class="subtitle">İçerik üreterek Media rankı veya boostlayarak VIP ayrıcalıkları al.</p>
 
     <div class="compact-grid-2" style="margin-bottom: 14px;">
       <div class="media-card">
-        <h3><span class="media-highlight">✦</span> Media Rank Şartları <span class="media-subnote">(1 şart yeterli)</span></h3>
+        <h3><span class="media-highlight">/</span> Media Rank Şartları</h3>
         <ul class="rule-list">
-          <li><span class="media-highlight">▪</span><span><strong class="media-highlight">25+</strong> ortalama canlı izleyici</span></li>
-          <li><span class="media-highlight">▪</span><span>YouTube: <strong class="media-highlight">2K</strong> görüntülenme</span></li>
-          <li><span class="media-highlight">▪</span><span>TikTok / Shorts: <strong class="media-highlight">5K</strong> görüntülenme</span></li>
+          <li>- <strong class="media-highlight">25+</strong> ortalama canlı izleyici</li>
+          <li>- YouTube: <strong class="media-highlight">2K</strong> görüntülenme</li>
+          <li>- TikTok / Shorts: <strong class="media-highlight">5K</strong> görüntülenme</li>
         </ul>
       </div>
-
       <div class="media-card">
-        <h3><span class="media-highlight">✦</span> Kurallar &amp; Süre</h3>
+        <h3><span class="media-highlight">/</span> Kurallar &amp; Süre</h3>
         <ul class="rule-list">
-          <li><span class="media-highlight">▪</span><span>İçerik <strong>OpkainshNW</strong>'de olmalı; videoda <strong>IP</strong> ve <strong>Analytics</strong> görünmeli</span></li>
-          <li><span class="media-highlight">▪</span><span>Ranklar <strong>30 gün</strong> geçerli; en az <strong>30 dk</strong> yayın veya haftada <strong>1 video</strong> şartı var</span></li>
-          <li><span class="media-highlight">▪</span><span>Hangi modda içerik üretildiyse rank o modda verilir; Lootdrop geçerli değildir</span></li>
+          <li>- İçerik <strong>OpkainshNW</strong>'de olmalı; IP ve Analytics görünmeli</li>
+          <li>- Ranklar <strong>30 gün</strong> geçerli; 30 dk yayın veya haftada 1 video şartı var</li>
+          <li>- Lootdrop geçerli değildir</li>
         </ul>
       </div>
     </div>
 
     <div class="compact-grid-2">
-      <div class="role-perk-card media-role">
+      <div class="role-perk-card">
         <div>
-          <span class="role-badge-pill media">🎬 MEDYA ROLÜ</span>
-          <div class="role-summary-banner">
-            <strong>VIP</strong> üyeliğindeki tüm oyun içi özellikler dahil:
-            <div class="tier-chips-row">
-              <span class="mini-rank-chip vip">★ VIP Özellikleri Dahil</span>
-            </div>
-          </div>
+          <span class="role-badge-pill media">MEDYA ROLÜ</span>
+          <div class="role-summary-banner"><strong>VIP</strong> üyeliğindeki tüm oyun içi özellikler dahil.</div>
           <ul class="rule-list">
-            <li><span class="media-highlight">•</span><span><code>/craft</code>, 5 ihale hakkı, 3 ev hakkı ve VIP kit erişimi</span></li>
-            <li><span class="media-highlight">•</span><span>Özel Medya etiketi</span></li>
+            <li>- <code>/craft</code>, 5 ihale hakkı, 3 ev hakkı ve VIP kit erişimi</li>
+            <li>- Özel Medya etiketi</li>
           </ul>
         </div>
-        <a
-          href="https://discord.gg/DJ2zbvnbMv"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="support-action"
-        >
-          Media Başvurusu ↗
-        </a>
+        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">Media Başvurusu &rarr;</a>
       </div>
 
-      <div class="role-perk-card booster-role">
+      <div class="role-perk-card">
         <div>
-          <span class="role-badge-pill booster">💎 BOOSTER ROLÜ</span>
-          <div class="role-summary-banner">
-            <strong>VIP, MVIP ve PVIP</strong> üyeliklerinin tamamı dahil:
-            <div class="tier-chips-row">
-              <span class="mini-rank-chip vip">★ VIP</span>
-              <span class="mini-rank-chip mvip">✦ MVIP</span>
-              <span class="mini-rank-chip pvip">♛ PVIP</span>
-            </div>
-          </div>
+          <span class="role-badge-pill booster">BOOSTER ROLÜ</span>
+          <div class="role-summary-banner"><strong>VIP, MVIP ve PVIP</strong> üyeliklerinin tamamı dahil.</div>
           <ul class="rule-list">
-            <li><span class="booster-bullet">•</span><span><code>/craft</code>, <code>/anvil</code>, <code>/ec</code>, 15 ihale ve 5 ev hakkı</span></li>
-            <li><span class="booster-bullet">•</span><span>Özel Booster etiketi ve VIP + MVIP + PVIP kit erişimleri</span></li>
+            <li>- <code>/craft</code>, <code>/anvil</code>, <code>/ec</code>, 15 ihale ve 5 ev hakkı</li>
+            <li>- Özel Booster etiketi ve VIP + MVIP + PVIP kit erişimleri</li>
           </ul>
         </div>
-        <a
-          href="https://discord.gg/DJ2zbvnbMv"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="support-action"
-          style="color: #93c5fd;"
-        >
-          Discord'da Boostla ↗
-        </a>
+        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">Discord'da Boostla &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- Destek Merkezi -->
+  <!-- Destek -->
   <section id="destek" class="reveal-on-scroll">
     <div class="section-kicker">YARDIM &amp; İLETİŞİM</div>
     <div class="section-title-group" style="margin-bottom: 10px;">
-      <div class="section-icon-box">🛡</div>
+      <div class="section-icon-box">DC</div>
       <h2>Destek Merkezi</h2>
     </div>
     <p class="subtitle">Destek talebi oluştur, hile bildir veya yetkili/medya ekibine başvur.</p>
@@ -2805,201 +1657,84 @@
           <h3>Destek Talebi</h3>
           <p>Hesap, mağaza veya oyun içi sorunların için ekibimize hızlıca ulaş.</p>
         </div>
-        <a
-          href="https://discord.gg/DJ2zbvnbMv"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="support-action"
-        >
-          Talep Oluştur ↗
-        </a>
+        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">Talep Oluştur &rarr;</a>
       </div>
-
       <div class="support-card">
         <div>
           <span class="support-badge">Bildirim</span>
           <h3>Hile &amp; Kural İhlali</h3>
           <p>Kural ihlali yapan oyuncuları kanıtlarınla birlikte bildir.</p>
         </div>
-        <a
-          href="https://discord.gg/DJ2zbvnbMv"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="support-action"
-        >
-          Bildirim Gönder ↗
-        </a>
+        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">Bildirim Gönder &rarr;</a>
       </div>
-
       <div class="support-card">
         <div>
           <span class="support-badge">Başvuru</span>
           <h3>Ekip &amp; Medya Başvurusu</h3>
           <p>Opkainsh Network yetkili kadrosuna veya medya ekibine katılmak için başvur.</p>
         </div>
-        <a
-          href="https://discord.gg/DJ2zbvnbMv"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="support-action"
-        >
-          Başvuru Yap ↗
-        </a>
+        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">Başvuru Yap &rarr;</a>
       </div>
     </div>
   </section>
 
-  <!-- Footer -->
   <footer>
     <div>© 2026 Opkainsh Network. Tüm hakları saklıdır.</div>
     <div class="footer-right">
-      <a
-        href="https://discord.gg/DJ2zbvnbMv"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="footer-discord-icon"
-        title="Discord Sunucumuza Katıl"
-        aria-label="Discord"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-        </svg>
-      </a>
-      <span class="footer-ip" onclick="kopyalaIP()" title="IP'yi Kopyala">
-        <span id="footer-ip-text">opkainshsmp.dpdns.org</span>
-        <span id="footer-copy-icon">❐</span>
-      </span>
+      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer">Discord</a>
+      <span class="footer-ip" onclick="kopyalaIP()" id="footer-ip-text">opkainshsmp.dpdns.org [KOPYALA]</span>
     </div>
   </footer>
 
-  <!-- Kopyalama & Kristal Bildirimi (Toast) -->
-  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
-    ✓ opkainshsmp.dpdns.org kopyalandı
-  </div>
-
-  <!-- Sağ Alt Yukarı Çık Butonu -->
-  <a href="#top" class="scroll-top-btn" id="scroll-top-btn" aria-label="Yukarı Çık" title="Yukarı Çık">
-    ↑
-  </a>
+  <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">opkainshsmp.dpdns.org kopyalandı</div>
 
   <script>
-    // Tema Değiştirici (Varsayılan: black)
-    function temaDegistir(tema) {
-      const gecerliTema = ['black', 'gray', 'white'].includes(tema) ? tema : 'black';
-      document.body.setAttribute('data-theme', gecerliTema);
-      try {
-        localStorage.setItem('opkainsh_theme', gecerliTema);
-      } catch (_) {}
-
-      document.querySelectorAll('.theme-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.getAttribute('data-theme-target') === gecerliTema);
-      });
-    }
-
-    (function baslangicTemasiYukle() {
-      let kayitliTema = 'black';
-      try {
-        kayitliTema = localStorage.getItem('opkainsh_theme') || 'black';
-      } catch (_) {}
-      temaDegistir(kayitliTema);
-    })();
-
-    // Hafif Süzülen Kristal / Piksel Parçacıkları
-    (function parcacikDeseniBaslat() {
+    (function parcacikBaslat() {
       const canvas = document.getElementById('bg-particles-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       if (!ctx) return;
-
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener(
-        'resize',
-        () => {
-          width = canvas.width = window.innerWidth;
-          height = canvas.height = window.innerHeight;
-        },
-        { passive: true }
-      );
-
-      const colors = [
-        'rgba(22, 219, 131, 0.42)',
-        'rgba(168, 85, 247, 0.36)',
-        'rgba(96, 165, 250, 0.34)'
-      ];
-
-      const count = Math.min(28, Math.max(14, Math.floor((width * height) / 68000)));
-      const particles = Array.from({ length: count }, (_, idx) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        size: 3 + Math.random() * 4.5,
-        vy: 0.18 + Math.random() * 0.35,
-        vx: (Math.random() - 0.5) * 0.22,
-        rot: Math.random() * Math.PI * 2,
-        vRot: (Math.random() - 0.5) * 0.012,
-        color: colors[idx % colors.length],
-        isDiamond: idx % 2 === 0
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }, { passive: true });
+      const colors = ['rgba(167, 139, 250, 0.4)', 'rgba(22, 219, 131, 0.34)', 'rgba(96, 165, 250, 0.34)'];
+      const pts = Array.from({ length: 24 }, (_, i) => ({
+        x: Math.random() * w, y: Math.random() * h, size: 3 + Math.random() * 4,
+        vy: 0.2 + Math.random() * 0.35, vx: (Math.random() - 0.5) * 0.2,
+        rot: Math.random() * Math.PI, vRot: (Math.random() - 0.5) * 0.012, color: colors[i % colors.length]
       }));
-
       function ciz() {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of particles) {
-          p.y -= p.vy;
-          p.x += p.vx;
-          p.rot += p.vRot;
-
-          if (p.y < -20) {
-            p.y = height + 20;
-            p.x = Math.random() * width;
-          }
-          if (p.x < -20) p.x = width + 20;
-          if (p.x > width + 20) p.x = -20;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = p.color;
-
-          if (p.isDiamond) {
-            ctx.beginPath();
-            ctx.moveTo(0, -p.size);
-            ctx.lineTo(p.size * 0.75, 0);
-            ctx.lineTo(0, p.size);
-            ctx.lineTo(-p.size * 0.75, 0);
-            ctx.closePath();
-            ctx.fill();
-          } else {
-            ctx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size);
-          }
-
+        ctx.clearRect(0, 0, w, h);
+        for (const p of pts) {
+          p.y -= p.vy; p.x += p.vx; p.rot += p.vRot;
+          if (p.y < -15) p.y = h + 15;
+          if (p.x < -15) p.x = w + 15;
+          if (p.x > w + 15) p.x = -15;
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
           ctx.restore();
         }
         requestAnimationFrame(ciz);
       }
-
       requestAnimationFrame(ciz);
     })();
 
-    let kopyaZamanlayici = null;
-    let toastZamanlayici = null;
-    let kristalSayaci = 0;
-
-    const kristalMesajlari = [
-      '💎 Opkainsh Kristali parladı! SMP 1. Sezon macerası seni bekliyor.',
-      '⚔ Kolosseum ve Orman arenalarında kılıcını konuştur!',
-      '✨ İpucu: /rtp yazarak dünyada rastgele güvenli bir noktaya ışınlanabilirsin.',
-      '👑 Cowoncy biriktirerek VIP, MVIP ve PVIP rütbelerini açabilirsin!',
-      '🚀 Sunucu IP kopyalamak için "ŞİMDİ OYNA" kartına tıklaman yeterli!'
+    let toastTimer = null;
+    let kristalIdx = 0;
+    const kristalNotlari = [
+      'Opkainsh Kristali parladı! SMP macerası seni bekliyor.',
+      'Kolosseum ve Orman arenalarında kılıcını konuştur.',
+      'İpucu: /rtp yazarak dünyada rastgele güvenli noktaya ışınlanabilirsin.',
+      'Cowoncy biriktirerek VIP, MVIP ve PVIP rütbelerini açabilirsin.'
     ];
 
-    function toastGoster(mesaj) {
-      const toast = document.getElementById('copy-toast');
-      if (!toast) return;
-      toast.textContent = mesaj;
-      toast.classList.add('show');
-      if (toastZamanlayici) clearTimeout(toastZamanlayici);
-      toastZamanlayici = setTimeout(() => toast.classList.remove('show'), 2600);
+    function toastGoster(msg) {
+      const el = document.getElementById('copy-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function kristalTikla() {
@@ -3009,225 +1744,72 @@
         void btn.offsetWidth;
         btn.classList.add('crystal-burst');
       }
-      const mesaj = kristalMesajlari[kristalSayaci % kristalMesajlari.length];
-      kristalSayaci += 1;
-      toastGoster(mesaj);
+      toastGoster(kristalNotlari[kristalIdx % kristalNotlari.length]);
+      kristalIdx++;
     }
 
-    function kopyalaMetin(metin) {
-      navigator.clipboard.writeText(metin);
-      toastGoster(`✓ ${metin} kopyalandı`);
+    function kopyalaMetin(txt) {
+      navigator.clipboard.writeText(txt);
+      toastGoster(`${txt} kopyalandı`);
     }
 
     function kopyalaIP() {
-      const ip = document.getElementById('server-ip').innerText.trim();
+      const ip = 'opkainshsmp.dpdns.org';
       navigator.clipboard.writeText(ip);
-
-      const msg = document.getElementById('copy-msg');
-      const topBtnText = document.getElementById('top-ip-btn-text');
-      const footerIpText = document.getElementById('footer-ip-text');
-      const footerCopyIcon = document.getElementById('footer-copy-icon');
-
-      if (msg) msg.innerText = 'IP Kopyalandı ✓';
-      if (topBtnText) topBtnText.innerText = 'KOPYALANDI ✓';
-      if (footerIpText) footerIpText.innerText = 'Kopyalandı ✓';
-      if (footerCopyIcon) footerCopyIcon.style.display = 'none';
-
-      toastGoster(`✓ ${ip} panoya kopyalandı`);
-
-      if (kopyaZamanlayici) clearTimeout(kopyaZamanlayici);
-      kopyaZamanlayici = setTimeout(() => {
-        if (msg) msg.innerText = 'IP Kopyala';
-        if (topBtnText) topBtnText.innerText = 'OPKAINSHSMP.DPDNS.ORG';
-        if (footerIpText) footerIpText.innerText = ip;
-        if (footerCopyIcon) footerCopyIcon.style.display = 'inline';
-      }, 2000);
+      toastGoster(`${ip} panoya kopyalandı`);
     }
 
-    // Mobil Hamburger Menü Kontrolü
     const menuToggleBtn = document.getElementById('menu-toggle-btn');
     const mainNav = document.getElementById('main-nav');
-
     if (menuToggleBtn && mainNav) {
       menuToggleBtn.addEventListener('click', () => {
-        const isOpen = mainNav.classList.toggle('open');
-        menuToggleBtn.setAttribute('aria-expanded', String(isOpen));
-        menuToggleBtn.textContent = isOpen ? '✕' : '☰';
+        const open = mainNav.classList.toggle('open');
+        menuToggleBtn.textContent = open ? 'KAPAT' : 'MENU';
       });
-
-      mainNav.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          mainNav.classList.remove('open');
-          menuToggleBtn.setAttribute('aria-expanded', 'false');
-          menuToggleBtn.textContent = '☰';
-        });
-      });
+      mainNav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuToggleBtn.textContent = 'MENU';
+      }));
     }
 
-    // Sağ Alt Yukarı Çık Butonu & Aktif Menü Vurgusu
-    const scrollTopBtn = document.getElementById('scroll-top-btn');
-    const navLinks = Array.from(document.querySelectorAll('#main-nav a'));
-    const trackedSections = navLinks
-      .map((a) => document.querySelector(a.getAttribute('href')))
-      .filter(Boolean);
-
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (scrollTopBtn) {
-          if (window.scrollY > 300) {
-            scrollTopBtn.classList.add('visible');
-          } else {
-            scrollTopBtn.classList.remove('visible');
-          }
-        }
-
-        let currentId = 'top';
-        for (const sec of trackedSections) {
-          const rect = sec.getBoundingClientRect();
-          if (rect.top <= 160 && rect.bottom > 120) {
-            currentId = sec.id;
-          }
-        }
-
-        navLinks.forEach((link) => {
-          const targetId = (link.getAttribute('href') || '').replace('#', '');
-          link.classList.toggle('nav-active', targetId === currentId);
-        });
-      },
-      { passive: true }
-    );
-
-    // Kaydırma Animasyonu
-    const revealItems = document.querySelectorAll('.reveal-on-scroll');
+    const reveals = document.querySelectorAll('.reveal-on-scroll');
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-      revealItems.forEach((el) => observer.observe(el));
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.08 });
+      reveals.forEach((el) => obs.observe(el));
     } else {
-      revealItems.forEach((el) => el.classList.add('is-visible'));
+      reveals.forEach((el) => el.classList.add('is-visible'));
     }
 
-    let sonGorunenSayi = null;
-    let sonDiscordMetni = null;
-    let sorguDevamEdiyor = false;
-
-    function oyuncuMetniniYaz(sayi) {
-      const kisiSayisi = Number.isFinite(Number(sayi)) ? Number(sayi) : 0;
-      if (kisiSayisi === sonGorunenSayi) return;
-      sonGorunenSayi = kisiSayisi;
-      const badgeEl = document.getElementById('live-player-badge');
-      if (badgeEl) badgeEl.textContent = String(kisiSayisi);
-    }
-
-    function discordMetniniYaz(bilgi) {
-      if (!bilgi || typeof bilgi.memberCount !== 'number') return;
-      const aktifParca =
-        typeof bilgi.onlineCount === 'number' && Number.isFinite(bilgi.onlineCount)
-          ? ` • ${bilgi.onlineCount} aktif`
-          : '';
-      const yazi = `${bilgi.memberCount} üye${aktifParca}`;
-      if (yazi === sonDiscordMetni) return;
-      sonDiscordMetni = yazi;
-      const heroDiscordEl = document.getElementById('hero-discord-count');
-      if (heroDiscordEl) heroDiscordEl.textContent = yazi;
-    }
-
-    async function tekKaynakSorgula(url, parser) {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000);
+    async function canliVerileriGuncelle() {
+      const ip = 'opkainshsmp.dpdns.org';
+      const cb = Date.now();
       try {
-        const res = await fetch(url, { cache: 'no-store', signal: controller.signal });
-        clearTimeout(timeoutId);
-        if (!res.ok) return null;
-        const data = await res.json();
-        return parser(data);
-      } catch (_) {
-        clearTimeout(timeoutId);
-        return null;
-      }
-    }
-
-    async function sunucuVeDiscordSayilariniGuncelle() {
-      if (sorguDevamEdiyor) return;
-      sorguDevamEdiyor = true;
+        const mcRes = await fetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}?_cb=${cb}`, { cache: 'no-store' });
+        if (mcRes.ok) {
+          const mcData = await mcRes.json();
+          const online = mcData && mcData.online && typeof mcData.players?.online === 'number' ? mcData.players.online : 0;
+          const topEl = document.getElementById('top-online-count');
+          const heroEl = document.getElementById('hero-player-badge');
+          if (topEl) topEl.textContent = String(online);
+          if (heroEl) heroEl.textContent = String(online);
+        }
+      } catch (_) {}
 
       try {
-        const ip = document.getElementById('server-ip').innerText.trim();
-        const encodedIp = encodeURIComponent(ip);
-        const cb = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-
-        const [mcSonuclar, discordBilgi] = await Promise.all([
-          Promise.all([
-            tekKaynakSorgula(
-              `https://api.mcsrvstat.us/3/${encodedIp}?_cb=${cb}`,
-              (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
-            ),
-            tekKaynakSorgula(
-              `https://api.mcsrvstat.us/2/${encodedIp}?_cb=${cb}`,
-              (data) => (data && data.online && typeof data.players?.online === 'number' ? data.players.online : null)
-            ),
-            tekKaynakSorgula(
-              `https://mcapi.us/server/status?ip=${encodedIp}&_cb=${cb}`,
-              (data) => (data && data.online && typeof data.players?.now === 'number' ? data.players.now : null)
-            )
-          ]),
-          tekKaynakSorgula(
-            `https://discord.com/api/v10/invites/DJ2zbvnbMv?with_counts=true&_cb=${cb}`,
-            (data) => {
-              const memberCount =
-                typeof data?.approximate_member_count === 'number'
-                  ? data.approximate_member_count
-                  : typeof data?.profile?.member_count === 'number'
-                    ? data.profile.member_count
-                    : null;
-              const onlineCount =
-                typeof data?.approximate_presence_count === 'number'
-                  ? data.approximate_presence_count
-                  : typeof data?.profile?.online_count === 'number'
-                    ? data.profile.online_count
-                    : null;
-              return memberCount !== null ? { memberCount, onlineCount } : null;
-            }
-          )
-        ]);
-
-        const gecerliMcSayilar = mcSonuclar.filter((s) => typeof s === 'number' && Number.isFinite(s));
-        if (gecerliMcSayilar.length > 0) {
-          oyuncuMetniniYaz(gecerliMcSayilar[0]);
-        } else if (sonGorunenSayi === null) {
-          oyuncuMetniniYaz(0);
+        const dcRes = await fetch(`https://discord.com/api/v10/invites/DJ2zbvnbMv?with_counts=true&_cb=${cb}`, { cache: 'no-store' });
+        if (dcRes.ok) {
+          const dcData = await dcRes.json();
+          const members = typeof dcData?.approximate_member_count === 'number' ? dcData.approximate_member_count : null;
+          const dcEl = document.getElementById('hero-discord-count');
+          if (dcEl && members !== null) dcEl.textContent = String(members);
         }
-
-        if (discordBilgi) {
-          discordMetniniYaz(discordBilgi);
-        }
-      } finally {
-        sorguDevamEdiyor = false;
-      }
+      } catch (_) {}
     }
 
-    sunucuVeDiscordSayilariniGuncelle();
-    window.addEventListener('pageshow', sunucuVeDiscordSayilariniGuncelle);
-    setInterval(() => {
-      if (document.visibilityState === 'visible') {
-        sunucuVeDiscordSayilariniGuncelle();
-      }
-    }, 60000);
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        sunucuVeDiscordSayilariniGuncelle();
-      }
-    });
+    canliVerileriGuncelle();
+    setInterval(canliVerileriGuncelle, 60000);
   </script>
 </body>
 </html>
