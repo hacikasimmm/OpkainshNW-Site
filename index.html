@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap"
     rel="stylesheet"
   />
   <style>
@@ -226,29 +226,65 @@
       display: block;
     }
 
+    /* Yeni Dokunma Hissiyatlı Menü Butonları */
     nav {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       flex-wrap: wrap;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
 
     nav a {
-      padding: 6px 10px;
-      border-radius: 8px;
+      position: relative;
+      padding: 7px 12px;
+      border-radius: 9px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      transition: color 0.16s ease, transform 0.16s ease, text-shadow 0.16s ease;
+      border: 1px solid transparent;
+      background: transparent;
+      transition:
+        color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 3px;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a78bfa, #16db83);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     nav a:hover,
     nav a.nav-active {
       color: #ffffff;
-      text-shadow: 0 0 12px rgba(255, 255, 255, 0.32);
-      transform: translateY(-1px);
+      background: rgba(124, 58, 237, 0.18);
+      border-color: rgba(167, 139, 250, 0.42);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    nav a:hover::after,
+    nav a.nav-active::after {
+      transform: scaleX(1);
+    }
+
+    nav a:active {
+      transform: translateY(0px) scale(0.96);
+      background: rgba(22, 219, 131, 0.16);
+      border-color: rgba(22, 219, 131, 0.55);
     }
 
     .header-right {
@@ -509,105 +545,63 @@
       font-size: 0.98rem;
     }
 
-    /* Maceraya Başla Banner + Kristal */
+    /* Yeni Minecraft Fonlu Şık Banner */
     .adventure-banner {
       max-width: 1060px;
       margin: 0 auto;
       position: relative;
       overflow: hidden;
-      border-radius: 20px;
-      border: 1px solid rgba(167, 139, 250, 0.28);
-      background: linear-gradient(90deg, rgba(16, 13, 33, 0.95) 0%, rgba(28, 21, 56, 0.9) 55%, rgba(16, 13, 33, 0.96) 100%);
-      padding: 26px 28px;
+      border-radius: 22px;
+      border: 1px solid rgba(167, 139, 250, 0.36);
+      background:
+        radial-gradient(circle at 22% 50%, rgba(124, 58, 237, 0.34), transparent 55%),
+        radial-gradient(circle at 85% 50%, rgba(22, 219, 131, 0.14), transparent 50%),
+        linear-gradient(125deg, #0d0a1f 0%, #171133 52%, #0a0817 100%);
+      padding: 34px 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
-      text-align: left;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
 
-    .banner-watermark-text {
+    .banner-mc-grid {
       position: absolute;
-      right: 11%;
-      top: 50%;
-      transform: translateY(-50%);
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: clamp(1.85rem, 3.8vw, 3.15rem);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(167, 139, 250, 0.1);
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 16px 16px;
       pointer-events: none;
-      user-select: none;
-      white-space: nowrap;
     }
 
-    .banner-left-content {
+    .banner-mc-stage {
       position: relative;
       z-index: 2;
-      max-width: 540px;
-    }
-
-    .banner-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(124, 58, 237, 0.25);
-      border: 1px solid rgba(167, 139, 250, 0.4);
-      color: #c4b5fd;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      padding: 3px 10px;
-      border-radius: 6px;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .banner-heading {
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: clamp(1.25rem, 2.3vw, 1.72rem);
-      font-weight: 700;
-      color: var(--heading);
-      line-height: 1.25;
-      margin-bottom: 6px;
-    }
-
-    .banner-heading span {
-      color: #a78bfa;
-    }
-
-    .banner-sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-      margin-bottom: 14px;
-    }
-
-    .banner-social-row {
+      flex: 1 1 420px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      align-items: flex-start;
       gap: 8px;
     }
 
-    .social-sq-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    .mc-banner-title {
+      font-family: 'Press Start 2P', 'Chakra Petch', monospace;
+      font-size: clamp(1.05rem, 2.35vw, 1.85rem);
+      line-height: 1.45;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffffff;
+      text-shadow:
+        0 4px 0 #2e1065,
+        0 8px 0 rgba(5, 4, 12, 0.9),
+        0 0 28px rgba(167, 139, 250, 0.55);
+      user-select: none;
     }
 
-    .social-sq-btn:hover {
-      border-color: var(--hover-outline);
-      background: rgba(139, 92, 246, 0.25);
-      transform: translateY(-1px);
+    .mc-banner-title span {
+      color: #c4b5fd;
     }
 
     .banner-right-actions {
@@ -662,17 +656,18 @@
     }
 
     .banner-ip-box {
-      background: rgba(10, 8, 22, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(10, 8, 22, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
       padding: 8px 14px;
       text-align: left;
       cursor: pointer;
-      transition: border-color 0.18s ease;
+      transition: border-color 0.18s ease, transform 0.16s ease;
     }
 
     .banner-ip-box:hover {
       border-color: var(--hover-outline);
+      transform: translateY(-1px);
     }
 
     .banner-ip-label {
@@ -851,7 +846,7 @@
       gap: 20px;
     }
 
-    .card, .step-card, .staff-card, .arena-card, .rule-card, .membership-card, .media-card, .role-perk-card, .support-card {
+    .card, .step-card, .staff-card, .rule-card, .membership-card, .media-card, .role-perk-card, .support-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -956,38 +951,6 @@
     .staff-role-badge.admin { background: rgba(22, 219, 131, 0.16); color: var(--accent-bright); border: 1px solid rgba(22, 219, 131, 0.38); }
     .staff-name { font-family: 'Chakra Petch', sans-serif; font-size: 1.22rem; font-weight: 700; color: var(--heading); line-height: 1.2; }
     .staff-desc { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
-
-    .arena-card { overflow: hidden; }
-    .arena-card:hover { border-color: var(--hover-outline); background: var(--card-hover); transform: translateY(-3px); }
-    .arena-thumb { height: 225px; position: relative; border-bottom: 1px solid var(--border); overflow: hidden; }
-    .arena-thumb svg { width: 100%; height: 100%; display: block; }
-    .arena-mode-chip {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Chakra Petch', sans-serif;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(5, 8, 15, 0.84);
-      backdrop-filter: blur(6px);
-      z-index: 2;
-    }
-    .arena-mode-chip.emerald { color: #34d399; border: 1px solid rgba(52, 211, 153, 0.45); }
-    .arena-mode-chip.sky { color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.45); }
-    .arena-mode-chip.gold { color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.45); }
-    .arena-body { padding: 20px 22px 22px; }
-    .arena-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-    .arena-body h3 { font-family: 'Chakra Petch', sans-serif; font-size: 1.2rem; font-weight: 700; }
-    .arena-body h3.emerald-txt { color: #34d399; }
-    .arena-body h3.sky-txt { color: #38bdf8; }
-    .arena-body h3.gold-txt { color: #fbbf24; }
-    .arena-tag-mini { font-size: 0.74rem; font-weight: 600; color: var(--text); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); padding: 2px 9px; border-radius: 6px; }
-    .arena-body p { color: var(--muted); font-size: 0.9rem; }
 
     .cmd-mini-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
     .cmd-mini-item {
@@ -1201,6 +1164,9 @@
       .hero-center-stage { grid-template-columns: 1fr; gap: 20px; }
       .stage-side-left, .stage-side-right { justify-content: center; }
       .stats-strip, .grid-3, .compact-grid-2, .rules-grid, .cmd-mini-list { grid-template-columns: 1fr; }
+      .adventure-banner { padding: 26px 20px; }
+      .banner-mc-stage { align-items: center; text-align: center; }
+      .banner-right-actions { width: 100%; justify-content: center; }
     }
   </style>
 </head>
@@ -1224,7 +1190,6 @@
       <nav id="main-nav">
         <a href="#top">Anasayfa</a>
         <a href="#baslangic">Katıl</a>
-        <a href="#smp">Deneyim</a>
         <a href="#event">Event</a>
         <a href="#yetkililer">Yetkililer</a>
         <a href="#komutlar">Komutlar</a>
@@ -1305,31 +1270,12 @@
     <h1 class="hero-title-center">OPKAINSH <span>NETWORK</span></h1>
     <p class="hero-desc-center">Hayatta kal, geliş, PvP arenalarında savaş. Kendi hikâyeni yaz.</p>
 
-    <!-- Maceraya Başla Banner + Kristal -->
+    <!-- Minecraft Yazı Tipli Banner -->
     <div class="adventure-banner">
-      <div class="banner-watermark-text" aria-hidden="true">OPKAINSH NETWORK</div>
+      <div class="banner-mc-grid" aria-hidden="true"></div>
 
-      <div class="banner-left-content">
-        <span class="banner-pill">
-          <svg class="ui-svg-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          MACERAYA BAŞLA
-        </span>
-        <div class="banner-heading">Bugün aramıza katılın ve <span>efsanenizi</span> yazmaya başlayın</div>
-        <div class="banner-sub">Hemen bağlanın ve ilk adımınızı atın.</div>
-        <div class="banner-social-row">
-          <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="social-sq-btn" title="Discord">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-          </a>
-          <a href="#magaza" class="social-sq-btn" title="Mağaza">
-            <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-          </a>
-          <a href="#event" class="social-sq-btn" title="Event">
-            <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
-          </a>
-          <a href="#destek" class="social-sq-btn" title="Destek">
-            <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </a>
-        </div>
+      <div class="banner-mc-stage">
+        <div class="mc-banner-title">OPKAINSH <span>NETWORK</span></div>
       </div>
 
       <div class="banner-right-actions">
@@ -1423,39 +1369,6 @@
         <div class="step-number">3</div>
         <h3>Maceraya Başla</h3>
         <p>Sunucuya giriş yap, <code>/register</code> ile kaydını tamamla ve SMP dünyasında gelişmeye başla.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SMP Deneyim -->
-  <section id="smp" class="section-divider reveal-on-scroll">
-    <div class="section-kicker">TEK MOD • TAM DENEYİM • [1.19.4-1.21x]</div>
-    <div class="section-header-row">
-      <h2>SMP Deneyimi</h2>
-    </div>
-    <p class="subtitle">Klasik hayatta kalma deneyimini rekabetçi etkinliklerle birleştir.</p>
-
-    <div class="grid-3">
-      <div class="card">
-        <span class="card-icon">
-          <svg class="ui-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </span>
-        <h3>SMP Dünyası</h3>
-        <p>Kaynak topla, üssünü kur ve dünyada geliş.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon">
-          <svg class="ui-svg" viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/></svg>
-        </span>
-        <h3>PvP &amp; Etkinlikler</h3>
-        <p>Arenalarda rakiplerinle karşılaş ve ödülleri topla.</p>
-      </div>
-      <div class="card">
-        <span class="card-icon">
-          <svg class="ui-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </span>
-        <h3>Güçlü Topluluk</h3>
-        <p>Discord'a katıl, ekip başvurularını ve desteği kullan.</p>
       </div>
     </div>
   </section>
