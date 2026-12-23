@@ -829,16 +829,6 @@
       flex-shrink: 0;
     }
 
-    .active-pill {
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      color: var(--accent-bright);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
     h2 {
       font-family: 'Chakra Petch', 'Inter', sans-serif;
       font-size: clamp(1.55rem, 2.7vw, 2.05rem);
@@ -1101,6 +1091,7 @@
       gap: 8px;
     }
     .media-highlight { color: #e879f9; font-weight: 700; }
+    .media-subnote { color: var(--muted); font-size: 0.82rem; }
     .role-badge-pill {
       display: inline-flex;
       align-items: center;
@@ -1410,7 +1401,6 @@
         </div>
         <h2>Nasıl Katılırım?</h2>
       </div>
-      <span class="active-pill">3 Adım</span>
     </div>
     <p class="subtitle">Saniyeler içinde Opkainsh Network SMP dünyasına bağlan.</p>
 
@@ -1442,7 +1432,6 @@
     <div class="section-kicker">TEK MOD • TAM DENEYİM • [1.19.4-1.21x]</div>
     <div class="section-header-row">
       <h2>SMP Deneyimi</h2>
-      <span class="active-pill">Aktif</span>
     </div>
     <p class="subtitle">Klasik hayatta kalma deneyimini rekabetçi etkinliklerle birleştir.</p>
 
@@ -1483,7 +1472,6 @@
           <h2>Event Hakkında Bilgi</h2>
         </div>
       </div>
-      <span class="active-pill">Admin Kontrollü</span>
     </div>
     <p class="subtitle">Opkainsh Network sunucusunda düzenlenen özel eventlerin işleyişi, duyuru kanalları ve ödül kuralları.</p>
 
@@ -1524,7 +1512,6 @@
         </div>
         <h2>Yetkili Kadrosu</h2>
       </div>
-      <span class="active-pill">Opkainsh Ekibi</span>
     </div>
     <p class="subtitle">Sunucunun düzeni, gelişimi ve oyuncu deneyimi için görev yapan yönetim kadromuz.</p>
 
@@ -1778,12 +1765,12 @@
       <div class="media-card">
         <h3>
           <svg class="ui-svg-sm" style="color: #e879f9;" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
-          Media Rank Şartları
+          Media Rank <span class="media-subnote">(1 şart yeterli)</span>
         </h3>
         <ul class="rule-list">
           <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span><strong class="media-highlight">25+</strong> ortalama canlı izleyici</span></li>
-          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>YouTube: <strong class="media-highlight">2K</strong> görüntülenme</span></li>
-          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>TikTok / Shorts: <strong class="media-highlight">5K</strong> görüntülenme</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>YouTube: <strong class="media-highlight">1K</strong> görüntülenme</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>TikTok / Shorts: <strong class="media-highlight">3K</strong> görüntülenme</span></li>
         </ul>
       </div>
       <div class="media-card">
@@ -1792,9 +1779,13 @@
           Kurallar &amp; Süre
         </h3>
         <ul class="rule-list">
-          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>İçerik <strong>OpkainshNW</strong>'de olmalı; IP ve Analytics görünmeli</span></li>
-          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Ranklar <strong>30 gün</strong> geçerli; 30 dk yayın veya haftada 1 video şartı var</span></li>
-          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Lootdrop geçerli değildir</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>İçerik <strong>OpkainshNW</strong>'de olmalı</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Videoda IP görünmeli</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Analytics gösterilmelidir</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Ranklar <strong>30 gün</strong> geçerlidir</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>En az 30 dakika yayın açmak</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Video veya yayın hangi oyun modunda yapıldıysa, Media rankı o oyun modunda alırsınız</span></li>
+          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Her hafta en az 1 video paylaşmanız gerekmektedir <span class="media-subnote">(Video izlenmeleri önemli değildir)</span></span></li>
         </ul>
       </div>
     </div>
@@ -1806,7 +1797,7 @@
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
             MEDYA ROLÜ
           </span>
-          <div class="role-summary-banner"><strong>VIP</strong> üyeliğindeki tüm oyun içi özellikler dahil.</div>
+          <div class="role-summary-banner">⭐ SMP medyaları <strong>VIP</strong> rankını kazanır!</div>
           <ul class="rule-list">
             <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span><code>/craft</code>, 5 ihale hakkı, 3 ev hakkı ve VIP kit erişimi</span></li>
             <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel Medya etiketi</span></li>
