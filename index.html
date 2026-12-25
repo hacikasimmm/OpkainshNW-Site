@@ -226,7 +226,6 @@
       display: block;
     }
 
-    /* Yeni Dokunma Hissiyatlı Menü Butonları */
     nav {
       display: flex;
       align-items: center;
@@ -508,6 +507,11 @@
       font-weight: 700;
     }
 
+    .stage-card-sub.copied-warn {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
     .hero-main-logo {
       width: 215px;
       height: 215px;
@@ -545,7 +549,6 @@
       font-size: 0.98rem;
     }
 
-    /* Yeni Minecraft Fonlu Şık Banner */
     .adventure-banner {
       max-width: 1060px;
       margin: 0 auto;
@@ -1146,6 +1149,7 @@
 
     .copy-toast.show { opacity: 1; transform: translateY(0); }
     .copy-toast.toast-success { border-color: rgba(34, 197, 94, 0.75); color: #4ade80; }
+    .copy-toast.toast-warn { border-color: rgba(251, 191, 36, 0.75); color: #fcd34d; }
 
     @media (max-width: 1120px) {
       .menu-toggle { display: inline-flex; }
@@ -1206,7 +1210,7 @@
         <span>ÇEVRİMİÇİ: <strong id="top-online-count">-</strong></span>
       </div>
 
-      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="top-btn dc">
+      <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="top-btn dc">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
         </svg>
@@ -1214,7 +1218,7 @@
       </a>
 
       <button type="button" class="top-btn ip" onclick="kopyalaIP()">
-        <span id="top-ip-btn-text">OPKAINSHSMP.DPDNS.ORG</span>
+        <span id="top-ip-btn-text" data-ip-upper></span>
       </button>
 
       <button type="button" class="menu-toggle" id="menu-toggle-btn" aria-label="Menü">
@@ -1240,7 +1244,7 @@
               <span class="stage-card-title">ŞİMDİ OYNA</span>
               <span class="stage-count-pill purple" id="hero-player-badge">-</span>
             </div>
-            <div class="stage-card-sub" id="simdi-oyna-sub">opkainshsmp.dpdns.org</div>
+            <div class="stage-card-sub" id="simdi-oyna-sub" data-ip-text></div>
           </div>
         </button>
       </div>
@@ -1250,7 +1254,7 @@
       </div>
 
       <div class="stage-side-right">
-        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="stage-action-card dc-card">
+        <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="stage-action-card dc-card">
           <span class="stage-card-icon dc" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
               <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
@@ -1270,7 +1274,6 @@
     <h1 class="hero-title-center">OPKAINSH <span>NETWORK</span></h1>
     <p class="hero-desc-center">Hayatta kal, geliş, PvP arenalarında savaş. Kendi hikâyeni yaz.</p>
 
-    <!-- Minecraft Yazı Tipli Banner -->
     <div class="adventure-banner">
       <div class="banner-mc-grid" aria-hidden="true"></div>
 
@@ -1285,10 +1288,10 @@
 
         <div class="banner-ip-box" onclick="kopyalaIP()">
           <div class="banner-ip-label">SUNUCU ADRESİ</div>
-          <div class="banner-ip-val">opkainshsmp.dpdns.org</div>
+          <div class="banner-ip-val" data-ip-text></div>
         </div>
 
-        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="banner-dc-cta">
+        <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="banner-dc-cta">
           Discord'a Katıl
         </a>
       </div>
@@ -1361,7 +1364,7 @@
         <h3>Sunucu IP'sini Ekle</h3>
         <p><strong>Çok Oyunculu &gt; Sunucu Ekle</strong> menüsünü aç ve aşağıdaki sunucu adresini yapıştır.</p>
         <div class="step-ip-chip" onclick="kopyalaIP()">
-          <span>opkainshsmp.dpdns.org</span>
+          <span data-ip-text></span>
           <svg class="ui-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </div>
       </div>
@@ -1560,7 +1563,7 @@
           <h2>Üyelikler</h2>
         </div>
       </div>
-      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="store-top-link">
+      <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="store-top-link">
         Discord mağazasına git
         <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
@@ -1590,7 +1593,7 @@
         </div>
         <div>
           <div class="price-text">30.000 Cowoncy</div>
-          <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
+          <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
             Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -1619,7 +1622,7 @@
         </div>
         <div>
           <div class="price-text">50.000 Cowoncy</div>
-          <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
+          <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
             Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -1648,7 +1651,7 @@
         </div>
         <div>
           <div class="price-text">100.000 Cowoncy</div>
-          <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
+          <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
             Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
@@ -1667,7 +1670,7 @@
         </div>
         <h2>Media Şartları &amp; Rol Ayrıcalıkları</h2>
       </div>
-      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="store-top-link">
+      <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="store-top-link">
         Discord'dan Başvur
         <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
@@ -1716,7 +1719,7 @@
             <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel Medya etiketi</span></li>
           </ul>
         </div>
-        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
+        <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
           Media Başvurusu
           <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -1734,7 +1737,7 @@
             <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel Booster etiketi ve VIP + MVIP + PVIP kit erişimleri</span></li>
           </ul>
         </div>
-        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
+        <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
           Discord'da Boostla
           <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -1763,7 +1766,7 @@
           <h3>Destek Talebi</h3>
           <p>Hesap, mağaza veya oyun içi sorunların için ekibimize hızlıca ulaş.</p>
         </div>
-        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
+        <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
           Talep Oluştur
           <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -1777,7 +1780,7 @@
           <h3>Hile &amp; Kural İhlali</h3>
           <p>Kural ihlali yapan oyuncuları kanıtlarınla birlikte bildir.</p>
         </div>
-        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
+        <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
           Bildirim Gönder
           <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -1791,7 +1794,7 @@
           <h3>Ekip &amp; Medya Başvurusu</h3>
           <p>Opkainsh Network yetkili kadrosuna veya medya ekibine katılmak için başvur.</p>
         </div>
-        <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
+        <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="support-action">
           Başvuru Yap
           <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
         </a>
@@ -1803,13 +1806,13 @@
   <footer>
     <div>© 2026 Opkainsh Network. Tüm hakları saklıdır.</div>
     <div class="footer-right">
-      <a href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="footer-dc-icon-link" title="Discord'a Git" aria-label="Discord'a Git">
+      <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="footer-dc-icon-link" title="Discord'a Git" aria-label="Discord'a Git">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
         </svg>
       </a>
       <span class="footer-ip" onclick="kopyalaIP()">
-        <span>opkainshsmp.dpdns.org</span>
+        <span data-ip-text></span>
         <svg class="ui-svg-sm" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
       </span>
     </div>
@@ -1817,10 +1820,27 @@
 
   <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">
     <span id="copy-toast-icon"></span>
-    <span id="copy-toast-text">opkainshsmp.dpdns.org kopyalandı</span>
+    <span id="copy-toast-text"></span>
   </div>
 
   <script>
+    const SERVER_IP = 'opkainshsmp.dpdns.org';
+    const DISCORD_INVITE_CODE = 'DJ2zbvnbMv';
+    const DISCORD_INVITE_URL = `https://discord.gg/${DISCORD_INVITE_CODE}`;
+    const POLL_INTERVAL_MS = 25000;
+
+    (function sabitleriUygula() {
+      document.querySelectorAll('[data-ip-text]').forEach((el) => {
+        el.textContent = SERVER_IP;
+      });
+      document.querySelectorAll('[data-ip-upper]').forEach((el) => {
+        el.textContent = SERVER_IP.toUpperCase();
+      });
+      document.querySelectorAll('[data-discord-link]').forEach((el) => {
+        el.setAttribute('href', DISCORD_INVITE_URL);
+      });
+    })();
+
     (function parcacikBaslat() {
       const canvas = document.getElementById('bg-particles-canvas');
       if (!canvas) return;
@@ -1862,6 +1882,7 @@
     ];
 
     const checkSvgMarkup = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    const warnSvgMarkup = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
 
     function sayfayiYenile() {
       cevrimiciSayisiniYaz('-');
@@ -1870,36 +1891,70 @@
       window.location.replace(u.toString());
     }
 
-    function toastGoster(msg, basariliYesil = false) {
+    function toastGoster(msg, durum = 'default') {
       const el = document.getElementById('copy-toast');
       const iconEl = document.getElementById('copy-toast-icon');
       const textEl = document.getElementById('copy-toast-text');
       if (!el || !textEl) return;
       textEl.textContent = msg;
-      if (iconEl) iconEl.innerHTML = basariliYesil ? checkSvgMarkup : '';
-      el.classList.toggle('toast-success', Boolean(basariliYesil));
+      el.classList.remove('toast-success', 'toast-warn');
+      if (iconEl) {
+        if (durum === 'success') iconEl.innerHTML = checkSvgMarkup;
+        else if (durum === 'warn') iconEl.innerHTML = warnSvgMarkup;
+        else iconEl.innerHTML = '';
+      }
+      if (durum === 'success') el.classList.add('toast-success');
+      if (durum === 'warn') el.classList.add('toast-warn');
       el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        el.classList.remove('show');
-        el.classList.remove('toast-success');
-      }, 2500);
+        el.classList.remove('show', 'toast-success', 'toast-warn');
+      }, 2600);
     }
 
-    function simdiOynaKopyala() {
-      const ip = 'opkainshsmp.dpdns.org';
-      navigator.clipboard?.writeText(ip).catch(() => {});
+    async function panoyaKopyala(txt) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(txt);
+          return true;
+        } catch (_) {}
+      }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return Boolean(ok);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function simdiOynaKopyala() {
+      const ok = await panoyaKopyala(SERVER_IP);
       const subEl = document.getElementById('simdi-oyna-sub');
       if (subEl) {
-        subEl.classList.add('copied-green');
-        subEl.innerHTML = `${checkSvgMarkup}<span>Kopyalandı</span>`;
+        subEl.classList.remove('copied-green', 'copied-warn');
+        if (ok) {
+          subEl.classList.add('copied-green');
+          subEl.innerHTML = `${checkSvgMarkup}<span>Kopyalandı</span>`;
+          toastGoster(`${SERVER_IP} panoya kopyalandı`, 'success');
+        } else {
+          subEl.classList.add('copied-warn');
+          subEl.textContent = 'Elle kopyala';
+          toastGoster(`Kopyalanamadı: ${SERVER_IP}`, 'warn');
+        }
         if (simdiOynaTimer) clearTimeout(simdiOynaTimer);
         simdiOynaTimer = setTimeout(() => {
-          subEl.classList.remove('copied-green');
-          subEl.textContent = ip;
-        }, 2200);
+          subEl.classList.remove('copied-green', 'copied-warn');
+          subEl.textContent = SERVER_IP;
+        }, 2400);
       }
-      toastGoster('Kopyalandı', true);
     }
 
     function kristalTikla() {
@@ -1913,15 +1968,16 @@
       kristalIdx++;
     }
 
-    function kopyalaMetin(txt) {
-      navigator.clipboard?.writeText(txt).catch(() => {});
-      toastGoster(`${txt} kopyalandı`, true);
+    async function kopyalaMetin(txt) {
+      const ok = await panoyaKopyala(txt);
+      if (ok) toastGoster(`${txt} kopyalandı`, 'success');
+      else toastGoster(`Kopyalanamadı: ${txt}`, 'warn');
     }
 
-    function kopyalaIP() {
-      const ip = 'opkainshsmp.dpdns.org';
-      navigator.clipboard?.writeText(ip).catch(() => {});
-      toastGoster(`${ip} kopyalandı`, true);
+    async function kopyalaIP() {
+      const ok = await panoyaKopyala(SERVER_IP);
+      if (ok) toastGoster(`${SERVER_IP} kopyalandı`, 'success');
+      else toastGoster(`IP kopyalanamadı: ${SERVER_IP}`, 'warn');
     }
 
     const menuToggleBtn = document.getElementById('menu-toggle-btn');
@@ -1960,20 +2016,20 @@
     }
 
     async function canliVerileriGuncelle() {
-      const ip = 'opkainshsmp.dpdns.org';
       const cb = Date.now();
+      const encIp = encodeURIComponent(SERVER_IP);
 
       const mcSorgular = [
-        zamanAsimliFetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(ip)}?_cb=${cb}`)
+        zamanAsimliFetch(`https://api.mcstatus.io/v2/status/java/${encIp}?_cb=${cb}`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => (d && d.online === true && typeof d.players?.online === 'number' ? d.players.online : null)),
-        zamanAsimliFetch(`https://api.mcsrvstat.us/3/${encodeURIComponent(ip)}?_cb=${cb}`)
+        zamanAsimliFetch(`https://api.mcsrvstat.us/3/${encIp}?_cb=${cb}`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => (d && d.online === true && typeof d.players?.online === 'number' ? d.players.online : null)),
-        zamanAsimliFetch(`https://api.mcsrvstat.us/2/${encodeURIComponent(ip)}?_cb=${cb}`)
+        zamanAsimliFetch(`https://api.mcsrvstat.us/2/${encIp}?_cb=${cb}`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => (d && d.online === true && typeof d.players?.online === 'number' ? d.players.online : null)),
-        zamanAsimliFetch(`https://mcapi.us/server/status?ip=${encodeURIComponent(ip)}&_cb=${cb}`)
+        zamanAsimliFetch(`https://mcapi.us/server/status?ip=${encIp}&_cb=${cb}`)
           .then((r) => (r.ok ? r.json() : null))
           .then((d) => (d && d.online === true && typeof d.players?.now === 'number' ? d.players.now : null))
       ];
@@ -1990,7 +2046,7 @@
       }
 
       try {
-        const dcRes = await zamanAsimliFetch(`https://discord.com/api/v10/invites/DJ2zbvnbMv?with_counts=true&_cb=${cb}`);
+        const dcRes = await zamanAsimliFetch(`https://discord.com/api/v10/invites/${DISCORD_INVITE_CODE}?with_counts=true&_cb=${cb}`);
         if (dcRes.ok) {
           const dcData = await dcRes.json();
           const members = typeof dcData?.approximate_member_count === 'number' ? dcData.approximate_member_count : null;
@@ -2002,7 +2058,12 @@
 
     cevrimiciSayisiniYaz('-');
     canliVerileriGuncelle();
-    setInterval(canliVerileriGuncelle, 5000);
+    const pollTimer = setInterval(() => {
+      if (!document.hidden) canliVerileriGuncelle();
+    }, POLL_INTERVAL_MS);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) canliVerileriGuncelle();
+    });
   </script>
 </body>
 </html>
