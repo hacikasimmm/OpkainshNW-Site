@@ -542,15 +542,6 @@
       color: #a78bfa;
     }
 
-    .hero-title-center.crystal-flash {
-      animation: titleGlowPulse 0.9s ease;
-    }
-
-    @keyframes titleGlowPulse {
-      0%, 100% { text-shadow: none; }
-      50% { text-shadow: 0 0 28px rgba(22, 219, 131, 0.7), 0 0 54px rgba(168, 85, 247, 0.75); }
-    }
-
     .hero-desc-center {
       color: var(--muted);
       max-width: 560px;
@@ -576,18 +567,6 @@
       gap: 24px;
       flex-wrap: wrap;
       box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    .adventure-banner.anchor-shake {
-      animation: bannerQuake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-    }
-
-    @keyframes bannerQuake {
-      0%, 100% { transform: translate3d(0, 0, 0); }
-      20% { transform: translate3d(-6px, 3px, 0); }
-      40% { transform: translate3d(6px, -3px, 0); }
-      60% { transform: translate3d(-4px, -2px, 0); }
-      80% { transform: translate3d(4px, 2px, 0); }
     }
 
     .banner-mc-grid {
@@ -637,98 +616,7 @@
       flex-wrap: wrap;
     }
 
-    /* Anchor Şarj Butonu */
-    .anchor-charge-wrap {
-      position: relative;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .anchor-banner-btn {
-      --charge: 0;
-      position: relative;
-      width: 54px;
-      height: 54px;
-      border-radius: 13px;
-      background: rgba(15, 12, 30, 0.92);
-      border: 1px solid rgba(96, 165, 250, 0.45);
-      color: #93c5fd;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: visible;
-      box-shadow: 0 0 calc(8px + var(--charge) * 6px) rgba(56, 189, 248, calc(0.15 + var(--charge) * 0.14));
-      transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .anchor-banner-btn:hover {
-      border-color: var(--hover-outline);
-      transform: translateY(-2px);
-    }
-
-    .anchor-banner-btn[data-charges="1"] { color: #60a5fa; border-color: rgba(96, 165, 250, 0.72); }
-    .anchor-banner-btn[data-charges="2"] { color: #38bdf8; border-color: rgba(56, 189, 248, 0.85); }
-    .anchor-banner-btn[data-charges="3"] { color: #c084fc; border-color: rgba(192, 132, 252, 0.9); }
-    .anchor-banner-btn[data-charges="4"] { color: #f472b6; border-color: rgba(244, 114, 182, 0.95); }
-
-    .anchor-banner-btn.anchor-blast {
-      animation: anchorDetonate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes anchorDetonate {
-      0% { transform: scale(1); color: #ffffff; }
-      25% { transform: scale(1.36) rotate(-10deg); box-shadow: 0 0 42px rgba(244, 114, 182, 0.95), 0 0 70px rgba(124, 58, 237, 0.85); }
-      60% { transform: scale(0.88) rotate(8deg); }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
-    .anchor-shock-ring {
-      position: absolute;
-      inset: -6px;
-      border-radius: 18px;
-      border: 2px solid #f472b6;
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .anchor-banner-btn.anchor-blast .anchor-shock-ring {
-      animation: shockExpand 0.72s ease-out forwards;
-    }
-
-    @keyframes shockExpand {
-      0% { transform: scale(0.85); opacity: 0.95; }
-      100% { transform: scale(2.4); opacity: 0; border-color: #22d3ee; }
-    }
-
-    .anchor-meter {
-      display: flex;
-      gap: 3px;
-    }
-
-    .anchor-meter i {
-      display: block;
-      width: 8px;
-      height: 4px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.25);
-      transition: background 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .anchor-meter i.lit {
-      background: #38bdf8;
-      box-shadow: 0 0 6px #38bdf8;
-    }
-
-    .anchor-meter i.lit-hot {
-      background: #f472b6;
-      box-shadow: 0 0 8px #f472b6;
-    }
-
     .crystal-banner-btn {
-      position: relative;
       width: 52px;
       height: 52px;
       border-radius: 13px;
@@ -760,10 +648,6 @@
       animation: crystalPopSpin 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .crystal-banner-btn.crystal-warp {
-      animation: crystalWarpSpin 0.8s ease;
-    }
-
     @keyframes crystalPopSpin {
       0% { transform: scale(1) rotate(0deg); }
       35% {
@@ -772,15 +656,6 @@
       }
       70% { transform: scale(0.94) rotate(-10deg); }
       100% { transform: scale(1) rotate(0deg); }
-    }
-
-    @keyframes crystalWarpSpin {
-      0% { transform: scale(1) rotate(0deg); }
-      50% {
-        transform: scale(1.34) rotate(360deg);
-        box-shadow: 0 0 44px rgba(56, 189, 248, 0.85), 0 0 64px rgba(22, 219, 131, 0.65);
-      }
-      100% { transform: scale(1) rotate(360deg); }
     }
 
     .banner-ip-box {
@@ -1012,6 +887,91 @@
 
     .card p, .step-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.6; }
 
+    /* Event Bölümü Ek Detaylar */
+    .event-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .event-card-top .card-icon {
+      margin-bottom: 0;
+    }
+    .event-pill {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(124, 58, 237, 0.16);
+      color: #ddd6fe;
+    }
+    .event-pill.reward {
+      border-color: rgba(234, 179, 8, 0.45);
+      background: rgba(234, 179, 8, 0.14);
+      color: #fde047;
+    }
+    .event-pill.live {
+      border-color: rgba(88, 101, 242, 0.5);
+      background: rgba(88, 101, 242, 0.2);
+      color: #c7d2fe;
+    }
+    .event-flow-banner {
+      margin-top: 20px;
+      background: linear-gradient(120deg, rgba(124, 58, 237, 0.16), rgba(14, 12, 29, 0.94) 55%, rgba(22, 219, 131, 0.1));
+      border: 1px solid rgba(167, 139, 250, 0.34);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .event-flow-steps {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .event-flow-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--sub-surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .event-flow-step strong {
+      color: #c4b5fd;
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .event-dc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--discord);
+      color: #ffffff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      transition: background 0.18s ease, transform 0.16s ease;
+    }
+    .event-dc-btn:hover {
+      background: var(--discord-hover);
+      transform: translateY(-1px);
+    }
+
     .step-card { padding: 24px; }
     .step-number {
       display: inline-flex;
@@ -1128,7 +1088,7 @@
     .store-top-link { color: #c4b5fd; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
     .store-top-link:hover { color: var(--heading); }
 
-    /* Süslü VIP / MVIP / PVIP Kartları */
+    /* Süslemeli VIP Mağaza Kartları */
     .membership-card {
       position: relative;
       overflow: hidden;
@@ -1137,6 +1097,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 22px;
+      background: linear-gradient(165deg, rgba(20, 17, 42, 0.96), var(--card) 52%, rgba(9, 8, 20, 0.98));
     }
     .membership-card::before {
       content: "";
@@ -1145,34 +1106,68 @@
       height: 3px;
       opacity: 0.85;
     }
-    .membership-card.tier-vip::before { background: linear-gradient(90deg, transparent, var(--vip), transparent); }
-    .membership-card.tier-mvip::before { background: linear-gradient(90deg, transparent, var(--mvip), transparent); }
-    .membership-card.tier-pvip::before { background: linear-gradient(90deg, transparent, var(--pvip), #f472b6, transparent); }
-
-    .membership-card:hover { transform: translateY(-4px) scale(1.015); border-color: var(--hover-outline); background: var(--card-hover); }
-    .membership-card.tier-vip:hover { box-shadow: 0 14px 36px rgba(234, 179, 8, 0.18); }
-    .membership-card.tier-mvip:hover { box-shadow: 0 14px 36px rgba(22, 219, 131, 0.2); }
-    .membership-card.tier-pvip:hover { box-shadow: 0 14px 36px rgba(168, 85, 247, 0.28); }
-
+    .membership-card.tier-vip {
+      border-color: rgba(234, 179, 8, 0.34);
+    }
+    .membership-card.tier-vip::before {
+      background: linear-gradient(90deg, transparent, #eab308, #fde047, transparent);
+    }
+    .membership-card.tier-vip:hover {
+      box-shadow: 0 14px 36px rgba(234, 179, 8, 0.18);
+    }
+    .membership-card.tier-mvip {
+      border-color: rgba(22, 219, 131, 0.52);
+      box-shadow: 0 10px 30px rgba(22, 219, 131, 0.12);
+    }
+    .membership-card.tier-mvip::before {
+      background: linear-gradient(90deg, transparent, #16db83, #6ee7b7, transparent);
+    }
+    .membership-card.tier-mvip:hover {
+      box-shadow: 0 16px 40px rgba(22, 219, 131, 0.25);
+    }
+    .membership-card.tier-pvip {
+      border-color: rgba(168, 85, 247, 0.44);
+    }
+    .membership-card.tier-pvip::before {
+      background: linear-gradient(90deg, transparent, #a855f7, #e879f9, transparent);
+    }
+    .membership-card.tier-pvip:hover {
+      box-shadow: 0 16px 40px rgba(168, 85, 247, 0.24);
+    }
+    .membership-card:hover {
+      transform: translateY(-4px) scale(1.015);
+      border-color: var(--hover-outline);
+      background: linear-gradient(165deg, rgba(29, 24, 58, 0.98), var(--card-hover) 55%, rgba(12, 10, 28, 0.99));
+    }
     .tier-header-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
     .tier-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 8px; font-family: 'Chakra Petch', sans-serif; font-size: 0.84rem; font-weight: 700; }
     .tier-badge.vip { background: rgba(234, 179, 8, 0.15); color: var(--vip); border: 1px solid rgba(234, 179, 8, 0.4); }
     .tier-badge.mvip { background: rgba(22, 219, 131, 0.15); color: var(--mvip); border: 1px solid rgba(22, 219, 131, 0.4); }
     .tier-badge.pvip { background: rgba(168, 85, 247, 0.15); color: var(--pvip); border: 1px solid rgba(168, 85, 247, 0.4); }
-
-    .tier-tag-pill {
+    .tier-tag-popular {
       font-family: 'Chakra Petch', sans-serif;
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 3px 9px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(22, 219, 131, 0.18);
+      color: #6ee7b7;
+      border: 1px solid rgba(22, 219, 131, 0.45);
+    }
+    .tier-tag-apex {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
       border-radius: 999px;
       background: rgba(168, 85, 247, 0.18);
-      border: 1px solid rgba(192, 132, 252, 0.5);
       color: #e9d5ff;
+      border: 1px solid rgba(168, 85, 247, 0.45);
     }
-
     .membership-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
 
     .perks-box {
@@ -1191,16 +1186,9 @@
     .perks-list { list-style: none; display: grid; gap: 5px; font-size: 0.83rem; }
     .perks-list li { display: flex; align-items: center; gap: 7px; }
 
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .price-text { font-family: 'Chakra Petch', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--heading); }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .price-text { font-family: 'Chakra Petch', sans-serif; font-size: 1.48rem; font-weight: 700; color: var(--heading); }
     .price-sub { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-
     .buy-btn {
       width: 100%;
       background: var(--play-purple);
@@ -1213,9 +1201,24 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: background 0.18s ease, transform 0.15s ease;
+      transition: background 0.18s ease, transform 0.16s ease, box-shadow 0.18s ease;
     }
     .buy-btn:hover { background: var(--play-purple-hover); transform: translateY(-1px); }
+    .buy-btn.mvip-btn {
+      background: linear-gradient(90deg, #059669, #16db83);
+      color: #05110b;
+      box-shadow: 0 6px 20px rgba(22, 219, 131, 0.25);
+    }
+    .buy-btn.mvip-btn:hover { filter: brightness(1.06); }
+    .buy-btn.pvip-btn {
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      box-shadow: 0 6px 20px rgba(168, 85, 247, 0.25);
+    }
+    .buy-btn.pvip-btn:hover { filter: brightness(1.08); }
+
+    @media (hover: none) {
+      .perks-box { max-height: 320px; opacity: 1; }
+    }
 
     .compact-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .media-card, .role-perk-card { padding: 18px; }
@@ -1317,13 +1320,12 @@
       transform: translateY(12px);
       pointer-events: none;
       transition: opacity 0.22s ease, transform 0.22s ease;
-      max-width: 360px;
+      max-width: 340px;
     }
 
     .copy-toast.show { opacity: 1; transform: translateY(0); }
     .copy-toast.toast-success { border-color: rgba(34, 197, 94, 0.75); color: #4ade80; }
     .copy-toast.toast-warn { border-color: rgba(251, 191, 36, 0.75); color: #fcd34d; }
-    .copy-toast.toast-blast { border-color: rgba(244, 114, 182, 0.9); color: #f9a8d4; box-shadow: 0 0 28px rgba(244, 114, 182, 0.35); }
 
     @media (max-width: 1120px) {
       .menu-toggle { display: inline-flex; }
@@ -1445,10 +1447,10 @@
       </div>
     </div>
 
-    <h1 class="hero-title-center" id="hero-title">OPKAINSH <span>NETWORK</span></h1>
+    <h1 class="hero-title-center">OPKAINSH <span>NETWORK</span></h1>
     <p class="hero-desc-center">Hayatta kal, geliş, PvP arenalarında savaş. Kendi hikâyeni yaz.</p>
 
-    <div class="adventure-banner" id="adventure-banner">
+    <div class="adventure-banner">
       <div class="banner-mc-grid" aria-hidden="true"></div>
 
       <div class="banner-mc-stage">
@@ -1456,21 +1458,7 @@
       </div>
 
       <div class="banner-right-actions">
-        <div class="anchor-charge-wrap">
-          <button type="button" class="anchor-banner-btn" id="anchor-btn" data-charges="0" onclick="anchorTikla()" title="Anchor Şarj Et (5. tıklamada patlar)">
-            <span class="anchor-shock-ring" aria-hidden="true"></span>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="5" r="3"/>
-              <line x1="12" y1="8" x2="12" y2="21"/>
-              <path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
-            </svg>
-          </button>
-          <div class="anchor-meter" id="anchor-meter" aria-hidden="true">
-            <i></i><i></i><i></i><i></i><i></i>
-          </div>
-        </div>
-
-        <button type="button" class="crystal-banner-btn" id="crystal-btn" onclick="kristalTikla()" title="Kristale Tıkla (Her seferinde farklı etki)">
+        <button type="button" class="crystal-banner-btn" id="crystal-btn" onclick="kristalTikla()" title="Kristale Tıkla">
           <img src="crystal.png" alt="Kristal" />
         </button>
 
@@ -1564,7 +1552,7 @@
     </div>
   </section>
 
-  <!-- Event Hakkında Bilgi -->
+  <!-- Event Hakkında Bilgi (Düzenlendi) -->
   <section id="event" class="section-divider reveal-on-scroll">
     <div class="section-header-row">
       <div class="section-title-group">
@@ -1577,32 +1565,53 @@
         </div>
       </div>
     </div>
-    <p class="subtitle">Opkainsh Network sunucusunda düzenlenen özel eventlerin işleyişi, duyuru kanalları ve ödül kuralları.</p>
+    <p class="subtitle">Opkainsh Network'te düzenlenen eventlerin yönetim düzeni, ödül havuzu ve duyuru akışı.</p>
 
     <div class="grid-3">
       <div class="card">
-        <span class="card-icon">
-          <svg class="ui-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-        </span>
+        <div class="event-card-top">
+          <span class="card-icon">
+            <svg class="ui-svg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          </span>
+          <span class="event-pill">Yetkili Kontrolü</span>
+        </div>
         <h3>Sadece Adminler Başlatır</h3>
-        <p>Sunucudaki tüm eventler yalnızca yetkili admin kadrosu tarafından başlatılır ve yönetilir; oyuncular kendi başına event açamaz.</p>
+        <p>Tüm eventler yalnızca yetkili admin kadrosu tarafından açılır, alan/kurallar denetlenir ve adil biçimde sonlandırılır; oyuncu kaynaklı event başlatılamaz.</p>
       </div>
 
       <div class="card">
-        <span class="card-icon">
-          <svg class="ui-svg" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
-        </span>
+        <div class="event-card-top">
+          <span class="card-icon">
+            <svg class="ui-svg" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+          </span>
+          <span class="event-pill reward">Özel Ödüller</span>
+        </div>
         <h3>Belirli Ödüller Kazanılır</h3>
-        <p>Eventlerde dereceye giren veya görevi tamamlayan oyunculara önceden belirlenen özel eşya, kasa veya oyun içi ödüller verilir.</p>
+        <p>Sıralamaya giren veya görev şartını tamamlayan oyunculara etkinlik öncesi netleşen özel eşyalar, kasalar ya da oyun içi ödüller teslim edilir.</p>
       </div>
 
       <div class="card">
-        <span class="card-icon">
-          <svg class="ui-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-        </span>
+        <div class="event-card-top">
+          <span class="card-icon">
+            <svg class="ui-svg" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span>
+          <span class="event-pill live">Canlı Duyuru</span>
+        </div>
         <h3>Discord Üzerinden Duyuru</h3>
-        <p>Event saati, kuralları ve katılım detayları etkinlik başlamadan önce resmi <strong>Discord</strong> sunucumuz üzerinden duyurulur.</p>
+        <p>Saat, katılım şartları, arena/bölge bilgisi ve olası ertelemeler etkinlikten önce resmi <strong>Discord</strong> sunucumuzda paylaşılır.</p>
       </div>
+    </div>
+
+    <div class="event-flow-banner">
+      <div class="event-flow-steps">
+        <span class="event-flow-step"><strong>1.</strong> Duyuru</span>
+        <span class="event-flow-step"><strong>2.</strong> Admin Başlatır</span>
+        <span class="event-flow-step"><strong>3.</strong> Ödül Dağıtımı</span>
+      </div>
+      <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="event-dc-btn">
+        Event Duyurularını Gör
+        <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
     </div>
   </section>
 
@@ -1739,7 +1748,7 @@
     </div>
   </section>
 
-  <!-- Mağaza -->
+  <!-- Mağaza (Düzenlendi & Süslendi) -->
   <section id="magaza" class="section-divider reveal-on-scroll">
     <div class="section-header-row">
       <div class="section-title-group">
@@ -1747,8 +1756,8 @@
           <svg class="ui-svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
         </div>
         <div>
-          <div class="section-kicker" style="margin-bottom: 4px;">COWONCY MAĞAZASI</div>
-          <h2>Üyelikler</h2>
+          <div class="section-kicker" style="margin-bottom: 4px;">COWONCY MAĞAZASI • SMP RÜTBELERİ</div>
+          <h2>VIP Mağaza</h2>
         </div>
       </div>
       <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="store-top-link">
@@ -1756,23 +1765,22 @@
         <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
-    <p class="subtitle">SMP ayrıcalıklarını Discord üzerinden satın al. Ayrıcalıkları görmek için kartın üzerine gel.</p>
+    <p class="subtitle">Cowoncy bakiyenle SMP rütbelerini aç. Ayrıcalıkları görmek için kartın üzerine gel veya dokun.</p>
 
     <div class="grid-3">
-      <div class="membership-card tier-vip">
+      <div class="membership-card tier-vip" tabindex="0">
         <div>
           <div class="tier-header-row">
             <span class="tier-badge vip">
               <svg class="ui-svg-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               VIP
             </span>
-            <span class="tier-tag-pill" style="background: rgba(234,179,8,0.14); border-color: rgba(234,179,8,0.4); color: #fde047;">BAŞLANGIÇ</span>
           </div>
-          <p class="membership-desc">SMP'de sarı VIP etiketi ve temel mağaza ayrıcalıkları.</p>
+          <p class="membership-desc">SMP'de altın VIP etiketi ve temel mağaza ayrıcalıkları.</p>
           <div class="perks-box">
             <div class="perks-title">VIP Ayrıcalıkları</div>
             <ul class="perks-list">
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft komutu</span></li>
+              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span><code>/craft</code> komutu</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 5 eşya satışa koyma hakkı</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel VIP tagı</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>3 adet ev hakkı</span></li>
@@ -1782,30 +1790,30 @@
         </div>
         <div>
           <div class="price-row">
-            <span class="price-text">30.000 Cowoncy</span>
-            <span class="price-sub">30 Gün</span>
+            <div class="price-text">30.000 Cowoncy</div>
+            <span class="price-sub">Başlangıç</span>
           </div>
           <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
-            Satın Al
+            VIP Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </div>
 
-      <div class="membership-card tier-mvip">
+      <div class="membership-card tier-mvip" tabindex="0">
         <div>
           <div class="tier-header-row">
             <span class="tier-badge mvip">
               <svg class="ui-svg-sm" viewBox="0 0 24 24"><polygon points="12 2 19 10 12 22 5 10 12 2"/></svg>
               MVIP
             </span>
-            <span class="tier-tag-pill" style="background: rgba(22,219,131,0.14); border-color: rgba(22,219,131,0.45); color: #6ee7b7;">POPÜLER</span>
+            <span class="tier-tag-popular">En Popüler</span>
           </div>
-          <p class="membership-desc">Yeşil MVIP etiketi ve genişletilmiş SMP mağaza ayrıcalıkları.</p>
+          <p class="membership-desc">Zümrüt MVIP etiketi ve genişletilmiş SMP mağaza ayrıcalıkları.</p>
           <div class="perks-box">
             <div class="perks-title">MVIP Ayrıcalıkları</div>
             <ul class="perks-list">
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft ve /anvil komutları</span></li>
+              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span><code>/craft</code> ve <code>/anvil</code> komutları</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 10 eşya satışa koyma hakkı</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel MVIP tagı</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>4 adet ev hakkı</span></li>
@@ -1815,30 +1823,30 @@
         </div>
         <div>
           <div class="price-row">
-            <span class="price-text">50.000 Cowoncy</span>
-            <span class="price-sub">30 Gün</span>
+            <div class="price-text">50.000 Cowoncy</div>
+            <span class="price-sub">Önerilen</span>
           </div>
-          <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
-            Satın Al
+          <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn mvip-btn">
+            MVIP Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
       </div>
 
-      <div class="membership-card tier-pvip">
+      <div class="membership-card tier-pvip" tabindex="0">
         <div>
           <div class="tier-header-row">
             <span class="tier-badge pvip">
               <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
               PVIP
             </span>
-            <span class="tier-tag-pill">MAKSİMUM</span>
+            <span class="tier-tag-apex">Maksimum</span>
           </div>
-          <p class="membership-desc">Mor PVIP etiketi ve üst seviye SMP mağaza ayrıcalıkları.</p>
+          <p class="membership-desc">Neon mor PVIP etiketi ve üst seviye SMP mağaza ayrıcalıkları.</p>
           <div class="perks-box">
             <div class="perks-title">PVIP Ayrıcalıkları</div>
             <ul class="perks-list">
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft, /anvil ve /ec komutları</span></li>
+              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span><code>/craft</code>, <code>/anvil</code> ve <code>/ec</code> komutları</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 15 eşya satışa koyma hakkı</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel PVIP tagı</span></li>
               <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>5 adet ev hakkı</span></li>
@@ -1848,11 +1856,11 @@
         </div>
         <div>
           <div class="price-row">
-            <span class="price-text">100.000 Cowoncy</span>
-            <span class="price-sub">30 Gün</span>
+            <div class="price-text">100.000 Cowoncy</div>
+            <span class="price-sub">Tam Paket</span>
           </div>
-          <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
-            Satın Al
+          <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn pvip-btn">
+            PVIP Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
           </a>
         </div>
@@ -2041,15 +2049,6 @@
       });
     })();
 
-    let particleBoostUntil = 0;
-    let particlePaletteIdx = 0;
-    const particlePalettes = [
-      ['rgba(167, 139, 250, 0.4)', 'rgba(22, 219, 131, 0.34)', 'rgba(96, 165, 250, 0.34)'],
-      ['rgba(56, 189, 248, 0.55)', 'rgba(244, 114, 182, 0.5)', 'rgba(167, 139, 250, 0.45)'],
-      ['rgba(250, 204, 21, 0.55)', 'rgba(22, 219, 131, 0.5)', 'rgba(168, 85, 247, 0.5)']
-    ];
-    let burstSparks = [];
-
     (function parcacikBaslat() {
       const canvas = document.getElementById('bg-particles-canvas');
       if (!canvas) return;
@@ -2058,84 +2057,40 @@
       let w = (canvas.width = window.innerWidth);
       let h = (canvas.height = window.innerHeight);
       window.addEventListener('resize', () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }, { passive: true });
-
+      const colors = ['rgba(167, 139, 250, 0.4)', 'rgba(22, 219, 131, 0.34)', 'rgba(96, 165, 250, 0.34)'];
       const pts = Array.from({ length: 24 }, (_, i) => ({
         x: Math.random() * w, y: Math.random() * h, size: 3 + Math.random() * 4,
         vy: 0.2 + Math.random() * 0.35, vx: (Math.random() - 0.5) * 0.2,
-        rot: Math.random() * Math.PI, vRot: (Math.random() - 0.5) * 0.012, idx: i
+        rot: Math.random() * Math.PI, vRot: (Math.random() - 0.5) * 0.012, color: colors[i % colors.length]
       }));
-
       function ciz() {
         ctx.clearRect(0, 0, w, h);
-        const now = Date.now();
-        const boost = now < particleBoostUntil ? 2.6 : 1;
-        const pal = particlePalettes[particlePaletteIdx % particlePalettes.length];
-
         for (const p of pts) {
-          p.y -= p.vy * boost;
-          p.x += p.vx * boost;
-          p.rot += p.vRot * boost;
+          p.y -= p.vy; p.x += p.vx; p.rot += p.vRot;
           if (p.y < -15) p.y = h + 15;
           if (p.x < -15) p.x = w + 15;
           if (p.x > w + 15) p.x = -15;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot);
-          ctx.fillStyle = pal[p.idx % pal.length];
+          ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
           ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
           ctx.restore();
-        }
-
-        if (burstSparks.length > 0) {
-          const next = [];
-          for (const s of burstSparks) {
-            s.x += s.vx;
-            s.y += s.vy;
-            s.vy += 0.14;
-            s.life -= 0.026;
-            if (s.life > 0) {
-              ctx.globalAlpha = Math.max(0, s.life);
-              ctx.fillStyle = s.color;
-              ctx.fillRect(s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
-              next.push(s);
-            }
-          }
-          ctx.globalAlpha = 1;
-          burstSparks = next;
         }
         requestAnimationFrame(ciz);
       }
       requestAnimationFrame(ciz);
     })();
 
-    function kivilcimPatlat(el, colors) {
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
-      for (let i = 0; i < 26; i++) {
-        const angle = (Math.PI * 2 * i) / 26 + (Math.random() - 0.5) * 0.25;
-        const speed = 2.6 + Math.random() * 6.5;
-        burstSparks.push({
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed - 1.5,
-          size: 4 + Math.random() * 5,
-          life: 1,
-          color: colors[i % colors.length]
-        });
-      }
-    }
-
     let toastTimer = null;
     let simdiOynaTimer = null;
-    let anchorSarj = 0;
-    let kristalMod = 0;
+    let kristalIdx = 0;
+    const kristalNotlari = [
+      'Opkainsh Kristali parladı! SMP macerası seni bekliyor.',
+      'Kolosseum ve Orman arenalarında kılıcını konuştur.',
+      'İpucu: /rtp yazarak dünyada rastgele güvenli noktaya ışınlanabilirsin.',
+      'Cowoncy biriktirerek VIP, MVIP ve PVIP rütbelerini açabilirsin.'
+    ];
 
     const checkSvgMarkup = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
     const warnSvgMarkup = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>';
-    const blastSvgMarkup = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>';
 
     function sayfayiYenile() {
       cevrimiciSayisiniYaz('-');
@@ -2150,103 +2105,19 @@
       const textEl = document.getElementById('copy-toast-text');
       if (!el || !textEl) return;
       textEl.textContent = msg;
-      el.classList.remove('toast-success', 'toast-warn', 'toast-blast');
+      el.classList.remove('toast-success', 'toast-warn');
       if (iconEl) {
         if (durum === 'success') iconEl.innerHTML = checkSvgMarkup;
         else if (durum === 'warn') iconEl.innerHTML = warnSvgMarkup;
-        else if (durum === 'blast') iconEl.innerHTML = blastSvgMarkup;
         else iconEl.innerHTML = '';
       }
       if (durum === 'success') el.classList.add('toast-success');
       if (durum === 'warn') el.classList.add('toast-warn');
-      if (durum === 'blast') el.classList.add('toast-blast');
       el.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        el.classList.remove('show', 'toast-success', 'toast-warn', 'toast-blast');
-      }, 2700);
-    }
-
-    function anchorMeterGuncelle() {
-      const btn = document.getElementById('anchor-btn');
-      const meter = document.getElementById('anchor-meter');
-      if (btn) {
-        btn.setAttribute('data-charges', String(anchorSarj));
-        btn.style.setProperty('--charge', String(anchorSarj));
-      }
-      if (meter) {
-        meter.querySelectorAll('i').forEach((bar, i) => {
-          bar.classList.remove('lit', 'lit-hot');
-          if (i < anchorSarj) {
-            bar.classList.add(anchorSarj >= 4 ? 'lit-hot' : 'lit');
-          }
-        });
-      }
-    }
-
-    function anchorTikla() {
-      const btn = document.getElementById('anchor-btn');
-      const banner = document.getElementById('adventure-banner');
-      anchorSarj += 1;
-
-      if (anchorSarj < 5) {
-        anchorMeterGuncelle();
-        toastGoster(`Anchor şarjı: ${anchorSarj}/5`);
-        return;
-      }
-
-      // 5. tıklama: patlama efekti
-      anchorSarj = 0;
-      anchorMeterGuncelle();
-      particleBoostUntil = Date.now() + 2600;
-      particlePaletteIdx = 1;
-      kivilcimPatlat(btn, ['#38bdf8', '#f472b6', '#c084fc', '#ffffff']);
-
-      if (btn) {
-        btn.classList.remove('anchor-blast');
-        void btn.offsetWidth;
-        btn.classList.add('anchor-blast');
-      }
-      if (banner) {
-        banner.classList.remove('anchor-shake');
-        void banner.offsetWidth;
-        banner.classList.add('anchor-shake');
-      }
-      toastGoster('ANCHOR PATLADI! 5/5 şarj boşaltıldı.', 'blast');
-    }
-
-    async function kristalTikla() {
-      const btn = document.getElementById('crystal-btn');
-      const title = document.getElementById('hero-title');
-      const mod = kristalMod % 4;
-      kristalMod += 1;
-
-      if (btn) {
-        btn.classList.remove('crystal-burst', 'crystal-warp');
-        void btn.offsetWidth;
-        btn.classList.add(mod === 2 ? 'crystal-warp' : 'crystal-burst');
-      }
-
-      if (mod === 0) {
-        particlePaletteIdx += 1;
-        particleBoostUntil = Date.now() + 2200;
-        kivilcimPatlat(btn, ['#16db83', '#a855f7', '#e879f9']);
-        toastGoster('Kristal rezonansı: Arka plan paleti değişti.', 'blast');
-      } else if (mod === 1) {
-        if (title) {
-          title.classList.remove('crystal-flash');
-          void title.offsetWidth;
-          title.classList.add('crystal-flash');
-        }
-        toastGoster('Kristal parladı: Güvenli koordinat için /rtp yazabilirsin.');
-      } else if (mod === 2) {
-        kivilcimPatlat(btn, ['#38bdf8', '#22d3ee', '#ffffff']);
-        const ok = await panoyaKopyala('/rtp');
-        toastGoster(ok ? 'Kristal /rtp komutunu kopyaladı.' : 'İpucu: /rtp', ok ? 'success' : 'default');
-      } else {
-        particlePaletteIdx = 0;
-        toastGoster('Kristal dengelendi: VIP, MVIP ve PVIP 30 gün geçerli.');
-      }
+        el.classList.remove('show', 'toast-success', 'toast-warn');
+      }, 2600);
     }
 
     async function panoyaKopyala(txt) {
@@ -2292,6 +2163,17 @@
           subEl.textContent = SERVER_IP;
         }, 2400);
       }
+    }
+
+    function kristalTikla() {
+      const btn = document.getElementById('crystal-btn');
+      if (btn) {
+        btn.classList.remove('crystal-burst');
+        void btn.offsetWidth;
+        btn.classList.add('crystal-burst');
+      }
+      toastGoster(kristalNotlari[kristalIdx % kristalNotlari.length]);
+      kristalIdx++;
     }
 
     async function kopyalaMetin(txt) {
@@ -2384,7 +2266,7 @@
 
     cevrimiciSayisiniYaz('-');
     canliVerileriGuncelle();
-    setInterval(() => {
+    const pollTimer = setInterval(() => {
       if (!document.hidden) canliVerileriGuncelle();
     }, POLL_INTERVAL_MS);
     document.addEventListener('visibilitychange', () => {
