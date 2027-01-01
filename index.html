@@ -849,7 +849,7 @@
       gap: 20px;
     }
 
-    .card, .step-card, .staff-card, .rule-card, .membership-card, .media-card, .role-perk-card, .support-card {
+    .card, .step-card, .staff-card, .rule-card, .media-card, .role-perk-card, .support-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -1003,46 +1003,282 @@
     .store-top-link { color: #c4b5fd; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
     .store-top-link:hover { color: var(--heading); }
 
-    .membership-card { padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
-    .membership-card:hover { transform: scale(1.02); border-color: var(--hover-outline); background: var(--card-hover); }
-    .tier-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-    .tier-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 8px; font-family: 'Chakra Petch', sans-serif; font-size: 0.84rem; font-weight: 700; }
-    .tier-badge.vip { background: rgba(234, 179, 8, 0.15); color: var(--vip); border: 1px solid rgba(234, 179, 8, 0.4); }
-    .tier-badge.mvip { background: rgba(22, 219, 131, 0.15); color: var(--mvip); border: 1px solid rgba(22, 219, 131, 0.4); }
-    .tier-badge.pvip { background: rgba(168, 85, 247, 0.15); color: var(--pvip); border: 1px solid rgba(168, 85, 247, 0.4); }
-    .membership-desc { color: var(--muted); font-size: 0.92rem; margin-bottom: 14px; }
-
-    .perks-box {
-      background: var(--sub-surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      max-height: 0;
-      opacity: 0;
+    /* =========================================
+       YENİ SÜSLÜ & İNTERAKTİF MAĞAZA KARTLARI
+       ========================================= */
+    .membership-card {
+      position: relative;
       overflow: hidden;
-      transition: max-height 0.28s ease, opacity 0.22s ease;
+      padding: 28px 24px 24px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(165deg, rgba(20, 17, 40, 0.96) 0%, rgba(10, 8, 22, 0.98) 100%);
+      border: 1px solid var(--border);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
     }
-    .membership-card:hover .perks-box { max-height: 320px; opacity: 1; }
-    .perks-title { font-family: 'Chakra Petch', sans-serif; font-size: 0.78rem; font-weight: 700; color: var(--heading); margin-bottom: 8px; }
-    .perks-list { list-style: none; display: grid; gap: 5px; font-size: 0.83rem; }
-    .perks-list li { display: flex; align-items: center; gap: 7px; }
 
-    .price-text { font-family: 'Chakra Petch', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--heading); margin-bottom: 14px; }
+    /* Üst Parlak Renk Şeridi */
+    .membership-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      opacity: 0.9;
+    }
+
+    /* Işık Süpürme (Shimmer) Efekti */
+    .membership-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+      transform: skewX(-18deg);
+      transition: left 0.65s ease;
+      pointer-events: none;
+    }
+
+    .membership-card:hover::after {
+      left: 140%;
+    }
+
+    /* VIP (Altın) */
+    .membership-card.tier-vip {
+      background: radial-gradient(circle at 85% 0%, rgba(234, 179, 8, 0.14), transparent 55%),
+                  linear-gradient(165deg, #171326 0%, #0b0916 100%);
+      border-color: rgba(234, 179, 8, 0.28);
+    }
+    .membership-card.tier-vip::before {
+      background: linear-gradient(90deg, transparent, #facc15, #f59e0b, transparent);
+    }
+    .membership-card.tier-vip:hover {
+      transform: translateY(-6px);
+      border-color: rgba(250, 204, 21, 0.72);
+      box-shadow: 0 18px 40px rgba(234, 179, 8, 0.18), 0 0 28px rgba(234, 179, 8, 0.14);
+    }
+
+    /* MVIP (Zümrüt Yeşili) */
+    .membership-card.tier-mvip {
+      background: radial-gradient(circle at 85% 0%, rgba(22, 219, 131, 0.15), transparent 55%),
+                  linear-gradient(165deg, #101e26 0%, #090e16 100%);
+      border-color: rgba(22, 219, 131, 0.34);
+    }
+    .membership-card.tier-mvip::before {
+      background: linear-gradient(90deg, transparent, #16db83, #10b981, transparent);
+    }
+    .membership-card.tier-mvip:hover {
+      transform: translateY(-6px);
+      border-color: rgba(22, 219, 131, 0.8);
+      box-shadow: 0 18px 42px rgba(22, 219, 131, 0.22), 0 0 30px rgba(22, 219, 131, 0.16);
+    }
+
+    /* PVIP (Ametist Moru) */
+    .membership-card.tier-pvip {
+      background: radial-gradient(circle at 85% 0%, rgba(168, 85, 247, 0.2), transparent 55%),
+                  linear-gradient(165deg, #1c1130 0%, #0b0717 100%);
+      border-color: rgba(168, 85, 247, 0.42);
+    }
+    .membership-card.tier-pvip::before {
+      background: linear-gradient(90deg, transparent, #c084fc, #a855f7, #ec4899, transparent);
+    }
+    .membership-card.tier-pvip:hover {
+      transform: translateY(-6px);
+      border-color: rgba(192, 132, 252, 0.9);
+      box-shadow: 0 20px 48px rgba(168, 85, 247, 0.3), 0 0 34px rgba(168, 85, 247, 0.22);
+    }
+
+    .tier-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 10px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .tier-badge.vip { background: rgba(234, 179, 8, 0.16); color: #fde047; border: 1px solid rgba(234, 179, 8, 0.45); box-shadow: 0 0 14px rgba(234, 179, 8, 0.15); }
+    .tier-badge.mvip { background: rgba(22, 219, 131, 0.16); color: #4ade80; border: 1px solid rgba(22, 219, 131, 0.45); box-shadow: 0 0 14px rgba(22, 219, 131, 0.15); }
+    .tier-badge.pvip { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.55); box-shadow: 0 0 16px rgba(168, 85, 247, 0.25); }
+
+    .tier-tag-pill {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .tier-tag-pill.vip { color: #fde047; background: rgba(234, 179, 8, 0.12); border: 1px solid rgba(234, 179, 8, 0.3); }
+    .tier-tag-pill.mvip { color: #6ee7b7; background: rgba(22, 219, 131, 0.14); border: 1px solid rgba(22, 219, 131, 0.35); }
+    .tier-tag-pill.pvip { color: #e9d5ff; background: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(236, 72, 153, 0.22)); border: 1px solid rgba(192, 132, 252, 0.5); }
+
+    .membership-desc {
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    /* Tıklamalı / İnteraktif Özellikler Paneli */
+    .perk-toggle-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #f3f4f6;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .perk-toggle-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .perk-toggle-chevron {
+      width: 16px;
+      height: 16px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .membership-card.is-open .perk-toggle-chevron {
+      transform: rotate(180deg);
+    }
+
+    .tier-vip .perk-toggle-btn.active { border-color: rgba(250, 204, 21, 0.55); color: #fde047; background: rgba(234, 179, 8, 0.1); }
+    .tier-mvip .perk-toggle-btn.active { border-color: rgba(22, 219, 131, 0.55); color: #6ee7b7; background: rgba(22, 219, 131, 0.1); }
+    .tier-pvip .perk-toggle-btn.active { border-color: rgba(192, 132, 252, 0.65); color: #e9d5ff; background: rgba(168, 85, 247, 0.14); }
+
+    .perks-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), margin-top 0.34s ease, opacity 0.28s ease;
+      opacity: 0;
+      margin-top: 0;
+    }
+    .membership-card.is-open .perks-drawer {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 12px;
+    }
+    .perks-drawer-inner {
+      overflow: hidden;
+    }
+    .perks-box {
+      background: rgba(6, 5, 14, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .perks-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .perks-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.84rem;
+      color: #e5e7eb;
+    }
+    .perks-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tier-vip .perks-list svg { color: #facc15; }
+    .tier-mvip .perks-list svg { color: #16db83; }
+    .tier-pvip .perks-list svg { color: #c084fc; }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .price-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .price-text {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.48rem;
+      font-weight: 700;
+      color: var(--heading);
+    }
+    .tier-vip .price-text { color: #fef08a; }
+    .tier-mvip .price-text { color: #a7f3d0; }
+    .tier-pvip .price-text { color: #e9d5ff; }
+
     .buy-btn {
       width: 100%;
-      background: var(--play-purple);
       color: #ffffff;
+      font-family: 'Chakra Petch', sans-serif;
       font-weight: 700;
-      font-size: 0.92rem;
-      padding: 12px 18px;
-      border-radius: 10px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+      padding: 13px 18px;
+      border-radius: 12px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      transition: background 0.18s ease;
+      gap: 8px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
-    .buy-btn:hover { background: var(--play-purple-hover); }
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+    .tier-vip .buy-btn {
+      background: linear-gradient(135deg, #ca8a04, #eab308);
+      color: #0b0914;
+      box-shadow: 0 6px 20px rgba(234, 179, 8, 0.28);
+    }
+    .tier-mvip .buy-btn {
+      background: linear-gradient(135deg, #059669, #16db83);
+      color: #05140e;
+      box-shadow: 0 6px 20px rgba(22, 219, 131, 0.28);
+    }
+    .tier-pvip .buy-btn {
+      background: linear-gradient(135deg, #7c3aed, #a855f7, #c084fc);
+      color: #ffffff;
+      box-shadow: 0 6px 24px rgba(168, 85, 247, 0.4);
+    }
 
     .compact-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .media-card, .role-perk-card { padding: 18px; }
@@ -1568,31 +1804,46 @@
         <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
-    <p class="subtitle">SMP ayrıcalıklarını Discord üzerinden satın al. Ayrıcalıkları görmek için kartın üzerine gel.</p>
+    <p class="subtitle">SMP ayrıcalıklarını Discord üzerinden satın al. Tüm özellikleri açmak için <strong>Ayrıcalıkları İncele</strong> butonuna tıkla.</p>
 
     <div class="grid-3">
-      <div class="membership-card">
+      <!-- VIP -->
+      <div class="membership-card tier-vip">
         <div>
           <div class="tier-header-row">
             <span class="tier-badge vip">
               <svg class="ui-svg-sm" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               VIP
             </span>
+            <span class="tier-tag-pill vip">Başlangıç</span>
           </div>
           <p class="membership-desc">SMP'de sarı VIP etiketi ve temel mağaza ayrıcalıkları.</p>
-          <div class="perks-box">
-            <div class="perks-title">VIP Ayrıcalıkları</div>
-            <ul class="perks-list">
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft komutu</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 5 eşya satışa koyma hakkı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel VIP tagı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>3 adet ev hakkı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>VIP kit satın alma hakkı</span></li>
-            </ul>
+
+          <button type="button" class="perk-toggle-btn" onclick="ayricalikAcKapat(this)">
+            <span>Ayrıcalıkları İncele (5)</span>
+            <svg class="ui-svg-sm perk-toggle-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div class="perks-drawer">
+            <div class="perks-drawer-inner">
+              <div class="perks-box">
+                <div class="perks-title">VIP Ayrıcalıkları</div>
+                <ul class="perks-list">
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft komutu</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 5 eşya satışa koyma hakkı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel VIP tagı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>3 adet ev hakkı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>VIP kit satın alma hakkı</span></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
         <div>
-          <div class="price-text">30.000 Cowoncy</div>
+          <div class="price-row">
+            <span class="price-label">Fiyat</span>
+            <div class="price-text">30.000 Cowoncy</div>
+          </div>
           <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
             Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1600,28 +1851,43 @@
         </div>
       </div>
 
-      <div class="membership-card">
+      <!-- MVIP -->
+      <div class="membership-card tier-mvip">
         <div>
           <div class="tier-header-row">
             <span class="tier-badge mvip">
               <svg class="ui-svg-sm" viewBox="0 0 24 24"><polygon points="12 2 19 10 12 22 5 10 12 2"/></svg>
               MVIP
             </span>
+            <span class="tier-tag-pill mvip">Popüler</span>
           </div>
           <p class="membership-desc">Yeşil MVIP etiketi ve genişletilmiş SMP mağaza ayrıcalıkları.</p>
-          <div class="perks-box">
-            <div class="perks-title">MVIP Ayrıcalıkları</div>
-            <ul class="perks-list">
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft ve /anvil komutları</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 10 eşya satışa koyma hakkı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel MVIP tagı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>4 adet ev hakkı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>MVIP kit satın alma hakkı</span></li>
-            </ul>
+
+          <button type="button" class="perk-toggle-btn" onclick="ayricalikAcKapat(this)">
+            <span>Ayrıcalıkları İncele (5)</span>
+            <svg class="ui-svg-sm perk-toggle-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div class="perks-drawer">
+            <div class="perks-drawer-inner">
+              <div class="perks-box">
+                <div class="perks-title">MVIP Ayrıcalıkları</div>
+                <ul class="perks-list">
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft ve /anvil komutları</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 10 eşya satışa koyma hakkı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel MVIP tagı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>4 adet ev hakkı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>MVIP kit satın alma hakkı</span></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
         <div>
-          <div class="price-text">50.000 Cowoncy</div>
+          <div class="price-row">
+            <span class="price-label">Fiyat</span>
+            <div class="price-text">50.000 Cowoncy</div>
+          </div>
           <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
             Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1629,28 +1895,43 @@
         </div>
       </div>
 
-      <div class="membership-card">
+      <!-- PVIP -->
+      <div class="membership-card tier-pvip">
         <div>
           <div class="tier-header-row">
             <span class="tier-badge pvip">
               <svg class="ui-svg-sm" viewBox="0 0 24 24"><path d="M2 4l3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
               PVIP
             </span>
+            <span class="tier-tag-pill pvip">En İyi</span>
           </div>
           <p class="membership-desc">Mor PVIP etiketi ve üst seviye SMP mağaza ayrıcalıkları.</p>
-          <div class="perks-box">
-            <div class="perks-title">PVIP Ayrıcalıkları</div>
-            <ul class="perks-list">
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft, /anvil ve /ec komutları</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 15 eşya satışa koyma hakkı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel PVIP tagı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>5 adet ev hakkı</span></li>
-              <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>PVIP kit satın alma hakkı</span></li>
-            </ul>
+
+          <button type="button" class="perk-toggle-btn" onclick="ayricalikAcKapat(this)">
+            <span>Ayrıcalıkları İncele (5)</span>
+            <svg class="ui-svg-sm perk-toggle-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <div class="perks-drawer">
+            <div class="perks-drawer-inner">
+              <div class="perks-box">
+                <div class="perks-title">PVIP Ayrıcalıkları</div>
+                <ul class="perks-list">
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>/craft, /anvil ve /ec komutları</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>İhalede 15 eşya satışa koyma hakkı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>Özel PVIP tagı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>5 adet ev hakkı</span></li>
+                  <li><svg class="ui-svg-sm" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span>PVIP kit satın alma hakkı</span></li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
         <div>
-          <div class="price-text">100.000 Cowoncy</div>
+          <div class="price-row">
+            <span class="price-label">Fiyat</span>
+            <div class="price-text">100.000 Cowoncy</div>
+          </div>
           <a data-discord-link href="https://discord.gg/DJ2zbvnbMv" target="_blank" rel="noopener noreferrer" class="buy-btn">
             Satın Al
             <svg class="ui-svg-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -1700,7 +1981,6 @@
           <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Analytics gösterilmelidir</span></li>
           <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Ranklar <strong>30 gün</strong> geçerlidir</span></li>
           <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>En az 30 dakika yayın açmak</span></li>
-          <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Video veya yayın hangi oyun modunda yapıldıysa, Media rankı o oyun modunda alırsınız</span></li>
           <li><svg class="ui-svg-sm rule-bullet-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg><span>Her hafta en az 1 video paylaşmanız gerekmektedir <span class="media-subnote">(Video izlenmeleri önemli değildir)</span></span></li>
         </ul>
       </div>
@@ -1840,6 +2120,17 @@
         el.setAttribute('href', DISCORD_INVITE_URL);
       });
     })();
+
+    function ayricalikAcKapat(btn) {
+      const card = btn.closest('.membership-card');
+      if (!card) return;
+      const isOpen = card.classList.toggle('is-open');
+      btn.classList.toggle('active', isOpen);
+      const label = btn.querySelector('span');
+      if (label) {
+        label.textContent = isOpen ? 'Ayrıcalıkları Gizle' : 'Ayrıcalıkları İncele (5)';
+      }
+    }
 
     (function parcacikBaslat() {
       const canvas = document.getElementById('bg-particles-canvas');
